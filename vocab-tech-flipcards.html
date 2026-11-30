@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Technology &amp; Digital Actions</title>
+<link href="https://fonts.googleapis.com/css2?family=ABeeZee&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf8ff;--tx:#2b2b36;--sf:#fff;--ln:#eadff3;--ac:#b9a3e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a24;--tx:#eee9f5;--sf:#2a2634;--ln:#403a4e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Thai",system-ui,sans-serif;padding:16px}
+h1{font-family:ABeeZee,sans-serif;text-align:center;margin:8px 0 14px;font-size:1.6rem}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;justify-content:safe center;flex-wrap:wrap}
+.tab{border:0;border-radius:999px;padding:9px 16px;font:600 .85rem "Noto Sans Thai",sans-serif;cursor:pointer;background:var(--sf);color:var(--tx);box-shadow:0 3px 10px rgba(120,90,160,.15);transition:.2s}
+.tab.on{background:var(--ac);color:#2b2b36;transform:translateY(-2px)}
+.sub{text-align:center;opacity:.7;font-size:.85rem;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;max-width:1100px;margin:0 auto}
+.card{height:190px;perspective:900px;cursor:pointer}
+.in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.card.f .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;box-shadow:0 8px 20px rgba(100,80,140,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center;color:#222}
+.back{transform:rotateY(180deg)}
+.em{font-size:3.2rem;line-height:1}
+.w{font-family:ABeeZee,sans-serif;font-size:1.45rem;color:#000;margin-top:6px}
+.ph{font-family:"Times New Roman",Times,serif;font-size:.95rem}
+.th{font-size:1.4rem;font-weight:600}
+.spk{position:absolute;top:8px;right:8px;border:0;background:rgba(255,255,255,.7);border-radius:50%;width:34px;height:34px;font-size:1rem;cursor:pointer}
+.wrap{max-width:1100px;margin:28px auto 0;overflow-x:auto;border-radius:18px;box-shadow:0 6px 18px rgba(100,80,140,.15);background:var(--sf)}
+table{border-collapse:collapse;width:100%;min-width:700px;font-size:.9rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--ln);vertical-align:top}
+th{background:var(--ac);color:#2b2b36;position:sticky;top:0}
+td.w2{font-family:ABeeZee,sans-serif;font-weight:700}
+td.p{font-family:"Times New Roman",serif}
+td button{border:0;background:none;cursor:pointer;font-size:1rem}
+</style></head><body>
+<h1>💻 Technology &amp; Digital Actions</h1>
+<div class="tabs" id="tabs"></div>
+<div class="sub" id="sub"></div>
+<div class="grid" id="grid"></div>
+<div class="wrap"><table><thead><tr><th>#</th><th>Vocabulary</th><th>Phonetics</th><th>ความหมาย</th><th>Example sentence</th><th>แปลประโยค</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<script>
+const D=[
+["เขียนโปรแกรมและพัฒนา","Programming & Development",`program|ˈprəʊɡræm|เขียนโปรแกรม|👨‍💻|She programs robots.|เธอเขียนโปรแกรมหุ่นยนต์
+compile|kəmˈpaɪl|คอมไพล์, แปลงโค้ด|🗂️|Compile the source code.|คอมไพล์ซอร์สโค้ด
+debug|diːˈbʌɡ|แก้บั๊ก|🐞|I debug the app.|ฉันแก้บั๊กในแอป
+deploy|dɪˈplɔɪ|ติดตั้งใช้งานจริง, ปล่อยระบบ|🚀|We deploy the site today.|เราปล่อยเว็บไซต์วันนี้
+execute|ˈeksɪkjuːt|สั่งรัน, ประมวลผลคำสั่ง|▶️|Execute the script.|สั่งรันสคริปต์
+configure|kənˈfɪɡə|ตั้งค่า|🎛️|Configure the router.|ตั้งค่าเราเตอร์
+initialize|ɪˈnɪʃəlaɪz|กำหนดค่าเริ่มต้น|🏁|Initialize the variable.|กำหนดค่าเริ่มต้นให้ตัวแปร
+automate|ˈɔːtəmeɪt|ทำให้อัตโนมัติ|🤖|We automate the reports.|เราทำรายงานให้อัตโนมัติ
+emulate|ˈemjəleɪt|จำลองการทำงาน, เลียนแบบ|🕹️|This app emulates old games.|แอปนี้จำลองเกมเก่า
+query|ˈkwɪəri|สอบถามข้อมูล, คิวรี|🔎|Query the database.|คิวรีฐานข้อมูล
+fetch|fetʃ|ดึงข้อมูล, ไปเอามา|📥|Fetch the latest data.|ดึงข้อมูลล่าสุด
+input|ˈɪnpʊt|ป้อนข้อมูล|⌨️|Input your password.|ป้อนรหัสผ่านของคุณ
+function|ˈfʌŋkʃən|ทำงาน, ใช้งานได้|⚙️|The app functions well.|แอปทำงานได้ดี
+host|həʊst|โฮสต์, ให้บริการพื้นที่เก็บข้อมูล|🖥️|We host the website.|เราให้บริการโฮสต์เว็บไซต์`],
+["ความปลอดภัยและการป้องกัน","Security & Protection",`authenticate|ɔːˈθentɪkeɪt|ยืนยันตัวตน|🪪|Authenticate with a code.|ยืนยันตัวตนด้วยรหัส
+encrypt|ɪnˈkrɪpt|เข้ารหัส|🔐|Encrypt your files.|เข้ารหัสไฟล์ของคุณ
+decrypt|dɪˈkrɪpt|ถอดรหัส|🔓|Decrypt the message.|ถอดรหัสข้อความ
+hack|hæk|แฮ็ก, เจาะระบบ|🥷|Someone hacked my account.|มีคนแฮ็กบัญชีของฉัน
+cyberattack|ˈsaɪbərətæk|โจมตีทางไซเบอร์|⚠️|A cyberattack hit the bank.|การโจมตีทางไซเบอร์เกิดขึ้นที่ธนาคาร
+detect|dɪˈtekt|ตรวจจับ|📡|The tool detects viruses.|เครื่องมือตรวจจับไวรัส
+scan|skæn|สแกน, ตรวจสอบ|🛡️|Scan your computer.|สแกนคอมพิวเตอร์ของคุณ
+back up|bæk ʌp|สำรองข้อมูล|💾|Back up your photos.|สำรองรูปภาพของคุณ
+restore|rɪˈstɔː|กู้คืน|♻️|Restore the old files.|กู้คืนไฟล์เก่า
+enable|ɪˈneɪbəl|เปิดใช้งาน|🟢|Enable notifications.|เปิดใช้งานการแจ้งเตือน
+disable|dɪˈseɪbəl|ปิดใช้งาน|🔴|Disable the alarm.|ปิดการใช้งานสัญญาณเตือน
+deactivate|diːˈæktɪveɪt|ยกเลิกการใช้งาน|🚫|Deactivate your account.|ยกเลิกการใช้งานบัญชีของคุณ`],
+["ปัญหาและการบำรุงรักษาระบบ","System Problems & Maintenance",`crash|kræʃ|ล่ม, แครช|💥|The app crashed.|แอปแครช
+freeze|friːz|ค้าง, แข็ง|🥶|My screen froze.|หน้าจอของฉันค้าง
+glitch|ɡlɪtʃ|ขัดข้องชั่วคราว|📺|A glitch stopped the video.|ความขัดข้องทำให้วิดีโอหยุด
+diagnose|ˌdaɪəɡˈnəʊz|วินิจฉัยปัญหา|🩺|Diagnose the error.|วินิจฉัยข้อผิดพลาด
+reboot|ˌriːˈbuːt|รีบูต, เปิดเครื่องใหม่|🔄|Reboot the computer.|รีบูตคอมพิวเตอร์
+reset|ˌriːˈset|รีเซ็ต, ตั้งค่าใหม่|🔁|Reset your password.|รีเซ็ตรหัสผ่านของคุณ
+refresh|rɪˈfreʃ|รีเฟรช, โหลดใหม่|🔃|Refresh the page.|รีเฟรชหน้าเว็บ
+install|ɪnˈstɔːl|ติดตั้ง|⬇️|Install the update.|ติดตั้งอัปเดต
+update|ʌpˈdeɪt|อัปเดต|🆕|Update your phone.|อัปเดตโทรศัพท์ของคุณ
+sync|sɪŋk|ซิงก์, ทำให้ข้อมูลตรงกัน|🔗|Sync your devices.|ซิงก์อุปกรณ์ของคุณ
+monitor|ˈmɒnɪtə|ติดตามตรวจสอบ|📊|We monitor the server.|เราติดตามตรวจสอบเซิร์ฟเวอร์
+log|lɒɡ|บันทึกเหตุการณ์, ล็อก|📝|The system logs errors.|ระบบบันทึกข้อผิดพลาด
+buffer|ˈbʌfə|บัฟเฟอร์, พักข้อมูล/โหลดค้าง|⏳|The video is buffering.|วิดีโอกำลังบัฟเฟอร์
+cache|kæʃ|แคช, เก็บข้อมูลชั่วคราว|🗃️|Browsers cache images.|เบราว์เซอร์แคชรูปภาพ`],
+["คลิก เลื่อน และใช้งานหน้าจอ","Interface & Interaction",`click|klɪk|คลิก|🖱️|Click the button.|คลิกปุ่ม
+double-click|ˌdʌbəl ˈklɪk|ดับเบิลคลิก|🖱️|Double-click the icon.|ดับเบิลคลิกไอคอน
+tap|tæp|แตะ (หน้าจอ)|👆|Tap the screen.|แตะหน้าจอ
+drag|dræɡ|ลาก|✋|Drag the file here.|ลากไฟล์มาตรงนี้
+scroll|skrəʊl|เลื่อนหน้าจอ|📜|Scroll down.|เลื่อนลง
+select|sɪˈlekt|เลือก|☑️|Select an option.|เลือกตัวเลือกหนึ่ง
+highlight|ˈhaɪlaɪt|ไฮไลต์, เน้นข้อความ|🖍️|Highlight the text.|ไฮไลต์ข้อความ
+navigate|ˈnævɪɡeɪt|นำทาง, เลื่อนดูเมนู|🧭|Navigate the menu.|เลื่อนดูเมนู
+enter|ˈentə|ป้อน, เข้า|↩️|Enter your name.|ป้อนชื่อของคุณ
+expand|ɪkˈspænd|ขยาย, แสดงเพิ่ม|↔️|Expand the menu.|ขยายเมนู
+display|dɪˈspleɪ|แสดงผล|🖥️|The screen displays photos.|หน้าจอแสดงรูปภาพ
+cancel|ˈkænsəl|ยกเลิก|❌|Cancel the order.|ยกเลิกคำสั่งซื้อ`],
+["แก้ไขและจัดการไฟล์","Editing & File Handling",`copy|ˈkɒpi|คัดลอก|📋|Copy the text.|คัดลอกข้อความ
+cut|kʌt|ตัด|✂️|Cut the paragraph.|ตัดย่อหน้า
+paste|peɪst|วาง|📎|Paste it here.|วางตรงนี้
+duplicate|ˈdjuːplɪkeɪt|ทำสำเนา|👯|Duplicate the file.|ทำสำเนาไฟล์
+delete|dɪˈliːt|ลบ|🗑️|Delete the old photo.|ลบรูปเก่า
+erase|ɪˈreɪz|ลบออก|🧽|Erase the data.|ลบข้อมูลออก
+edit|ˈedɪt|แก้ไข|✏️|Edit the document.|แก้ไขเอกสาร
+draft|drɑːft|ร่าง|📝|Draft an email.|ร่างอีเมล
+document|ˈdɒkjʊment|บันทึกเป็นเอกสาร|📄|Document each step.|บันทึกทุกขั้นตอนเป็นเอกสาร
+format|ˈfɔːmæt|จัดรูปแบบ|🎨|Format the table.|จัดรูปแบบตาราง
+convert|kənˈvɜːt|แปลง (ไฟล์/หน่วย)|🔀|Convert it to PDF.|แปลงเป็น PDF
+compress|kəmˈpres|บีบอัด|🗜️|Compress the folder.|บีบอัดโฟลเดอร์
+extract|ɪkˈstrækt|แตกไฟล์, สกัดข้อมูล|📦|Extract the zip file.|แตกไฟล์ซิป
+filter|ˈfɪltə|กรอง|🧪|Filter the results.|กรองผลลัพธ์
+customize|ˈkʌstəmaɪz|ปรับแต่งตามต้องการ|🛠️|Customize your profile.|ปรับแต่งโปรไฟล์ของคุณ
+generate|ˈdʒenəreɪt|สร้างขึ้น, ผลิต|⚡|Generate a report.|สร้างรายงาน
+finalize|ˈfaɪnəlaɪz|สรุปขั้นสุดท้าย|🏁|Finalize the design.|สรุปงานออกแบบขั้นสุดท้าย
+print|prɪnt|พิมพ์|🖨️|Print the page.|พิมพ์หน้านี้`],
+["ถ่ายโอนและเผยแพร่ข้อมูล","Transferring & Sharing Data",`download|ˌdaʊnˈləʊd|ดาวน์โหลด|⬇️|Download the app.|ดาวน์โหลดแอป
+upload|ʌpˈləʊd|อัปโหลด|⬆️|Upload your photo.|อัปโหลดรูปของคุณ
+import|ɪmˈpɔːt|นำเข้า|📥|Import the contacts.|นำเข้ารายชื่อผู้ติดต่อ
+export|ɪkˈspɔːt|ส่งออก|📤|Export the data.|ส่งออกข้อมูล
+stream|striːm|สตรีม, ถ่ายทอดสด|📡|We stream movies.|เราสตรีมหนัง
+flow|fləʊ|ไหล, ไหลผ่าน|🌊|Data flows through the cable.|ข้อมูลไหลผ่านสายเคเบิล
+feed|fiːd|ป้อนข้อมูล, ส่งข้อมูลเข้า|🍼|Feed data into the system.|ป้อนข้อมูลเข้าระบบ
+forward|ˈfɔːwəd|ส่งต่อ|↪️|Forward the email.|ส่งต่ออีเมล
+share|ʃeə|แชร์, แบ่งปัน|🔗|Share the link.|แชร์ลิงก์
+distribute|dɪˈstrɪbjuːt|แจกจ่าย, เผยแพร่|📨|We distribute the software.|เราแจกจ่ายซอฟต์แวร์
+broadcast|ˈbrɔːdkɑːst|กระจายสัญญาณ, ถ่ายทอด|📺|They broadcast live.|พวกเขาถ่ายทอดสด
+capture|ˈkæptʃə|บันทึก, จับภาพหน้าจอ|📸|Capture the screen.|จับภาพหน้าจอ`],
+["เว็บและการเชื่อมต่อ","Web & Connectivity",`browse|braʊz|เรียกดู, ท่องเว็บ|🌐|I browse the web.|ฉันท่องเว็บ
+surf|sɜːf|เล่นเน็ต, ท่องอินเทอร์เน็ต|🏄|He surfs the net.|เขาเล่นเน็ต
+search|sɜːtʃ|ค้นหา|🔍|Search for a recipe.|ค้นหาสูตรอาหาร
+bookmark|ˈbʊkmɑːk|บุ๊กมาร์ก, บันทึกหน้าเว็บ|🔖|Bookmark this page.|บุ๊กมาร์กหน้านี้
+hyperlink|ˈhaɪpəlɪŋk|ใส่ลิงก์, เชื่อมโยงด้วยไฮเปอร์ลิงก์|🔗|Hyperlink the word.|ใส่ลิงก์ที่คำนี้
+follow|ˈfɒləʊ|ติดตาม, ตามลิงก์|➕|Follow my page.|ติดตามเพจของฉัน
+chat|tʃæt|แชท, คุยออนไลน์|💬|We chat online.|เราแชทออนไลน์
+collaborate|kəˈlæbəreɪt|ร่วมมือกัน, ทำงานร่วมกัน|👥|Teams collaborate online.|ทีมทำงานร่วมกันออนไลน์
+connect|kəˈnekt|เชื่อมต่อ|📶|Connect to Wi-Fi.|เชื่อมต่อ Wi-Fi
+disconnect|ˌdɪskəˈnekt|ตัดการเชื่อมต่อ|📵|Disconnect the cable.|ตัดการเชื่อมต่อสายเคเบิล
+plug|plʌɡ|เสียบ|🔌|Plug in the charger.|เสียบที่ชาร์จ
+ping|pɪŋ|ส่งสัญญาณทดสอบ, ปิง|📍|Ping the server.|ปิงเซิร์ฟเวอร์
+dial|daɪl|หมุน, โทรออก|☎️|Dial the number.|โทรออกไปที่หมายเลข`],
+["อื่นๆ","Others",`designate|ˈdezɪɡneɪt|กำหนด, แต่งตั้ง|🏷️|Designate an admin.|กำหนดผู้ดูแลระบบ
+escalate|ˈeskəleɪt|ยกระดับ, ส่งเรื่องต่อ|📈|Escalate the issue.|ส่งเรื่องต่อให้ระดับสูงขึ้น
+fire|ˈfaɪə|ทริกเกอร์ (เหตุการณ์), ยิง, ไล่ออก|🔥|The button fires an event.|ปุ่มนี้ทริกเกอร์เหตุการณ์
+flash|flæʃ|แฟลช, เขียนเฟิร์มแวร์ลงอุปกรณ์|⚡|Flash the new firmware.|เขียนเฟิร์มแวร์ใหม่ลงอุปกรณ์
+grade|ɡreɪd|ให้เกรด, จัดระดับ|🅰️|Teachers grade the tests.|ครูให้เกรดข้อสอบ`]
+];
+const C=["#ffd6e0","#d6ecff","#d9f5d9","#fff2c2","#e6d9ff","#ffe0cc","#c9f2ee","#f3d9f5"];
+const $=id=>document.getElementById(id);
+let cur=0,voice=null;
+function pick(){const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));
+ voice=v.find(x=>/google uk english male/i.test(x.name))||v.find(x=>/daniel|alex|david|guy|ryan|fred|mark|male|james|george/i.test(x.name))||v[0]||null}
+if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
+function say(t,e){if(e)e.stopPropagation();if(!('speechSynthesis' in window))return;speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice){u.voice=voice;u.lang=voice.lang}u.rate=.85;u.pitch=.8;speechSynthesis.speak(u)}
+function rows(i){return D[i][2].split("\n").map(l=>l.split("|"))}
+function render(){
+ const r=rows(cur);$("sub").textContent=D[cur][1]+" • "+r.length+" คำ";
+ $("tabs").innerHTML=D.map((d,i)=>`<button class="tab${i==cur?' on':''}" data-i="${i}">${i+1}. ${d[0]}</button>`).join("");
+ $("grid").innerHTML=r.map((x,i)=>{const c=C[(i+cur)%C.length];return `<div class="card" data-i="${i}"><div class="in">
+ <div class="face" style="background:${c}"><button class="spk" data-s="${i}" title="ฟังเสียง">🔊</button><div class="em">${x[3]}</div><div class="w">${x[0]}</div><div class="ph">/${x[1]}/</div></div>
+ <div class="face back" style="background:${c}"><div class="th">${x[2]}</div></div></div></div>`}).join("");
+ $("tb").innerHTML=r.map((x,i)=>`<tr><td>${i+1}</td><td class="w2">${x[0]}</td><td class="p">/${x[1]}/</td><td>${x[2]}</td><td>${x[4]}</td><td>${x[5]}</td><td><button data-t="${i}" title="ฟัง">🔊</button></td></tr>`).join("");
+}
+document.addEventListener("click",e=>{
+ const t=e.target.closest(".tab");if(t){cur=+t.dataset.i;render();return}
+ const s=e.target.closest("[data-s]");if(s){say(rows(cur)[s.dataset.s][0],e);return}
+ const b=e.target.closest("[data-t]");if(b){say(rows(cur)[b.dataset.t][4]);return}
+ const c=e.target.closest(".card");if(c){c.classList.toggle("f");if(!c.classList.contains("f"))say(rows(cur)[c.dataset.i][0])}
+});
+render();
+</script></body></html>

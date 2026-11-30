@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Outdoor Activities</title>
+<link href="https://fonts.googleapis.com/css2?family=ABeeZee&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf8ff;--tx:#2b2b36;--sf:#fff;--ln:#eadff3;--ac:#b9a3e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a24;--tx:#eee9f5;--sf:#2a2634;--ln:#403a4e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Thai",system-ui,sans-serif;padding:16px}
+h1{font-family:ABeeZee,sans-serif;text-align:center;margin:8px 0 14px;font-size:1.6rem}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;justify-content:safe center;flex-wrap:wrap}
+.tab{border:0;border-radius:999px;padding:9px 16px;font:600 .85rem "Noto Sans Thai",sans-serif;cursor:pointer;background:var(--sf);color:var(--tx);box-shadow:0 3px 10px rgba(120,90,160,.15);transition:.2s}
+.tab.on{background:var(--ac);color:#2b2b36;transform:translateY(-2px)}
+.sub{text-align:center;opacity:.7;font-size:.85rem;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;max-width:1100px;margin:0 auto}
+.card{height:190px;perspective:900px;cursor:pointer}
+.in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.card.f .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;box-shadow:0 8px 20px rgba(100,80,140,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center;color:#222}
+.back{transform:rotateY(180deg)}
+.em{font-size:3.2rem;line-height:1}
+.w{font-family:ABeeZee,sans-serif;font-size:1.45rem;color:#000;margin-top:6px}
+.ph{font-family:"Times New Roman",Times,serif;font-size:.95rem}
+.th{font-size:1.4rem;font-weight:600}
+.spk{position:absolute;top:8px;right:8px;border:0;background:rgba(255,255,255,.7);border-radius:50%;width:34px;height:34px;font-size:1rem;cursor:pointer}
+.wrap{max-width:1100px;margin:28px auto 0;overflow-x:auto;border-radius:18px;box-shadow:0 6px 18px rgba(100,80,140,.15);background:var(--sf)}
+table{border-collapse:collapse;width:100%;min-width:700px;font-size:.9rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--ln);vertical-align:top}
+th{background:var(--ac);color:#2b2b36;position:sticky;top:0}
+td.w2{font-family:ABeeZee,sans-serif;font-weight:700}
+td.p{font-family:"Times New Roman",serif}
+td button{border:0;background:none;cursor:pointer;font-size:1rem}
+</style></head><body>
+<h1>🏕️ Outdoor Activities</h1>
+<div class="tabs" id="tabs"></div>
+<div class="sub" id="sub"></div>
+<div class="grid" id="grid"></div>
+<div class="wrap"><table><thead><tr><th>#</th><th>Vocabulary</th><th>Phonetics</th><th>ความหมาย</th><th>Example sentence</th><th>แปลประโยค</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<script>
+const D=[
+["เดินและเที่ยวไปเรื่อย","Walking & Wandering",`walk|wɔːk|เดิน|🚶|We walk in the forest.|เราเดินในป่า
+stroll|strəʊl|เดินเล่น|🌳|They stroll along the beach.|พวกเขาเดินเล่นริมชายหาด
+saunter|ˈsɔːntə|เดินเอื่อยๆ สบายๆ|😎|He sauntered down the path.|เขาเดินเอื่อยๆ ไปตามทาง
+ramble|ˈræmbəl|เดินท่องเที่ยวไปเรื่อย, พูดวกวน|🥾|We ramble through the hills.|เราเดินท่องไปตามเนินเขา
+roam|rəʊm|เดินท่อง, เร่ร่อน|🧭|Deer roam the meadow.|กวางเดินท่องในทุ่งหญ้า
+wander|ˈwɒndə|เดินเตร็ดเตร่|🌄|Do not wander off alone.|อย่าเดินเตร็ดเตร่ไปคนเดียว
+mosey|ˈməʊzi|เดินเอื่อยๆ (ภาษาพูด)|🐢|Let us mosey to the lake.|เดินเอื่อยๆ ไปที่ทะเลสาบกัน
+pootle|ˈpuːtəl|ไปเรื่อยเปื่อย (ภาษาพูด UK)|🚗|We pootled along the coast.|เราไปเรื่อยเปื่อยตามชายฝั่ง
+prowl|praʊl|เดินย่อง, เดินสอดส่อง|🐆|A tiger prowls at night.|เสือเดินย่องตอนกลางคืน
+wend|wend|เดินทางไป (มักใช้ wend one's way)|🛤️|We wend our way home.|เราเดินทางกลับบ้านอย่างช้าๆ
+toddle|ˈtɒdəl|เดินเตาะแตะ|👶|The baby toddles outside.|ทารกเดินเตาะแตะนอกบ้าน
+hike|haɪk|เดินป่า, เดินเขา|🥾|We hike every weekend.|เราเดินป่าทุกสุดสัปดาห์
+trek|trek|เดินทางไกล (เดินป่าระยะยาว)|🏔️|They trek in Nepal.|พวกเขาเดินป่าระยะไกลในเนปาล
+tramp|træmp|เดินเท้าไกล, เดินเสียงหนัก|👢|He tramped through the snow.|เขาเดินเท้าไกลผ่านหิมะ
+trudge|trʌdʒ|เดินลากเท้าอย่างเหนื่อยล้า|🥵|We trudged up the hill.|เราเดินลากเท้าขึ้นเนิน
+tread|tred|เหยียบ, ย่ำ|👣|Tread carefully on the rocks.|ย่ำเท้าอย่างระวังบนก้อนหิน
+march|mɑːtʃ|เดินสวนสนาม, เดินขบวน|🪖|Scouts march in line.|ลูกเสือเดินเป็นแถว
+trot|trɒt|วิ่งเหยาะๆ|🐴|The horse trots.|ม้าวิ่งเหยาะๆ
+stomp|stɒmp|กระทืบเท้า / เดินเสียงดัง (tromp /trɒmp/)|😤|He stomps through the mud.|เขากระทืบเท้าเดินผ่านโคลน
+veer|vɪə|เบนทิศ, หักเลี้ยว|↪️|The trail veers left.|เส้นทางเบนไปทางซ้าย
+zag|zæɡ|เลี้ยวซิกแซก (ใช้คู่กับ zig)|⚡|The path zigs and zags.|ทางเดินคดเคี้ยวซิกแซก`],
+["วิ่ง กระโดด และล้ม","Running, Jumping & Falling",`run|rʌn|วิ่ง|🏃|I run every morning.|ฉันวิ่งทุกเช้า
+jog|dʒɒɡ|วิ่งเหยาะๆ|🏃‍♀️|She jogs in the park.|เธอวิ่งเหยาะๆ ในสวน
+sprint|sprɪnt|วิ่งเร็ว|⚡|He sprinted to the finish.|เขาวิ่งเร็วไปยังเส้นชัย
+gallop|ˈɡæləp|ควบม้าเต็มฝีเท้า|🐎|Horses gallop across the field.|ม้าควบเต็มฝีเท้าข้ามทุ่ง
+jump|dʒʌmp|กระโดด|🦘|Jump over the stream.|กระโดดข้ามลำธาร
+vault|vɔːlt|กระโดดข้าม (ใช้มือหรืออุปกรณ์ช่วย)|🤸|He vaulted the fence.|เขากระโดดข้ามรั้ว
+tumble|ˈtʌmbəl|ล้มกลิ้ง, ตีลังกา|🤕|She tumbled down the slope.|เธอล้มกลิ้งลงเนิน
+trip|trɪp|สะดุด, เดินทางเที่ยว|🪨|He tripped on a root.|เขาสะดุดรากไม้`],
+["ปีนและกีฬาบนหน้าผา","Climbing",`climb|klaɪm|ปีน|🧗|We climb the mountain.|เราปีนภูเขา
+boulder|ˈbəʊldə|ปีนหินก้อนใหญ่ (bouldering)|🪨|He boulders every weekend.|เขาปีนหินก้อนใหญ่ทุกสุดสัปดาห์
+rappel|ræˈpel|โรยตัวลงจากที่สูง (rappelling)|🧵|They rappel down the cliff.|พวกเขาโรยตัวลงหน้าผา
+tether|ˈteðə|ผูกด้วยเชือก, ล่ามไว้|🪢|Tether the horse to a tree.|ผูกม้าไว้กับต้นไม้`],
+["กิจกรรมทางน้ำ","Water Activities",`swim|swɪm|ว่ายน้ำ|🏊|We swim in the lake.|เราว่ายน้ำในทะเลสาบ
+dive|daɪv|ดำน้ำ, กระโดดน้ำ|🤿|He dives from the rock.|เขากระโดดน้ำจากโขดหิน
+snorkel|ˈsnɔːkəl|ดำน้ำตื้น|🐠|We snorkel at the reef.|เราดำน้ำตื้นที่แนวปะการัง
+scuba|ˈskuːbə|ดำน้ำลึก (ใช้ scuba dive)|🫧|They scuba dive on holiday.|พวกเขาดำน้ำลึกในวันหยุด
+wade|weɪd|ลุยน้ำ|🥾|We wade across the river.|เราลุยน้ำข้ามแม่น้ำ
+surf|sɜːf|เล่นกระดานโต้คลื่น|🏄|He surfs big waves.|เขาเล่นเซิร์ฟคลื่นใหญ่
+paddle|ˈpædəl|พาย|🛶|We paddle across the bay.|เราพายข้ามอ่าว
+canoe|kəˈnuː|พายแคนู|🛶|They canoe down the river.|พวกเขาพายแคนูไปตามแม่น้ำ
+kayak|ˈkaɪæk|พายคายัค|🚣|She kayaks at dawn.|เธอพายคายัคตอนรุ่งสาง
+row|rəʊ|พายเรือ (ใช้ไม้พาย)|🚣‍♂️|We row to the island.|เราพายเรือไปที่เกาะ
+scull|skʌl|พายเรือแข่งแบบสองไม้พาย|🏅|He sculls on the river.|เขาพายเรือแข่งในแม่น้ำ
+raft|rɑːft|ล่องแพ|🌊|We raft down the rapids.|เราล่องแพผ่านแก่ง
+boat|bəʊt|ล่องเรือ, ไปทางเรือ|🚤|They boat around the bay.|พวกเขาล่องเรือรอบอ่าว
+sail|seɪl|แล่นเรือใบ|⛵|We sail every summer.|เราแล่นเรือใบทุกหน้าร้อน
+yacht|jɒt|แล่นเรือยอทช์|🛥️|They yacht in Greece.|พวกเขาแล่นเรือยอทช์ในกรีซ
+tube|tjuːb|เล่นห่วงยาง (ล่องแม่น้ำ)|🛟|Kids tube down the river.|เด็กๆ นั่งห่วงยางล่องแม่น้ำ
+skim|skɪm|ร่อนผ่านผิวน้ำ, ปาก้อนหินเลาะผิวน้ำ|🪨|He skims stones on the lake.|เขาปาก้อนหินเลาะผิวน้ำทะเลสาบ`],
+["ล้อ หิมะ และอากาศ","Wheels, Snow & Air",`ski|skiː|เล่นสกี|⛷️|We ski in winter.|เราเล่นสกีหน้าหนาว
+snowboard|ˈsnəʊbɔːd|เล่นสโนว์บอร์ด|🏂|He snowboards down the slope.|เขาเล่นสโนว์บอร์ดลงเนิน
+skate|skeɪt|เล่นสเก็ต|⛸️|Kids skate on the ice.|เด็กๆ เล่นสเก็ตบนน้ำแข็ง
+shred|ʃred|เล่นอย่างแรงและเร็ว (ภาษาสแลง: เล่นสโนว์บอร์ด/สเก็ต)|🤙|He shreds the half-pipe.|เขาเล่นฮาล์ฟไปป์อย่างแรงและเร็ว
+bike|baɪk|ขี่จักรยาน|🚲|I bike to the lake.|ฉันขี่จักรยานไปทะเลสาบ
+ride|raɪd|ขี่|🐴|We ride along the beach.|เราขี่ไปตามชายหาด
+wheel|wiːl|เข็นไปบนล้อ|🧑‍🦽|She wheels the cart home.|เธอเข็นรถเข็นกลับบ้าน
+kite|kaɪt|เล่นว่าว|🪁|Kids kite on the beach.|เด็กๆ เล่นว่าวบนชายหาด
+glide|ɡlaɪd|ร่อน, ไถลอย่างราบรื่น|🕊️|Eagles glide above us.|นกอินทรีร่อนอยู่เหนือเรา
+zip|zɪp|พุ่งผ่านอย่างรวดเร็ว, รูดซิป|🧵|They zip down the line.|พวกเขาพุ่งลงตามสายสลิง
+land|lænd|ลงจอด, ลงสู่พื้น|🪂|The parachute landed softly.|ร่มชูชีพลงสู่พื้นอย่างนุ่มนวล`],
+["ตั้งแคมป์ ท่องเที่ยว และพักผ่อน","Camping, Travel & Relaxing",`backpack|ˈbækpæk|เที่ยวแบบแบกเป้|🎒|She backpacks across Asia.|เธอเที่ยวแบบแบกเป้ทั่วเอเชีย
+camp|kæmp|ตั้งแคมป์|⛺|We camp by the river.|เราตั้งแคมป์ริมแม่น้ำ
+picnic|ˈpɪknɪk|ปิกนิก|🧺|We picnic in the park.|เราปิกนิกในสวน
+grill|ɡrɪl|ย่าง|🍖|Dad grills the fish.|พ่อย่างปลา
+unpack|ʌnˈpæk|แกะของออก|🧳|Unpack the tent.|แกะเต็นท์ออก
+unhitch|ʌnˈhɪtʃ|ปลดออก (เช่น ปลดรถพ่วง/ม้า)|🚛|Unhitch the trailer.|ปลดรถพ่วงออก
+tour|tʊə|ทัวร์, เที่ยวชม|🚌|We tour the old town.|เราเที่ยวชมเมืองเก่า
+vacation|vəˈkeɪʃən|พักร้อน|🏖️|They vacation in Phuket.|พวกเขาไปพักร้อนที่ภูเก็ต
+venture|ˈventʃə|ผจญภัย, ลองเสี่ยง|⛰️|They venture into the forest.|พวกเขาผจญภัยเข้าไปในป่า
+navigate|ˈnævɪɡeɪt|นำทาง, หาเส้นทาง|🧭|He navigates with a map.|เขานำทางด้วยแผนที่
+lounge|laʊndʒ|นั่งนอนเอกเขนก|🛋️|We lounge by the pool.|เรานั่งนอนเอกเขนกข้างสระ
+bask|bɑːsk|อาบแดด|☀️|Turtles bask on logs.|เต่าอาบแดดบนท่อนไม้
+unwind|ʌnˈwaɪnd|ผ่อนคลาย|🧘|I unwind in nature.|ฉันผ่อนคลายในธรรมชาติ
+stargaze|ˈstɑːɡeɪz|ดูดาว|🌌|We stargaze at night.|เราดูดาวตอนกลางคืน
+birdwatch|ˈbɜːdwɒtʃ|ดูนก|🐦|Grandpa birdwatches daily.|คุณตาดูนกทุกวัน
+watch|wɒtʃ|ดู, เฝ้าดู|👀|Watch the sunset.|ดูพระอาทิตย์ตก`],
+["ล่า หา ค้นหา และสำรวจ","Hunting, Foraging & Exploring",`hunt|hʌnt|ล่า|🏹|They hunt for deer.|พวกเขาล่ากวาง
+fish|fɪʃ|ตกปลา|🎣|Dad fishes at dawn.|พ่อตกปลาตอนรุ่งสาง
+forage|ˈfɒrɪdʒ|หาอาหารตามธรรมชาติ|🍄|We forage for mushrooms.|เราหาเห็ดในป่า
+search|sɜːtʃ|ค้นหา|🔦|They search for the trail.|พวกเขาค้นหาเส้นทางเดิน
+explore|ɪkˈsplɔː|สำรวจ|🗺️|Let us explore the cave.|มาสำรวจถ้ำกัน
+collect|kəˈlekt|เก็บสะสม, เก็บรวบรวม|🐚|Kids collect shells.|เด็กๆ เก็บเปลือกหอย
+track|træk|ติดตามรอย|🐾|He tracks the bear.|เขาติดตามรอยหมี
+trail|treɪl|ตามรอย, ลากตามหลัง|🐕|The dog trails the scent.|สุนัขตามรอยกลิ่น`],
+["ทำสวนและดูแลพืช","Gardening",`garden|ˈɡɑːdən|ทำสวน|🌱|Mom gardens on Sundays.|แม่ทำสวนวันอาทิตย์
+plant|plɑːnt|ปลูก|🌳|We plant trees.|เราปลูกต้นไม้
+cultivate|ˈkʌltɪveɪt|เพาะปลูก, บ่มเพาะ|🌾|Farmers cultivate rice.|เกษตรกรเพาะปลูกข้าว
+mow|məʊ|ตัดหญ้า|🚜|Dad mows the lawn.|พ่อตัดหญ้า
+water|ˈwɔːtə|รดน้ำ|🪴|Water the flowers.|รดน้ำดอกไม้
+tamp|tæmp|กดอัดให้แน่น (เช่น ดิน)|🧱|Tamp down the soil.|กดดินให้แน่น`],
+["อื่นๆ","Others",`golf|ɡɒlf|เล่นกอล์ฟ|⛳|They golf on Sundays.|พวกเขาเล่นกอล์ฟวันอาทิตย์
+wrestle|ˈresəl|ต่อสู้ปล้ำ, ดิ้นรนกับ|🤼|Kids wrestle on the grass.|เด็กๆ ปล้ำกันบนสนามหญ้า
+toss|tɒs|โยน, ขว้างเบาๆ|🥏|Toss me the frisbee.|โยนจานร่อนให้ฉัน
+wave|weɪv|โบกมือ|👋|She waves from the boat.|เธอโบกมือจากเรือ
+whisk|wɪsk|ตีให้เข้ากัน, พาไปอย่างรวดเร็ว|🥄|He whisked us away.|เขาพาพวกเราไปอย่างรวดเร็ว
+wind|waɪnd|คดเคี้ยว, ไขลาน|🌀|The road winds up the hill.|ถนนคดเคี้ยวขึ้นเนิน
+work|wɜːk|ทำงาน|⚒️|Rangers work outdoors.|เจ้าหน้าที่ป่าไม้ทำงานกลางแจ้ง
+worship|ˈwɜːʃɪp|บูชา, ประกอบพิธีทางศาสนา|🛕|They worship at the temple.|พวกเขาประกอบพิธีที่วัด
+gorge|ɡɔːdʒ|กินอย่างตะกละ (gorge on)|🍰|He gorged on cake.|เขากินเค้กอย่างตะกละ`]
+];
+const C=["#ffd6e0","#d6ecff","#d9f5d9","#fff2c2","#e6d9ff","#ffe0cc","#c9f2ee","#f3d9f5"];
+const $=id=>document.getElementById(id);
+let cur=0,voice=null;
+function pick(){const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));
+ voice=v.find(x=>/google uk english male/i.test(x.name))||v.find(x=>/daniel|alex|david|guy|ryan|fred|mark|male|james|george/i.test(x.name))||v[0]||null}
+if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
+function say(t,e){if(e)e.stopPropagation();if(!('speechSynthesis' in window))return;speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice){u.voice=voice;u.lang=voice.lang}u.rate=.85;u.pitch=.8;speechSynthesis.speak(u)}
+function rows(i){return D[i][2].split("\n").map(l=>l.split("|"))}
+function render(){
+ const r=rows(cur);$("sub").textContent=D[cur][1]+" • "+r.length+" คำ";
+ $("tabs").innerHTML=D.map((d,i)=>`<button class="tab${i==cur?' on':''}" data-i="${i}">${i+1}. ${d[0]}</button>`).join("");
+ $("grid").innerHTML=r.map((x,i)=>{const c=C[(i+cur)%C.length];return `<div class="card" data-i="${i}"><div class="in">
+ <div class="face" style="background:${c}"><button class="spk" data-s="${i}" title="ฟังเสียง">🔊</button><div class="em">${x[3]}</div><div class="w">${x[0]}</div><div class="ph">/${x[1]}/</div></div>
+ <div class="face back" style="background:${c}"><div class="th">${x[2]}</div></div></div></div>`}).join("");
+ $("tb").innerHTML=r.map((x,i)=>`<tr><td>${i+1}</td><td class="w2">${x[0]}</td><td class="p">/${x[1]}/</td><td>${x[2]}</td><td>${x[4]}</td><td>${x[5]}</td><td><button data-t="${i}" title="ฟัง">🔊</button></td></tr>`).join("");
+}
+document.addEventListener("click",e=>{
+ const t=e.target.closest(".tab");if(t){cur=+t.dataset.i;render();return}
+ const s=e.target.closest("[data-s]");if(s){say(rows(cur)[s.dataset.s][0],e);return}
+ const b=e.target.closest("[data-t]");if(b){say(rows(cur)[b.dataset.t][4]);return}
+ const c=e.target.closest(".card");if(c){c.classList.toggle("f");if(!c.classList.contains("f"))say(rows(cur)[c.dataset.i][0])}
+});
+render();
+</script></body></html>

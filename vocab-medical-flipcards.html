@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Health &amp; Medical Actions</title>
+<link href="https://fonts.googleapis.com/css2?family=ABeeZee&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf8ff;--tx:#2b2b36;--sf:#fff;--ln:#eadff3;--ac:#b9a3e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a24;--tx:#eee9f5;--sf:#2a2634;--ln:#403a4e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Thai",system-ui,sans-serif;padding:16px}
+h1{font-family:ABeeZee,sans-serif;text-align:center;margin:8px 0 14px;font-size:1.6rem}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;justify-content:safe center;flex-wrap:wrap}
+.tab{border:0;border-radius:999px;padding:9px 16px;font:600 .85rem "Noto Sans Thai",sans-serif;cursor:pointer;background:var(--sf);color:var(--tx);box-shadow:0 3px 10px rgba(120,90,160,.15);transition:.2s}
+.tab.on{background:var(--ac);color:#2b2b36;transform:translateY(-2px)}
+.sub{text-align:center;opacity:.7;font-size:.85rem;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;max-width:1100px;margin:0 auto}
+.card{height:190px;perspective:900px;cursor:pointer}
+.in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.card.f .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;box-shadow:0 8px 20px rgba(100,80,140,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center;color:#222}
+.back{transform:rotateY(180deg)}
+.em{font-size:3.2rem;line-height:1}
+.w{font-family:ABeeZee,sans-serif;font-size:1.45rem;color:#000;margin-top:6px}
+.ph{font-family:"Times New Roman",Times,serif;font-size:.95rem}
+.th{font-size:1.4rem;font-weight:600}
+.spk{position:absolute;top:8px;right:8px;border:0;background:rgba(255,255,255,.7);border-radius:50%;width:34px;height:34px;font-size:1rem;cursor:pointer}
+.wrap{max-width:1100px;margin:28px auto 0;overflow-x:auto;border-radius:18px;box-shadow:0 6px 18px rgba(100,80,140,.15);background:var(--sf)}
+table{border-collapse:collapse;width:100%;min-width:700px;font-size:.9rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--ln);vertical-align:top}
+th{background:var(--ac);color:#2b2b36;position:sticky;top:0}
+td.w2{font-family:ABeeZee,sans-serif;font-weight:700}
+td.p{font-family:"Times New Roman",serif}
+td button{border:0;background:none;cursor:pointer;font-size:1rem}
+</style></head><body>
+<h1>🩺 Health &amp; Medical Actions</h1>
+<div class="tabs" id="tabs"></div>
+<div class="sub" id="sub"></div>
+<div class="grid" id="grid"></div>
+<div class="wrap"><table><thead><tr><th>#</th><th>Vocabulary</th><th>Phonetics</th><th>ความหมาย</th><th>Example sentence</th><th>แปลประโยค</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<script>
+const D=[
+["อาการและปฏิกิริยาของร่างกาย","Symptoms & Body Reactions",`ache|eɪk|ปวดตื้อๆ|🤕|My head aches.|ฉันปวดหัวตื้อๆ
+cough|kɒf|ไอ|😷|He coughs at night.|เขาไอตอนกลางคืน
+sneeze|sniːz|จาม|🤧|I sneeze in spring.|ฉันจามในหน้าใบไม้ผลิ
+sniff|snɪf|สูดน้ำมูก, ดม|👃|She sniffs from a cold.|เธอสูดน้ำมูกเพราะเป็นหวัด
+vomit|ˈvɒmɪt|อาเจียน|🤮|The child vomited.|เด็กอาเจียน
+nauseate|ˈnɔːzieɪt|ทำให้คลื่นไส้|🤢|The smell nauseates me.|กลิ่นนั้นทำให้ฉันคลื่นไส้
+urinate|ˈjʊərɪneɪt|ปัสสาวะ|🚽|He urinates often.|เขาปัสสาวะบ่อย
+sweat|swet|เหงื่อออก|😓|I sweat a lot.|ฉันเหงื่อออกมาก
+perspire|pəˈspaɪə|เหงื่อออก (สุภาพ)|💦|Athletes perspire heavily.|นักกีฬาเหงื่อออกมาก
+shiver|ˈʃɪvə|ตัวสั่นเพราะหนาว/กลัว|🥶|I shiver in the cold.|ฉันตัวสั่นเพราะหนาว
+tremble|ˈtrembəl|สั่นเทา|😨|Her hands tremble.|มือของเธอสั่นเทา
+twitch|twɪtʃ|กระตุก|👁️|My eye twitches.|ตาของฉันกระตุก
+flinch|flɪntʃ|สะดุ้ง, ผงะ|😖|He flinched at the needle.|เขาสะดุ้งเมื่อเห็นเข็ม
+faint|feɪnt|เป็นลม|😵|She fainted in the heat.|เธอเป็นลมเพราะอากาศร้อน
+swoon|swuːn|เป็นลม (เชิงวรรณกรรม), หลงใหลจนเคลิ้ม|😍|Fans swoon over him.|แฟนๆ หลงใหลเขาจนเคลิ้ม
+breathe|briːð|หายใจ|🌬️|Breathe in slowly.|หายใจเข้าช้าๆ
+exhale|eksˈheɪl|หายใจออก|💨|Exhale slowly.|หายใจออกช้าๆ
+gasp|ɡɑːsp|หอบหายใจ, ตกใจจนอ้าปากค้าง|😲|She gasped in shock.|เธออ้าปากค้างด้วยความตกใจ
+throb|θrɒb|ปวดตุบๆ|💥|My finger throbs.|นิ้วของฉันปวดตุบๆ
+tingle|ˈtɪŋɡəl|รู้สึกซ่าๆ, ชา|⚡|My foot tingles.|เท้าของฉันรู้สึกซ่าๆ
+tickle|ˈtɪkəl|จั๊กจี้, คัน|🤣|My throat tickles.|คอของฉันคัน
+numb|nʌm|ทำให้ชา|🧊|The cold numbed my hands.|ความหนาวทำให้มือฉันชา
+swell|swel|บวม|🦶|My ankle swelled up.|ข้อเท้าของฉันบวม
+cramp|kræmp|เป็นตะคริว|🦵|My leg cramped.|ขาของฉันเป็นตะคริว
+spasm|ˈspæzəm|เกร็งกระตุก|⚡|His back spasmed.|หลังของเขาเกร็งกระตุก
+seize|siːz|จับ, เกร็งชัก (seize up)|🔒|My back seized up.|หลังของฉันเกร็งแข็ง
+stumble|ˈstʌmbəl|สะดุด, เดินเซ|🥴|He stumbled and fell.|เขาสะดุดล้ม
+slump|slʌmp|ฟุบลง, ทรุดตัว|😩|She slumped in the chair.|เธอฟุบลงบนเก้าอี้
+seep|siːp|ซึมออก|🩸|Blood seeped through the bandage.|เลือดซึมออกมาทางผ้าพันแผล
+scratch|skrætʃ|เกา|🐜|Do not scratch the bite.|อย่าเการอยกัด
+teethe|tiːð|ฟันกำลังขึ้น|👶|The baby is teething.|ทารกกำลังฟันขึ้น
+toss|tɒs|พลิกตัวไปมา (toss and turn)|🛌|I tossed and turned all night.|ฉันพลิกตัวไปมาทั้งคืน
+unsettle|ʌnˈsetəl|ทำให้ไม่สบาย, ทำให้กระสับกระส่าย|😣|Spicy food unsettles my stomach.|อาหารเผ็ดทำให้ท้องฉันไม่สบาย
+feel|fiːl|รู้สึก|🤒|I feel dizzy.|ฉันรู้สึกเวียนหัว
+sense|sens|รับรู้, สัมผัสได้|🧠|I sense a pain in my chest.|ฉันรู้สึกถึงอาการเจ็บที่หน้าอก
+suffer|ˈsʌfə|ทุกข์ทรมาน, เจ็บป่วย|😖|He suffers from asthma.|เขาป่วยเป็นโรคหอบหืด
+tolerate|ˈtɒləreɪt|ทนได้, อดทน|😐|I cannot tolerate the pain.|ฉันทนความเจ็บปวดไม่ได้`],
+["ความเจ็บป่วย บาดเจ็บ และอาการทรุด","Illness, Injury & Deterioration",`contract|kənˈtrækt|ติดโรค|🦠|He contracted the flu.|เขาติดไข้หวัดใหญ่
+infect|ɪnˈfekt|ติดเชื้อ, ทำให้ติดเชื้อ|🧫|Germs infect the wound.|เชื้อโรคทำให้แผลติดเชื้อ
+poison|ˈpɔɪzən|วางยาพิษ, ทำให้เป็นพิษ|☠️|Bad food poisoned him.|อาหารเสียทำให้เขาเป็นพิษ
+toxify|ˈtɒksɪfaɪ|ทำให้เป็นพิษ|🧪|Waste toxifies the water.|ของเสียทำให้น้ำเป็นพิษ
+overdose|ˈəʊvədəʊs|ใช้ยาเกินขนาด|💊|Never overdose on medicine.|ห้ามใช้ยาเกินขนาด
+overexert|ˌəʊvərɪɡˈzɜːt|ออกแรงมากเกินไป|🏋️|Do not overexert yourself.|อย่าออกแรงมากเกินไป
+sprain|spreɪn|แพลง|🦶|She sprained her ankle.|เธอข้อเท้าแพลง
+strain|streɪn|ฉีกตึง, ยอก|💪|He strained a muscle.|เขากล้ามเนื้อฉีกตึง
+hemorrhage|ˈhemərɪdʒ|เลือดออกมาก (UK: haemorrhage)|🩸|The wound hemorrhaged.|แผลมีเลือดออกมาก
+paralyze|ˈpærəlaɪz|ทำให้เป็นอัมพาต|🧍|The injury paralyzed his leg.|การบาดเจ็บทำให้ขาของเขาเป็นอัมพาต
+degenerate|dɪˈdʒenəreɪt|เสื่อมสภาพ|🦴|Joints degenerate with age.|ข้อต่อเสื่อมตามอายุ
+emaciate|ɪˈmeɪsieɪt|ทำให้ผอมแห้ง|🥀|Illness emaciated him.|ความเจ็บป่วยทำให้เขาผอมแห้ง
+malfunction|mælˈfʌŋkʃən|ทำงานผิดปกติ|⚠️|The kidney malfunctions.|ไตทำงานผิดปกติ
+perforate|ˈpɜːfəreɪt|ทะลุ, เป็นรู|🕳️|An ulcer can perforate the stomach.|แผลอาจทำให้กระเพาะทะลุ
+deflate|dɪˈfleɪt|แฟบ, ลมออก|🎈|The lung deflated.|ปอดแฟบ
+smother|ˈsmʌðə|ทำให้หายใจไม่ออก, ปิดทับ|🛏️|The blanket smothered him.|ผ้าห่มทำให้เขาหายใจไม่ออก
+suffocate|ˈsʌfəkeɪt|หายใจไม่ออก, ขาดอากาศ|😮‍💨|He nearly suffocated.|เขาเกือบขาดอากาศหายใจ
+strangle|ˈstræŋɡəl|รัดคอ|🧣|The scarf strangled him.|ผ้าพันคอรัดคอเขา
+ulcerate|ˈʌlsəreɪt|เป็นแผลเปื่อย|🔴|The skin ulcerated.|ผิวหนังเป็นแผลเปื่อย
+tumefy|ˈtjuːmɪfaɪ|บวมโต|🎈|The gland tumefied.|ต่อมบวมโต
+incubate|ˈɪŋkjəbeɪt|ฟักตัว (เชื้อโรค), กกไข่|🥚|The virus incubates for days.|ไวรัสฟักตัวหลายวัน
+surge|sɜːdʒ|พุ่งสูงขึ้น (เช่น ความดัน)|📈|His blood pressure surged.|ความดันของเขาพุ่งสูงขึ้น
+trigger|ˈtrɪɡə|กระตุ้นให้เกิด|🎯|Dust triggers my allergy.|ฝุ่นกระตุ้นอาการแพ้ของฉัน
+shock|ʃɒk|ทำให้ช็อก|⚡|The news shocked her.|ข่าวนั้นทำให้เธอช็อก
+torment|tɔːˈment|ทรมาน (กริยา)|😖|Pain tormented him.|ความเจ็บปวดทรมานเขา
+undermine|ˌʌndəˈmaɪn|บั่นทอน, ทำให้อ่อนแอลง|📉|Stress undermines health.|ความเครียดบั่นทอนสุขภาพ`],
+["ตรวจและวินิจฉัย","Examining & Diagnosing",`diagnose|ˌdaɪəɡˈnəʊz|วินิจฉัย|🩺|Doctors diagnose illness.|แพทย์วินิจฉัยโรค
+pre-diagnose|ˌpriːˈdaɪəɡnəʊz|วินิจฉัยเบื้องต้น|📋|Nurses pre-diagnose patients.|พยาบาลวินิจฉัยเบื้องต้นผู้ป่วย
+assess|əˈses|ประเมิน|📝|Assess the injury.|ประเมินอาการบาดเจ็บ
+evaluate|ɪˈvæljueɪt|ประเมินค่า|⭐|Evaluate the results.|ประเมินผลลัพธ์
+check|tʃek|ตรวจสอบ|☑️|Check your pulse.|ตรวจชีพจรของคุณ
+inspect|ɪnˈspekt|ตรวจดูอย่างละเอียด|🔍|Inspect the wound.|ตรวจดูแผลอย่างละเอียด
+auscultate|ˈɔːskəlteɪt|ฟังเสียงในร่างกาย (ใช้หูฟัง)|🩺|Doctors auscultate the lungs.|แพทย์ฟังเสียงปอด
+palpate|ˈpælpeɪt|คลำตรวจ|🖐️|He palpates the abdomen.|เขาคลำตรวจหน้าท้อง
+biopsy|ˈbaɪɒpsi|ตัดชิ้นเนื้อตรวจ (ส่วนใหญ่เป็นคำนาม)|🔬|They will biopsy the lump.|พวกเขาจะตัดชิ้นเนื้อก้อนนั้นไปตรวจ
+scan|skæn|สแกน|🩻|Scan the brain.|สแกนสมอง
+screen|skriːn|คัดกรอง|🧪|We screen for cancer.|เราคัดกรองมะเร็ง
+pre-screen|ˌpriːˈskriːn|คัดกรองเบื้องต้น|📋|Nurses pre-screen visitors.|พยาบาลคัดกรองผู้มาเยือนเบื้องต้น
+triage|ˈtriːɑːʒ|คัดแยกผู้ป่วยตามความเร่งด่วน|🚑|Nurses triage the patients.|พยาบาลคัดแยกผู้ป่วยตามความเร่งด่วน
+monitor|ˈmɒnɪtə|ติดตามอาการ|📈|Monitor his heartbeat.|ติดตามการเต้นของหัวใจเขา
+elicit|ɪˈlɪsɪt|ดึงข้อมูล/ปฏิกิริยาออกมา|🔨|The doctor elicits a reflex.|หมอกระตุ้นให้เกิดรีเฟลกซ์
+consult|kənˈsʌlt|ปรึกษา|👨‍⚕️|Consult a specialist.|ปรึกษาผู้เชี่ยวชาญ
+undress|ʌnˈdres|ถอดเสื้อผ้า (เพื่อตรวจ)|👕|Please undress for the exam.|กรุณาถอดเสื้อผ้าเพื่อตรวจ
+validate|ˈvælɪdeɪt|ยืนยันความถูกต้อง|✅|Validate the test result.|ยืนยันความถูกต้องของผลตรวจ
+verify|ˈverɪfaɪ|ตรวจสอบความถูกต้อง|✔️|Verify the patient name.|ตรวจสอบชื่อผู้ป่วย
+troubleshoot|ˈtrʌbəlʃuːt|หาสาเหตุของปัญหา|🛠️|Troubleshoot the cause.|หาสาเหตุของปัญหา`],
+["รักษาและให้ยา","Treating & Medicating",`treat|triːt|รักษา|🏥|Doctors treat patients.|แพทย์รักษาผู้ป่วย
+cure|kjʊə|รักษาให้หาย|💊|Antibiotics cure infection.|ยาปฏิชีวนะรักษาการติดเชื้อให้หาย
+remedy|ˈremədi|เยียวยา, แก้ไข|🌿|Rest can remedy stress.|การพักผ่อนช่วยเยียวยาความเครียด
+prescribe|prɪˈskraɪb|สั่งจ่ายยา|📝|The doctor prescribed pills.|หมอสั่งจ่ายยาเม็ด
+dispense|dɪˈspens|จ่ายยา, แจกจ่าย|💊|Pharmacists dispense drugs.|เภสัชกรจ่ายยา
+medicate|ˈmedɪkeɪt|ให้ยา, รักษาด้วยยา|💉|They medicate the patient.|พวกเขาให้ยาผู้ป่วย
+take|teɪk|กิน (ยา)|💊|Take one pill daily.|กินยาหนึ่งเม็ดทุกวัน
+inject|ɪnˈdʒekt|ฉีดยา|💉|Nurses inject the vaccine.|พยาบาลฉีดวัคซีน
+infuse|ɪnˈfjuːz|ให้สารละลายทางหลอดเลือด|💧|They infuse saline.|พวกเขาให้น้ำเกลือทางหลอดเลือด
+transfuse|trænzˈfjuːz|ให้เลือด|🩸|Doctors transfuse blood.|แพทย์ให้เลือด
+syringe|sɪˈrɪndʒ|ฉีดล้างด้วยกระบอกฉีดยา|💉|Syringe the ear gently.|ฉีดล้างหูเบาๆ
+sedate|sɪˈdeɪt|ให้ยากล่อมประสาท|😴|They sedated the patient.|พวกเขาให้ยากล่อมประสาทผู้ป่วย
+soothe|suːð|บรรเทา, ปลอบประโลม|🧴|Cream soothes the skin.|ครีมช่วยบรรเทาผิว
+massage|ˈmæsɑːʒ|นวด|💆|Massage the sore muscle.|นวดกล้ามเนื้อที่ปวด
+stimulate|ˈstɪmjəleɪt|กระตุ้น|⚡|The drug stimulates the heart.|ยากระตุ้นหัวใจ
+detoxify|diːˈtɒksɪfaɪ|ล้างพิษ|🍵|Tea helps detoxify the body.|ชาช่วยล้างพิษในร่างกาย
+target|ˈtɑːɡɪt|มุ่งเป้า (รักษาเฉพาะจุด)|🎯|The drug targets tumors.|ยานี้มุ่งรักษาเนื้องอก
+uncapsule|ʌnˈkæpsjuːl|แกะแคปซูล (ไม่ใช่คำมาตรฐาน)|💊|He uncapsules the pill.|เขาแกะแคปซูลยา`],
+["ผ่าตัดและหัตถการ","Surgery & Procedures",`operate|ˈɒpəreɪt|ผ่าตัด, ปฏิบัติการ|🏥|Surgeons operate daily.|ศัลยแพทย์ผ่าตัดทุกวัน
+amputate|ˈæmpjuteɪt|ตัดอวัยวะ|✂️|They amputated the leg.|พวกเขาตัดขา
+anesthetize|əˈniːsθətaɪz|วางยาสลบ (UK: anaesthetise)|😴|Doctors anesthetize patients.|แพทย์วางยาสลบผู้ป่วย
+cauterize|ˈkɔːtəraɪz|จี้แผลด้วยความร้อน|🔥|They cauterize the wound.|พวกเขาจี้แผลด้วยความร้อน
+catheterize|ˈkæθətəraɪz|ใส่สายสวน|🧪|Nurses catheterize patients.|พยาบาลใส่สายสวนผู้ป่วย
+intubate|ˈɪntjubeɪt|ใส่ท่อช่วยหายใจ|🫁|They intubate the patient.|พวกเขาใส่ท่อช่วยหายใจผู้ป่วย
+aspirate|ˈæspɪreɪt|ดูดของเหลวออก|💉|Aspirate the fluid.|ดูดของเหลวออก
+drain|dreɪn|ระบายของเหลวออก|🪣|Drain the abscess.|ระบายหนองออก
+syphon|ˈsaɪfən|ดูดถ่ายของเหลว (สะกดมาตรฐาน siphon)|🧪|Syphon the fluid out.|ดูดถ่ายของเหลวออก
+tap|tæp|เจาะระบายของเหลว|💧|Doctors tap the fluid.|แพทย์เจาะระบายของเหลว
+phlebotomize|flɪˈbɒtəmaɪz|เจาะเลือด|🩸|Nurses phlebotomize patients.|พยาบาลเจาะเลือดผู้ป่วย
+dialyze|ˈdaɪəlaɪz|ฟอกไต|🧪|They dialyze patients weekly.|พวกเขาฟอกไตให้ผู้ป่วยทุกสัปดาห์
+graft|ɡrɑːft|ปลูกถ่ายผิวหนัง/เนื้อเยื่อ|🩹|They graft the skin.|พวกเขาปลูกถ่ายผิวหนัง
+transplant|trænsˈplɑːnt|ปลูกถ่ายอวัยวะ|❤️|Surgeons transplant hearts.|ศัลยแพทย์ปลูกถ่ายหัวใจ
+trepan|trɪˈpæn|เจาะกะโหลกศีรษะ|💀|Surgeons trepan the skull.|ศัลยแพทย์เจาะกะโหลกศีรษะ
+sew|səʊ|เย็บ|🪡|Sew the cut.|เย็บแผล
+stitch|stɪtʃ|เย็บแผล|🧵|Stitch the wound.|เย็บแผล
+terminate|ˈtɜːmɪneɪt|ยุติ (เช่น การตั้งครรภ์)|⛔|Doctors terminate the treatment.|แพทย์ยุติการรักษา
+unblock|ʌnˈblɒk|ทะลวงสิ่งอุดตัน|🩺|Unblock the artery.|ทะลวงหลอดเลือดที่อุดตัน`],
+["ปฐมพยาบาลและดูแลบาดแผล","First Aid & Wound Care",`bandage|ˈbændɪdʒ|พันผ้า, พันแผล|🩹|Bandage the wound.|พันแผล
+splint|splɪnt|ดามกระดูก|🦴|Splint the broken arm.|ดามแขนที่หัก
+sling|slɪŋ|คล้องแขนด้วยผ้า|💪|Sling the injured arm.|คล้องแขนที่บาดเจ็บ
+immobilize|ɪˈməʊbəlaɪz|ตรึงให้อยู่นิ่ง|🛑|Immobilize the leg.|ตรึงขาไว้ให้นิ่ง
+stabilize|ˈsteɪbəlaɪz|ทำให้อาการคงที่|⚓|They stabilized the patient.|พวกเขาทำให้อาการผู้ป่วยคงที่
+resuscitate|rɪˈsʌsɪteɪt|ช่วยชีวิต, ปั๊มหัวใจ|❤️‍🩹|They resuscitated him.|พวกเขาช่วยชีวิตเขา
+irrigate|ˈɪrɪɡeɪt|ล้างด้วยน้ำเกลือ|🚿|Irrigate the wound.|ล้างแผลด้วยน้ำเกลือ
+swab|swɒb|เช็ดด้วยสำลี, ป้ายเก็บตัวอย่าง|🧪|Swab the throat.|ป้ายเก็บตัวอย่างจากคอ
+patch|pætʃ|ปะ, ปิดแผ่นแปะ|🩹|Patch the cut.|ปิดแผ่นแปะที่แผล
+truss|trʌs|มัดให้แน่น, พยุงด้วยสายรัด|🪢|Truss the injured limb.|มัดแขนขาที่บาดเจ็บให้แน่น
+unbrace|ʌnˈbreɪs|ถอดสายรัด/อุปกรณ์พยุง|🦵|Unbrace the knee.|ถอดอุปกรณ์พยุงเข่า
+unlace|ʌnˈleɪs|แก้เชือกรองเท้า/ชุดรัด|👟|Unlace his boot.|แก้เชือกรองเท้าบูตของเขา
+tighten|ˈtaɪtən|รัดให้แน่น|🔧|Tighten the bandage.|รัดผ้าพันแผลให้แน่น
+tilt|tɪlt|เอียง (เช่น เงยศีรษะ)|🙆|Tilt his head back.|เงยศีรษะเขาไปด้านหลัง
+trim|trɪm|ตัดแต่ง (เช่น เล็บ, ขอบแผล)|✂️|Trim the nails.|ตัดเล็บ
+unplug|ʌnˈplʌɡ|ถอดปลั๊ก, เอาสิ่งอุดตันออก|🔌|Unplug the monitor.|ถอดปลั๊กเครื่องมอนิเตอร์
+ventilate|ˈventɪleɪt|ช่วยหายใจ, ระบายอากาศ|🫁|They ventilate the patient.|พวกเขาช่วยหายใจผู้ป่วย`],
+["สุขอนามัยและการป้องกัน","Hygiene & Prevention",`cleanse|klenz|ชำระล้าง|🧼|Cleanse the wound.|ชำระล้างแผล
+scrub|skrʌb|ขัดล้าง (เช่น ล้างมือก่อนผ่าตัด)|🧽|Surgeons scrub their hands.|ศัลยแพทย์ขัดล้างมือ
+disinfect|ˌdɪsɪnˈfekt|ฆ่าเชื้อ|🦠|Disinfect the tools.|ฆ่าเชื้อเครื่องมือ
+sanitize|ˈsænɪtaɪz|ทำให้ถูกสุขลักษณะ|🧴|Sanitize your hands.|ทำให้มือสะอาดปลอดเชื้อ
+sterilize|ˈsterɪlaɪz|ทำให้ปลอดเชื้อ|♨️|Sterilize the needles.|ฆ่าเชื้อเข็ม
+decontaminate|ˌdiːkənˈtæmɪneɪt|กำจัดสิ่งปนเปื้อน|🧪|They decontaminate the room.|พวกเขากำจัดสิ่งปนเปื้อนในห้อง
+pasteurize|ˈpɑːstʃəraɪz|พาสเจอร์ไรส์|🥛|They pasteurize milk.|พวกเขาพาสเจอร์ไรส์นม
+isolate|ˈaɪsəleɪt|แยกกัก|🚧|Isolate the sick patients.|แยกกักผู้ป่วย
+vaccinate|ˈvæksɪneɪt|ฉีดวัคซีน|💉|We vaccinate children.|เราฉีดวัคซีนให้เด็กๆ
+immunize|ˈɪmjunaɪz|สร้างภูมิคุ้มกัน|🛡️|Shots immunize against flu.|การฉีดยาสร้างภูมิคุ้มกันไข้หวัดใหญ่
+inoculate|ɪˈnɒkjəleɪt|ปลูกฝี, ฉีดเชื้ออ่อน|💉|They inoculate the herd.|พวกเขาฉีดวัคซีนให้ฝูงสัตว์
+prevent|prɪˈvent|ป้องกัน|🚫|Masks prevent infection.|หน้ากากป้องกันการติดเชื้อ`],
+["ฟื้นฟูและดูแลสุขภาพ","Recovery & Care",`heal|hiːl|หาย, สมานแผล|💚|The wound healed.|แผลสมานแล้ว
+recover|rɪˈkʌvə|ฟื้นตัว|🌱|He recovers quickly.|เขาฟื้นตัวเร็ว
+convalesce|ˌkɒnvəˈles|พักฟื้น|🛏️|She convalesced at home.|เธอพักฟื้นอยู่ที่บ้าน
+rehabilitate|ˌriːəˈbɪlɪteɪt|ฟื้นฟูสมรรถภาพ|🧑‍🦽|They rehabilitate patients.|พวกเขาฟื้นฟูสมรรถภาพผู้ป่วย
+rest|rest|พักผ่อน|😴|Rest for a week.|พักผ่อนหนึ่งสัปดาห์
+unwind|ʌnˈwaɪnd|ผ่อนคลาย|🧘|I unwind with music.|ฉันผ่อนคลายด้วยเสียงเพลง
+exercise|ˈeksəsaɪz|ออกกำลังกาย|🏃|Exercise every day.|ออกกำลังกายทุกวัน
+diet|ˈdaɪət|ควบคุมอาหาร|🥗|He is dieting.|เขากำลังควบคุมอาหาร
+fast|fɑːst|อดอาหาร|⏳|You must fast before the test.|งดอาหารก่อนตรวจ
+hydrate|haɪˈdreɪt|ดื่มน้ำให้เพียงพอ, เติมความชุ่มชื้น|💧|Hydrate well.|ดื่มน้ำให้เพียงพอ
+nurse|nɜːs|พยาบาล, ดูแลผู้ป่วย|👩‍⚕️|She nurses her mother.|เธอดูแลแม่ที่ป่วย
+tend|tend|ดูแล, รักษา|🤲|Nurses tend the sick.|พยาบาลดูแลผู้ป่วย
+counsel|ˈkaʊnsəl|ให้คำปรึกษา|🛋️|She counsels patients.|เธอให้คำปรึกษาผู้ป่วย
+undergo|ˌʌndəˈɡəʊ|รับการ (รักษา/ผ่าตัด)|🏥|He underwent surgery.|เขาเข้ารับการผ่าตัด
+discharge|dɪsˈtʃɑːdʒ|ให้ออกจากโรงพยาบาล, ขับสิ่งคัดหลั่ง|🚪|They discharged him today.|พวกเขาให้เขาออกจากโรงพยาบาลวันนี้
+practice|ˈpræktɪs|ประกอบวิชาชีพ (UK: กริยาสะกด practise)|⚕️|She practices medicine.|เธอประกอบวิชาชีพแพทย์
+survive|səˈvaɪv|รอดชีวิต|🎗️|He survived the crash.|เขารอดชีวิตจากอุบัติเหตุ
+thrive|θraɪv|เจริญเติบโตดี, แข็งแรงขึ้น|🌻|Babies thrive with care.|ทารกเติบโตแข็งแรงเมื่อได้รับการดูแล
+trust|trʌst|ไว้ใจ|🤝|Patients trust their doctor.|ผู้ป่วยไว้ใจแพทย์ของตน`],
+["คำกริยาทั่วไปที่ไม่เกี่ยวกับการแพทย์โดยตรง","General Verbs",`nudge|nʌdʒ|สะกิด, ผลักเบาๆ|🤜|He nudged my arm.|เขาสะกิดแขนฉัน
+obviate|ˈɒbvieɪt|ขจัด, ทำให้ไม่จำเป็น|🚫|This obviates the need for surgery.|สิ่งนี้ทำให้ไม่ต้องผ่าตัด
+scribble|ˈskrɪbəl|เขียนยุกยิก|✍️|He scribbled a note.|เขาเขียนโน้ตยุกยิก
+simulate|ˈsɪmjəleɪt|จำลอง|🕹️|They simulate an operation.|พวกเขาจำลองการผ่าตัด
+systematize|ˈsɪstəmətaɪz|ทำให้เป็นระบบ|🗂️|Systematize the records.|ทำให้ประวัติเป็นระบบ
+tack|tæk|ตอกหมุด, เย็บหลวมๆ|📌|Tack the notice up.|ตอกหมุดติดประกาศ
+tamper|ˈtæmpə|แทรกแซง, ยุ่งกับ|🚫|Do not tamper with the pills.|อย่ายุ่งกับยา
+tease|tiːz|แหย่, แกล้ง|😜|Do not tease the child.|อย่าแกล้งเด็ก
+temper|ˈtempə|ปรับให้พอดี, ทำให้ผ่อนคลาย|🌡️|Tea tempers the stress.|ชาช่วยผ่อนคลายความเครียด
+thicken|ˈθɪkən|ทำให้ข้นขึ้น|🍲|Thicken the soup.|ทำให้ซุปข้นขึ้น
+thrum|θrʌm|ดีดเบาๆ, เสียงหึ่งๆ|🎸|The machine thrums.|เครื่องจักรส่งเสียงหึ่งๆ
+thwart|θwɔːt|ขัดขวาง|🛑|They thwarted the plan.|พวกเขาขัดขวางแผน
+top|tɒp|ปิดด้านบน, เหนือกว่า|🔝|Top the jar with a lid.|ปิดฝาโหลดด้านบน
+traverse|trəˈvɜːs|เดินทางข้าม|🌉|They traverse the valley.|พวกเขาเดินทางข้ามหุบเขา
+tread|tred|เหยียบ, ย่ำ|👣|Tread carefully.|ย่างเท้าอย่างระวัง
+triple|ˈtrɪpəl|เพิ่มเป็นสามเท่า|3️⃣|Sales tripled.|ยอดขายเพิ่มเป็นสามเท่า
+trivialize|ˈtrɪviəlaɪz|ทำให้ดูเป็นเรื่องเล็กน้อย|😶|Do not trivialize pain.|อย่าทำให้ความเจ็บปวดดูเป็นเรื่องเล็ก
+trot|trɒt|วิ่งเหยาะๆ|🐴|The horse trots.|ม้าวิ่งเหยาะๆ
+truncate|trʌŋˈkeɪt|ตัดให้สั้นลง|📏|Truncate the text.|ตัดข้อความให้สั้นลง
+tweak|twiːk|ปรับเล็กน้อย|🎛️|Tweak the dose.|ปรับขนาดยาเล็กน้อย
+unfetter|ʌnˈfetə|ปลดโซ่ตรวน, ปลดปล่อย|⛓️|They unfettered the prisoner.|พวกเขาปลดโซ่ตรวนนักโทษ
+unify|ˈjuːnɪfaɪ|รวมเป็นหนึ่ง|🤝|Unify the team.|รวมทีมเป็นหนึ่งเดียว
+unlatch|ʌnˈlætʃ|ปลดสลัก|🚪|Unlatch the door.|ปลดสลักประตู
+unravel|ʌnˈrævəl|คลายปม|🧶|Unravel the mystery.|คลายปมปริศนา
+unseam|ʌnˈsiːm|ลอกตะเข็บออก|🧵|Unseam the sleeve.|ลอกตะเข็บแขนเสื้อ
+update|ʌpˈdeɪt|อัปเดต|🆕|Update the records.|อัปเดตประวัติ
+upgrade|ʌpˈɡreɪd|อัปเกรด|⬆️|Upgrade the equipment.|อัปเกรดอุปกรณ์
+valorize|ˈvæləraɪz|เพิ่มมูลค่า, ยกย่องคุณค่า|💎|They valorize local herbs.|พวกเขาเพิ่มมูลค่าสมุนไพรท้องถิ่น
+vaporize|ˈveɪpəraɪz|ทำให้กลายเป็นไอ|♨️|Heat vaporizes water.|ความร้อนทำให้น้ำกลายเป็นไอ`],
+["คำนาม คุณศัพท์ และคำที่ไม่ใช่กริยา","Non-verbs",`symptom|ˈsɪmptəm|นาม: อาการ|🤒|Fever is a symptom.|ไข้เป็นอาการอย่างหนึ่ง
+symptomatology|ˌsɪmptəməˈtɒlədʒi|นาม: วิทยาการอาการวิทยา|📚|He studies symptomatology.|เขาศึกษาอาการวิทยา
+trauma|ˈtrɔːmə|นาม: บาดแผลทางกายหรือใจ|💔|She suffered a trauma.|เธอได้รับบาดแผลทางใจ
+tumor|ˈtjuːmə|นาม: เนื้องอก (UK: tumour)|🔬|The tumor is small.|เนื้องอกมีขนาดเล็ก
+surgeon|ˈsɜːdʒən|นาม: ศัลยแพทย์|👨‍⚕️|The surgeon is skilled.|ศัลยแพทย์มีฝีมือ
+surgically|ˈsɜːdʒɪkli|วิเศษณ์: ด้วยการผ่าตัด|🏥|It was removed surgically.|มันถูกนำออกด้วยการผ่าตัด
+stretcher|ˈstretʃə|นาม: เปลหามผู้ป่วย|🛏️|Carry him on a stretcher.|หามเขาบนเปล
+tourniquet|ˈtʊənɪkeɪ|นาม: ผ้ารัดห้ามเลือด|🩸|Apply a tourniquet.|ใช้ผ้ารัดห้ามเลือด
+tonsillectomy|ˌtɒnsɪˈlektəmi|นาม: การผ่าตัดต่อมทอนซิล|👄|He had a tonsillectomy.|เขาผ่าตัดต่อมทอนซิล
+tracheotomy|ˌtrækiˈɒtəmi|นาม: การเจาะคอ|🫁|A tracheotomy saved her.|การเจาะคอช่วยชีวิตเธอ
+ultrasound|ˈʌltrəsaʊnd|นาม: อัลตราซาวนด์ (ต้นฉบับพิมพ์ /ˈʌl.trə.saɪnd/ ผิด)|📡|She had an ultrasound.|เธอตรวจอัลตราซาวนด์
+thermography|θɜːˈmɒɡrəfi|นาม: การถ่ายภาพความร้อน|🌡️|Thermography detects heat.|การถ่ายภาพความร้อนตรวจจับความร้อน
+telemedicine|ˈtelɪˌmedɪsən|นาม: การแพทย์ทางไกล|💻|Telemedicine saves time.|การแพทย์ทางไกลประหยัดเวลา
+physiotherapy|ˌfɪziəʊˈθerəpi|นาม: กายภาพบำบัด|🧑‍⚕️|He needs physiotherapy.|เขาต้องทำกายภาพบำบัด
+nursing|ˈnɜːsɪŋ|นาม: การพยาบาล (รูป -ing ของ nurse)|👩‍⚕️|She studies nursing.|เธอเรียนพยาบาลศาสตร์
+pill|pɪl|นาม: ยาเม็ด|💊|Take this pill.|กินยาเม็ดนี้
+placebo|pləˈsiːbəʊ|นาม: ยาหลอก|🧪|He got a placebo.|เขาได้รับยาหลอก
+tonic|ˈtɒnɪk|นาม: ยาบำรุง|🍶|She drinks a tonic.|เธอดื่มยาบำรุง
+titer|ˈtaɪtə|นาม: ระดับความเข้มข้นของแอนติบอดี (UK: titre)|🧫|The antibody titer is high.|ระดับแอนติบอดีสูง
+tine|taɪn|นาม: ซี่ของส้อม/อุปกรณ์|🍴|The fork has four tines.|ส้อมมีสี่ซี่
+trowel|ˈtraʊəl|นาม: เกรียง, พลั่วมือ|🪴|Use a trowel to dig.|ใช้พลั่วมือขุด
+triumvirate|traɪˈʌmvɪrət|นาม: คณะบุคคลสามคนปกครอง|👥|A triumvirate ruled Rome.|คณะบุคคลสามคนปกครองกรุงโรม
+trochlear|ˈtrɒkliə|คุณศัพท์: เกี่ยวกับเส้นประสาทตา/รอกกระดูก|👁️|The trochlear nerve moves the eye.|เส้นประสาทโทรเคลียร์ขยับตา
+palliative|ˈpæliətɪv|คุณศัพท์/นาม: ประคับประคองอาการ (กริยาคือ palliate)|🕊️|She needs palliative care.|เธอต้องการการดูแลแบบประคับประคอง
+sore|sɔː|คุณศัพท์: เจ็บ, ปวดเมื่อย|😣|My throat is sore.|คอของฉันเจ็บ
+stiff|stɪf|คุณศัพท์: เกร็ง, แข็ง|🪵|My neck is stiff.|คอของฉันเกร็ง
+susceptible|səˈseptɪbəl|คุณศัพท์: ไวต่อ, เสี่ยงต่อ|⚠️|Babies are susceptible to colds.|ทารกไวต่อโรคหวัด
+tasteless|ˈteɪstləs|คุณศัพท์: ไร้รส|😐|The soup is tasteless.|ซุปไร้รสชาติ`]
+];
+const C=["#ffd6e0","#d6ecff","#d9f5d9","#fff2c2","#e6d9ff","#ffe0cc","#c9f2ee","#f3d9f5"];
+const $=id=>document.getElementById(id);
+let cur=0,voice=null;
+function pick(){const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));
+ voice=v.find(x=>/google uk english male/i.test(x.name))||v.find(x=>/daniel|alex|david|guy|ryan|fred|mark|male|james|george/i.test(x.name))||v[0]||null}
+if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
+function say(t,e){if(e)e.stopPropagation();if(!('speechSynthesis' in window))return;speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice){u.voice=voice;u.lang=voice.lang}u.rate=.85;u.pitch=.8;speechSynthesis.speak(u)}
+function rows(i){return D[i][2].split("\n").map(l=>l.split("|"))}
+function render(){
+ const r=rows(cur);$("sub").textContent=D[cur][1]+" • "+r.length+" คำ";
+ $("tabs").innerHTML=D.map((d,i)=>`<button class="tab${i==cur?' on':''}" data-i="${i}">${i+1}. ${d[0]}</button>`).join("");
+ $("grid").innerHTML=r.map((x,i)=>{const c=C[(i+cur)%C.length];return `<div class="card" data-i="${i}"><div class="in">
+ <div class="face" style="background:${c}"><button class="spk" data-s="${i}" title="ฟังเสียง">🔊</button><div class="em">${x[3]}</div><div class="w">${x[0]}</div><div class="ph">/${x[1]}/</div></div>
+ <div class="face back" style="background:${c}"><div class="th">${x[2]}</div></div></div></div>`}).join("");
+ $("tb").innerHTML=r.map((x,i)=>`<tr><td>${i+1}</td><td class="w2">${x[0]}</td><td class="p">/${x[1]}/</td><td>${x[2]}</td><td>${x[4]}</td><td>${x[5]}</td><td><button data-t="${i}" title="ฟัง">🔊</button></td></tr>`).join("");
+}
+document.addEventListener("click",e=>{
+ const t=e.target.closest(".tab");if(t){cur=+t.dataset.i;render();return}
+ const s=e.target.closest("[data-s]");if(s){say(rows(cur)[s.dataset.s][0],e);return}
+ const b=e.target.closest("[data-t]");if(b){say(rows(cur)[b.dataset.t][4]);return}
+ const c=e.target.closest(".card");if(c){c.classList.toggle("f");if(!c.classList.contains("f"))say(rows(cur)[c.dataset.i][0])}
+});
+render();
+</script></body></html>

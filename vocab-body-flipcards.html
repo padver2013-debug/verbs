@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Body Actions</title>
+<link href="https://fonts.googleapis.com/css2?family=ABeeZee&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf8ff;--tx:#2b2b36;--sf:#fff;--ln:#eadff3;--ac:#b9a3e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a24;--tx:#eee9f5;--sf:#2a2634;--ln:#403a4e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Thai",system-ui,sans-serif;padding:16px}
+h1{font-family:ABeeZee,sans-serif;text-align:center;margin:8px 0 14px;font-size:1.6rem}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;justify-content:safe center;flex-wrap:wrap}
+.tab{border:0;border-radius:999px;padding:9px 16px;font:600 .85rem "Noto Sans Thai",sans-serif;cursor:pointer;background:var(--sf);color:var(--tx);box-shadow:0 3px 10px rgba(120,90,160,.15);transition:.2s}
+.tab.on{background:var(--ac);color:#2b2b36;transform:translateY(-2px)}
+.sub{text-align:center;opacity:.7;font-size:.85rem;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;max-width:1100px;margin:0 auto}
+.card{height:190px;perspective:900px;cursor:pointer}
+.in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.card.f .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;box-shadow:0 8px 20px rgba(100,80,140,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center;color:#222}
+.back{transform:rotateY(180deg)}
+.em{font-size:3.2rem;line-height:1}
+.w{font-family:ABeeZee,sans-serif;font-size:1.45rem;color:#000;margin-top:6px}
+.ph{font-family:"Times New Roman",Times,serif;font-size:.95rem}
+.th{font-size:1.4rem;font-weight:600}
+.spk{position:absolute;top:8px;right:8px;border:0;background:rgba(255,255,255,.7);border-radius:50%;width:34px;height:34px;font-size:1rem;cursor:pointer}
+.wrap{max-width:1100px;margin:28px auto 0;overflow-x:auto;border-radius:18px;box-shadow:0 6px 18px rgba(100,80,140,.15);background:var(--sf)}
+table{border-collapse:collapse;width:100%;min-width:700px;font-size:.9rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--ln);vertical-align:top}
+th{background:var(--ac);color:#2b2b36;position:sticky;top:0}
+td.w2{font-family:ABeeZee,sans-serif;font-weight:700}
+td.p{font-family:"Times New Roman",serif}
+td button{border:0;background:none;cursor:pointer;font-size:1rem}
+</style></head><body>
+<h1>🏃 Body Actions</h1>
+<div class="tabs" id="tabs"></div>
+<div class="sub" id="sub"></div>
+<div class="grid" id="grid"></div>
+<div class="wrap"><table><thead><tr><th>#</th><th>Vocabulary</th><th>Phonetics</th><th>ความหมาย</th><th>Example sentence</th><th>แปลประโยค</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<script>
+const D=[
+["หายใจ ใบหน้า และเสียงจากร่างกาย","Breathing, Face & Sounds",`blink|blɪŋk|กะพริบตา|👁️|Blink your eyes slowly.|กะพริบตาช้าๆ
+breathe|briːð|หายใจ|🌬️|Breathe in deeply.|หายใจเข้าลึกๆ
+gasp|ɡɑːsp|หอบหายใจ, อ้าปากค้างด้วยความตกใจ|😲|She gasped in shock.|เธออ้าปากค้างด้วยความตกใจ
+pant|pænt|หอบ, หายใจหอบถี่|🐕|The dog pants in the heat.|สุนัขหอบเพราะอากาศร้อน
+sigh|saɪ|ถอนหายใจ|😮‍💨|He sighed with relief.|เขาถอนหายใจโล่งอก
+hiccup|ˈhɪkʌp|สะอึก|🫢|I hiccup after laughing.|ฉันสะอึกหลังหัวเราะ
+snore|snɔː|นอนกรน|😴|Dad snores loudly.|พ่อนอนกรนเสียงดัง
+groan|ɡrəʊn|ครวญคราง, ร้องครวญ|😫|He groaned in pain.|เขาครวญครางด้วยความเจ็บ
+wail|weɪl|ร้องคร่ำครวญ|😭|The baby wails at night.|ทารกร้องไห้โฮตอนกลางคืน
+grin|ɡrɪn|ยิ้มกว้าง, ยิ้มแฉ่ง|😁|She grinned happily.|เธอยิ้มแฉ่งอย่างมีความสุข
+stare|steə|จ้อง, จ้องมอง|👀|Do not stare at people.|อย่าจ้องมองคน
+mumble|ˈmʌmbəl|พึมพำ|😶|Do not mumble, please.|กรุณาอย่าพึมพำ
+utter|ˈʌtə|เปล่งเสียง, เอ่ยออกมา|🗣️|He did not utter a word.|เขาไม่เอ่ยสักคำ
+vent|vent|ระบาย (อารมณ์)|💢|She vents her anger.|เธอระบายความโกรธ`],
+["อาการและสภาวะของร่างกาย","Body States",`faint|feɪnt|เป็นลม|😵|He fainted in the heat.|เขาเป็นลมเพราะอากาศร้อน
+shiver|ˈʃɪvə|ตัวสั่น (เพราะหนาว/กลัว)|🥶|I shiver in the cold.|ฉันตัวสั่นเพราะหนาว
+tremble|ˈtrembəl|สั่นเทา|😨|Her hands tremble.|มือของเธอสั่นเทา
+sweat|swet|เหงื่อออก|😓|Runners sweat a lot.|นักวิ่งเหงื่อออกมาก
+swelter|ˈsweltə|ร้อนอบอ้าว|🥵|We swelter in summer.|เราร้อนอบอ้าวในฤดูร้อน
+vibrate|vaɪˈbreɪt|สั่นสะเทือน|📳|My phone vibrates.|โทรศัพท์ของฉันสั่น
+stun|stʌn|ทำให้อึ้ง, ทำให้มึนงง|😳|The news stunned me.|ข่าวนั้นทำให้ฉันอึ้ง
+weaken|ˈwiːkən|ทำให้อ่อนแอ|🤒|Illness weakens the body.|ความเจ็บป่วยทำให้ร่างกายอ่อนแอ
+warm|wɔːm|อุ่น, ทำให้อุ่น|🔥|Warm your hands.|ทำมือให้อุ่น
+sleep|sliːp|นอนหลับ|🛌|Babies sleep a lot.|ทารกนอนหลับมาก
+snooze|snuːz|งีบหลับ|💤|He snoozes on the sofa.|เขางีบบนโซฟา
+relax|rɪˈlæks|ผ่อนคลาย|🧘|Relax your shoulders.|ผ่อนคลายหัวไหล่`],
+["กิน ดื่ม และรับรส","Eating, Drinking & Tasting",`eat|iːt|กิน|🍚|We eat rice daily.|เรากินข้าวทุกวัน
+drink|drɪŋk|ดื่ม|🥤|Drink more water.|ดื่มน้ำเยอะๆ
+chew|tʃuː|เคี้ยว|🍬|Chew your food well.|เคี้ยวอาหารให้ละเอียด
+masticate|ˈmæstɪkeɪt|เคี้ยว (ทางการ/ศัพท์แพทย์)|🦷|Cows masticate grass.|วัวเคี้ยวหญ้า
+lick|lɪk|เลีย|👅|Kids lick ice cream.|เด็กๆ เลียไอศกรีม
+taste|teɪst|ชิม, รับรส|😋|Taste the soup first.|ชิมซุปก่อน`],
+["มือและแขน","Hands & Arms",`clap|klæp|ปรบมือ|👏|Everyone claps loudly.|ทุกคนปรบมือเสียงดัง
+grab|ɡræb|คว้า, ฉวย|🫳|Grab the rope!|คว้าเชือกไว้
+grasp|ɡrɑːsp|จับแน่น, เข้าใจ|🤲|She grasped my hand.|เธอจับมือฉันแน่น
+grip|ɡrɪp|จับแน่น, กำ|✊|Grip the handle tightly.|จับด้ามให้แน่น
+pinch|pɪntʃ|หยิก, บีบ|🤏|Do not pinch me.|อย่าหยิกฉัน
+squeeze|skwiːz|บีบ, รัด|🍋|Squeeze the lemon.|บีบมะนาว
+slap|slæp|ตบ|🖐️|He slapped the table.|เขาตบโต๊ะ
+punch|pʌntʃ|ต่อย|🥊|Boxers punch hard.|นักมวยต่อยแรง
+strike|straɪk|ตี, โจมตี|🔨|Strike the drum.|ตีกลอง
+scratch|skrætʃ|เกา, ข่วน|🐈|The cat scratches me.|แมวข่วนฉัน
+tap|tæp|แตะเบาๆ, เคาะ|👆|Tap the screen.|แตะหน้าจอ
+touch|tʌtʃ|สัมผัส|🫱|Do not touch it.|อย่าสัมผัสมัน
+point|pɔɪnt|ชี้|👉|Point to the door.|ชี้ไปที่ประตู
+wave|weɪv|โบกมือ|👋|She waves goodbye.|เธอโบกมือลา
+shake|ʃeɪk|เขย่า, สั่น|🥤|Shake the bottle.|เขย่าขวด
+nudge|nʌdʒ|ศอกเบาๆ, สะกิด|🤜|He nudged my arm.|เขาสะกิดแขนฉัน
+push|pʊʃ|ผลัก, ดัน|🚪|Push the door.|ผลักประตู
+pull|pʊl|ดึง|🪢|Pull the rope.|ดึงเชือก
+drag|dræɡ|ลาก|🧳|Drag the box here.|ลากกล่องมาตรงนี้
+lift|lɪft|ยก|🏋️|Lift the bag.|ยกกระเป๋า
+reach|riːtʃ|เอื้อม|🙆|Reach for the shelf.|เอื้อมไปที่ชั้นวาง
+toss|tɒs|โยน, ขว้างเบาๆ|🥏|Toss me the ball.|โยนลูกบอลให้ฉัน
+draw|drɔː|วาด, ดึง|✏️|Draw a circle.|วาดวงกลม
+hug|hʌɡ|กอด|🤗|Give me a hug.|กอดฉันหน่อย
+nod|nɒd|พยักหน้า|🙆‍♂️|He nodded yes.|เขาพยักหน้าตกลง
+shrug|ʃrʌɡ|ยักไหล่|🤷|She shrugged her shoulders.|เธอยักไหล่`],
+["เดินและวิ่ง","Walking & Running",`walk|wɔːk|เดิน|🚶|We walk to school.|เราเดินไปโรงเรียน
+stroll|strəʊl|เดินเล่น|🌳|They stroll in the park.|พวกเขาเดินเล่นในสวน
+wander|ˈwɒndə|เดินเตร็ดเตร่|🧭|He wanders around town.|เขาเดินเตร็ดเตร่รอบเมือง
+pace|peɪs|เดินวนไปมา, ก้าวเป็นจังหวะ|🚥|He paces the room.|เขาเดินวนไปมาในห้อง
+march|mɑːtʃ|เดินสวนสนาม, เดินขบวน|🪖|Soldiers march together.|ทหารเดินสวนสนามพร้อมกัน
+stride|straɪd|ก้าวยาวๆ|🦵|She strides confidently.|เธอก้าวยาวๆ อย่างมั่นใจ
+step|step|ก้าว|👣|Step forward.|ก้าวไปข้างหน้า
+tiptoe|ˈtɪptəʊ|เดินเขย่ง, เดินย่อง|🤫|Tiptoe past the baby.|เดินย่องผ่านทารก
+toddle|ˈtɒdəl|เดินเตาะแตะ|👶|The baby toddles.|ทารกเดินเตาะแตะ
+trot|trɒt|วิ่งเหยาะๆ|🐴|The horse trots.|ม้าวิ่งเหยาะๆ
+run|rʌn|วิ่ง|🏃|I run every morning.|ฉันวิ่งทุกเช้า
+sprint|sprɪnt|วิ่งเร็ว|⚡|He sprinted to the bus.|เขาวิ่งเร็วไปขึ้นรถบัส
+stomp|stɒmp|กระทืบเท้า, เดินกระแทกเท้า|😡|He stomps in anger.|เขากระทืบเท้าด้วยความโกรธ
+stamp|stæmp|กระทืบเท้า, ประทับตรา|🔖|Stamp the passport.|ประทับตราหนังสือเดินทาง
+tread|tred|เหยียบ, ย่ำ|🥾|Tread carefully here.|ย่ำเท้าอย่างระวังตรงนี้
+trample|ˈtræmpəl|เหยียบย่ำ|🐘|Do not trample the grass.|อย่าเหยียบย่ำหญ้า
+kick|kɪk|เตะ|⚽|Kick the ball.|เตะลูกบอล
+crawl|krɔːl|คลาน|🐛|Babies crawl first.|ทารกคลานก่อน
+veer|vɪə|เบนทิศ, หักเลี้ยว|↪️|The car veered left.|รถหักเลี้ยวไปทางซ้าย
+trudge|trʌdʒ|เดินลากเท้าอย่างเหนื่อยล้า|🥵|We trudged through mud.|เราเดินลากเท้าผ่านโคลน`],
+["กระโดดและเสียการทรงตัว","Jumping & Losing Balance",`jump|dʒʌmp|กระโดด|🦘|Jump over the puddle.|กระโดดข้ามแอ่งน้ำ
+hop|hɒp|กระโดดขาเดียว|🐇|Rabbits hop fast.|กระต่ายกระโดดเร็ว
+skip|skɪp|กระโดดเหยาะๆ, ข้าม|🎀|Kids skip to school.|เด็กๆ เดินกระโดดเหยาะๆ ไปโรงเรียน
+leap|liːp|กระโจน|🐸|The frog leaps.|กบกระโจน
+vault|vɔːlt|กระโดดข้าม (ใช้มือช่วย)|🤸|He vaulted the fence.|เขากระโดดข้ามรั้ว
+trip|trɪp|สะดุด|🪨|She tripped on a rock.|เธอสะดุดก้อนหิน
+stumble|ˈstʌmbəl|สะดุดล้ม, เดินเซ|😵‍💫|He stumbled on the stairs.|เขาสะดุดบันได
+stagger|ˈstæɡə|เดินโซเซ|🥴|He staggered home.|เขาเดินโซเซกลับบ้าน
+totter|ˈtɒtə|เดินเซ, ทรงตัวไม่อยู่|👴|The old man totters.|ชายชราเดินเซ
+struggle|ˈstrʌɡəl|ดิ้นรน, ต่อสู้|💪|I struggle with math.|ฉันดิ้นรนกับคณิตศาสตร์`],
+["ท่าทาง ยืดเหยียด และออกกำลัง","Posture & Exercise",`kneel|niːl|คุกเข่า|🧎|Kneel on the mat.|คุกเข่าบนเสื่อ
+squat|skwɒt|นั่งยองๆ, สควอท|🦵|Do ten squats.|ทำสควอทสิบครั้ง
+lean|liːn|เอนตัว, พิง|🧍|Lean on the wall.|พิงกำแพง
+stoop|stuːp|ก้มตัว, หลังค่อม|🙇|He stoops to pick it up.|เขาก้มตัวหยิบมัน
+stretch|stretʃ|ยืดเหยียด|🤸‍♀️|Stretch your arms.|ยืดแขน
+flex|fleks|งอ, เกร็ง (กล้ามเนื้อ)|💪|He flexes his muscles.|เขาเกร็งกล้ามเนื้อ
+twist|twɪst|บิด|🌀|Twist the lid off.|บิดฝาออก
+clench|klentʃ|กำแน่น, กัดฟัน|😬|He clenched his fist.|เขากำหมัดแน่น
+exercise|ˈeksəsaɪz|ออกกำลังกาย|🏃‍♀️|Exercise every day.|ออกกำลังกายทุกวัน`],
+["เต้นและโยกตัว","Dancing & Swaying",`dance|dɑːns|เต้นรำ|💃|They dance together.|พวกเขาเต้นรำด้วยกัน
+waltz|wɔːls|เต้นวอลทซ์|🎻|They waltz slowly.|พวกเขาเต้นวอลทซ์ช้าๆ
+twirl|twɜːl|หมุนตัว, หมุนวน|🌪️|She twirled in her dress.|เธอหมุนตัวในชุดเดรส
+sway|sweɪ|โยก, โอนเอน|🌴|Palm trees sway.|ต้นปาล์มโอนเอน
+swing|swɪŋ|แกว่ง|🎠|Kids swing happily.|เด็กๆ แกว่งชิงช้าอย่างมีความสุข
+swish|swɪʃ|โบกเสียงหวืด, สะบัด|🐎|The horse swished its tail.|ม้าสะบัดหาง
+swivel|ˈswɪvəl|หมุนตัว (บนจุดหมุน)|🪑|Swivel the chair around.|หมุนเก้าอี้ไปรอบๆ`],
+["น้ำ ดิน และการเคลื่อนไถล","Water, Earth & Sliding",`swim|swɪm|ว่ายน้ำ|🏊|We swim in the sea.|เราว่ายน้ำในทะเล
+dive|daɪv|ดำน้ำ, กระโดดน้ำ|🤿|He dives from the rock.|เขากระโดดน้ำจากหิน
+wade|weɪd|ลุยน้ำ|🥾|We wade across the stream.|เราลุยน้ำข้ามลำธาร
+dig|dɪɡ|ขุด|⛏️|Dig a deep hole.|ขุดหลุมลึกๆ
+slide|slaɪd|ไถล, เลื่อน|🛝|Kids slide down.|เด็กๆ ไถลลงมา
+soak|səʊk|แช่|🛁|Soak the beans overnight.|แช่ถั่วข้ามคืน
+wallow|ˈwɒləʊ|นอนกลิ้ง, จมอยู่ (ในโคลน/อารมณ์)|🐷|Pigs wallow in mud.|หมูนอนกลิ้งในโคลน
+wash|wɒʃ|ล้าง|🧼|Wash your hands.|ล้างมือ
+water|ˈwɔːtə|รดน้ำ|🪴|Water the plants.|รดน้ำต้นไม้
+waft|wɒft|ลอยมาตามลม (กลิ่น/เสียง)|🥐|Bread smell wafts in.|กลิ่นขนมปังลอยมา`],
+["พับ คลี่ และแกะ","Folding & Undoing",`fold|fəʊld|พับ|🦢|Fold the paper.|พับกระดาษ
+unfold|ʌnˈfəʊld|คลี่ออก|🗺️|Unfold the map.|คลี่แผนที่ออก
+unbend|ʌnˈbend|ยืดตรง, คลายงอ|📏|Unbend your knees.|ยืดเข่าให้ตรง
+unclench|ʌnˈklentʃ|คลายกำ|🖐️|Unclench your fist.|คลายหมัดออก
+uncross|ʌnˈkrɒs|ไขว้ออก, ไม่ไขว้|🦿|Uncross your legs.|เอาขาที่ไขว้ออก
+undress|ʌnˈdres|ถอดเสื้อผ้า|👕|The baby undresses for a bath.|เด็กทารกถอดเสื้อผ้าเพื่ออาบน้ำ
+unlace|ʌnˈleɪs|แก้เชือกผูก|👟|Unlace your shoes.|แก้เชือกรองเท้า
+unlock|ʌnˈlɒk|ปลดล็อก|🔓|Unlock the door.|ปลดล็อกประตู
+unpack|ʌnˈpæk|แกะของออก|🧳|Unpack your bag.|แกะของออกจากกระเป๋า
+unroll|ʌnˈrəʊl|คลี่ม้วนออก|🧻|Unroll the poster.|คลี่โปสเตอร์ออก
+untangle|ʌnˈtæŋɡəl|แก้ที่พันกัน|🧵|Untangle the cables.|แก้สายที่พันกัน
+untie|ʌnˈtaɪ|แก้มัด, แก้เชือก|🪢|Untie the knot.|แก้ปมเชือก
+unwind|ʌnˈwaɪnd|คลายออก, ผ่อนคลาย|🛋️|I unwind after work.|ฉันผ่อนคลายหลังเลิกงาน
+unwrap|ʌnˈræp|แกะห่อ|🎁|Unwrap the gift.|แกะห่อของขวัญ`],
+["อื่นๆ","Others",`tack|tæk|ตอกหมุด, เย็บหลวมๆ, เปลี่ยนทิศเรือ|📌|Tack the poster to the wall.|ตอกหมุดติดโปสเตอร์บนผนัง
+tear|teə|ฉีก|📄|Do not tear the page.|อย่าฉีกหน้ากระดาษ
+wear|weə|สวมใส่|👗|She wears a red dress.|เธอสวมชุดสีแดง
+weave|wiːv|ทอ, สาน|🧺|They weave baskets.|พวกเขาสานตะกร้า
+wax|wæks|ขัดด้วยแว็กซ์, เพิ่มขึ้น|🕯️|He waxes the car.|เขาขัดรถด้วยแว็กซ์
+watch|wɒtʃ|ดู, เฝ้าดู|📺|Watch the movie.|ดูหนัง
+want|wɒnt|ต้องการ|🙏|I want some water.|ฉันต้องการน้ำ
+warn|wɔːn|เตือน|⚠️|I warn you, it is hot.|ฉันเตือนแล้วนะ มันร้อน
+warp|wɔːp|บิดเบี้ยว, ทำให้โค้งงอ|🪵|Heat warps the wood.|ความร้อนทำให้ไม้บิดเบี้ยว
+waste|weɪst|สิ้นเปลือง, ทิ้งขว้าง|🗑️|Do not waste food.|อย่าทิ้งขว้างอาหาร
+waver|ˈweɪvə|ลังเล, แกว่งไปมา|⚖️|He wavered over the choice.|เขาลังเลกับทางเลือก
+waylay|ˈweɪleɪ|ดักซุ่มโจมตี, ดักรอ|🥷|Thieves waylaid the traveler.|โจรดักซุ่มโจมตีนักเดินทาง
+ward|wɔːd|ป้องกัน (ward off)|🛡️|Garlic wards off evil.|กระเทียมป้องกันสิ่งชั่วร้าย
+warrant|ˈwɒrənt|สมควรได้รับ, รับรอง|📜|The case warrants attention.|คดีนี้สมควรได้รับความสนใจ
+wager|ˈweɪdʒə|เดิมพัน|🎰|He wagered ten dollars.|เขาเดิมพันสิบดอลลาร์
+wangle|ˈwæŋɡəl|ใช้เล่ห์เหลี่ยมได้มา|🎟️|She wangled a free ticket.|เธอใช้เล่ห์เหลี่ยมได้ตั๋วฟรี
+venture|ˈventʃə|ผจญภัย, ลองเสี่ยง|⛰️|They venture into the forest.|พวกเขาผจญภัยเข้าไปในป่า
+verify|ˈverɪfaɪ|ตรวจสอบความถูกต้อง|✔️|Verify your email.|ตรวจสอบอีเมลของคุณ
+vacate|vəˈkeɪt|ย้ายออก, ว่างที่นั่ง|🚪|Please vacate the room.|กรุณาย้ายออกจากห้อง
+usher|ˈʌʃə|นำทาง, พาเข้าไป|🎫|He ushered us inside.|เขานำพวกเราเข้าไปข้างใน
+weaponize|ˈwepənaɪz|ทำให้เป็นอาวุธ|⚔️|They weaponize information.|พวกเขาใช้ข้อมูลเป็นอาวุธ`]
+];
+const C=["#ffd6e0","#d6ecff","#d9f5d9","#fff2c2","#e6d9ff","#ffe0cc","#c9f2ee","#f3d9f5"];
+const $=id=>document.getElementById(id);
+let cur=0,voice=null;
+function pick(){const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));
+ voice=v.find(x=>/google uk english male/i.test(x.name))||v.find(x=>/daniel|alex|david|guy|ryan|fred|mark|male|james|george/i.test(x.name))||v[0]||null}
+if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
+function say(t,e){if(e)e.stopPropagation();if(!('speechSynthesis' in window))return;speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice){u.voice=voice;u.lang=voice.lang}u.rate=.85;u.pitch=.8;speechSynthesis.speak(u)}
+function rows(i){return D[i][2].split("\n").map(l=>l.split("|"))}
+function render(){
+ const r=rows(cur);$("sub").textContent=D[cur][1]+" • "+r.length+" คำ";
+ $("tabs").innerHTML=D.map((d,i)=>`<button class="tab${i==cur?' on':''}" data-i="${i}">${i+1}. ${d[0]}</button>`).join("");
+ $("grid").innerHTML=r.map((x,i)=>{const c=C[(i+cur)%C.length];return `<div class="card" data-i="${i}"><div class="in">
+ <div class="face" style="background:${c}"><button class="spk" data-s="${i}" title="ฟังเสียง">🔊</button><div class="em">${x[3]}</div><div class="w">${x[0]}</div><div class="ph">/${x[1]}/</div></div>
+ <div class="face back" style="background:${c}"><div class="th">${x[2]}</div></div></div></div>`}).join("");
+ $("tb").innerHTML=r.map((x,i)=>`<tr><td>${i+1}</td><td class="w2">${x[0]}</td><td class="p">/${x[1]}/</td><td>${x[2]}</td><td>${x[4]}</td><td>${x[5]}</td><td><button data-t="${i}" title="ฟัง">🔊</button></td></tr>`).join("");
+}
+document.addEventListener("click",e=>{
+ const t=e.target.closest(".tab");if(t){cur=+t.dataset.i;render();return}
+ const s=e.target.closest("[data-s]");if(s){say(rows(cur)[s.dataset.s][0],e);return}
+ const b=e.target.closest("[data-t]");if(b){say(rows(cur)[b.dataset.t][4]);return}
+ const c=e.target.closest(".card");if(c){c.classList.toggle("f");if(!c.classList.contains("f"))say(rows(cur)[c.dataset.i][0])}
+});
+render();
+</script></body></html>

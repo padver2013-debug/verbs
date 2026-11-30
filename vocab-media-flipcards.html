@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Communication &amp; Media</title>
+<link href="https://fonts.googleapis.com/css2?family=ABeeZee&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf8ff;--tx:#2b2b36;--sf:#fff;--ln:#eadff3;--ac:#b9a3e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a24;--tx:#eee9f5;--sf:#2a2634;--ln:#403a4e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Thai",system-ui,sans-serif;padding:16px}
+h1{font-family:ABeeZee,sans-serif;text-align:center;margin:8px 0 14px;font-size:1.6rem}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;justify-content:safe center;flex-wrap:wrap}
+.tab{border:0;border-radius:999px;padding:9px 16px;font:600 .85rem "Noto Sans Thai",sans-serif;cursor:pointer;background:var(--sf);color:var(--tx);box-shadow:0 3px 10px rgba(120,90,160,.15);transition:.2s}
+.tab.on{background:var(--ac);color:#2b2b36;transform:translateY(-2px)}
+.sub{text-align:center;opacity:.7;font-size:.85rem;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;max-width:1100px;margin:0 auto}
+.card{height:190px;perspective:900px;cursor:pointer}
+.in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.card.f .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;box-shadow:0 8px 20px rgba(100,80,140,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center;color:#222}
+.back{transform:rotateY(180deg)}
+.em{font-size:3.2rem;line-height:1}
+.w{font-family:ABeeZee,sans-serif;font-size:1.45rem;color:#000;margin-top:6px}
+.ph{font-family:"Times New Roman",Times,serif;font-size:.95rem}
+.th{font-size:1.4rem;font-weight:600}
+.spk{position:absolute;top:8px;right:8px;border:0;background:rgba(255,255,255,.7);border-radius:50%;width:34px;height:34px;font-size:1rem;cursor:pointer}
+.wrap{max-width:1100px;margin:28px auto 0;overflow-x:auto;border-radius:18px;box-shadow:0 6px 18px rgba(100,80,140,.15);background:var(--sf)}
+table{border-collapse:collapse;width:100%;min-width:700px;font-size:.9rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--ln);vertical-align:top}
+th{background:var(--ac);color:#2b2b36;position:sticky;top:0}
+td.w2{font-family:ABeeZee,sans-serif;font-weight:700}
+td.p{font-family:"Times New Roman",serif}
+td button{border:0;background:none;cursor:pointer;font-size:1rem}
+</style></head><body>
+<h1>📡 Communication &amp; Media</h1>
+<div class="tabs" id="tabs"></div>
+<div class="sub" id="sub"></div>
+<div class="grid" id="grid"></div>
+<div class="wrap"><table><thead><tr><th>#</th><th>Vocabulary</th><th>Phonetics</th><th>ความหมาย</th><th>Example sentence</th><th>แปลประโยค</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<script>
+const D=[
+["ออกอากาศและสตรีมมิ่ง","Broadcasting & Streaming",`broadcast|ˈbrɔːdkɑːst|ออกอากาศ, กระจายเสียง|📻|They broadcast the news.|พวกเขาออกอากาศข่าว
+narrowcast|ˈnærəʊkɑːst|ออกอากาศเฉพาะกลุ่มเป้าหมาย|🎯|The channel narrowcasts to gamers.|ช่องนี้ออกอากาศเฉพาะกลุ่มเกมเมอร์
+televise|ˈtelɪvaɪz|ถ่ายทอดทางโทรทัศน์|📺|They televise the match.|พวกเขาถ่ายทอดการแข่งขันทางโทรทัศน์
+podcast|ˈpɒdkɑːst|ทำพอดแคสต์|🎙️|She podcasts every week.|เธอทำพอดแคสต์ทุกสัปดาห์
+livestream|ˈlaɪvstriːm|ถ่ายทอดสด|🔴|We livestream the concert.|เราถ่ายทอดสดคอนเสิร์ต
+stream|striːm|สตรีม, ถ่ายทอดผ่านอินเทอร์เน็ต|📡|I stream movies at night.|ฉันสตรีมหนังตอนกลางคืน
+restream|ˌriːˈstriːm|สตรีมซ้ำ, ถ่ายทอดต่อไปยังช่องทางอื่น|🔁|They restream the show.|พวกเขาสตรีมรายการซ้ำ
+anchor|ˈæŋkə|เป็นผู้ประกาศข่าวหลัก, ยึด/ทอดสมอ|🧑‍💼|She anchors the evening news.|เธอเป็นผู้ประกาศข่าวภาคค่ำ
+host|həʊst|เป็นพิธีกร, เป็นเจ้าภาพ|🎤|He hosts a talk show.|เขาเป็นพิธีกรทอล์กโชว์
+syndicate|ˈsɪndɪkeɪt|ขายลิขสิทธิ์ให้หลายสื่อนำไปเผยแพร่|🗞️|They syndicate the column.|พวกเขาขายลิขสิทธิ์คอลัมน์ให้หลายสื่อ
+transmit|trænzˈmɪt|ส่งสัญญาณ, ถ่ายทอด|📶|Towers transmit signals.|เสาส่งสัญญาณ
+signal|ˈsɪɡnəl|ส่งสัญญาณ, ให้สัญญาณ|🚦|He signaled me to stop.|เขาให้สัญญาณให้ฉันหยุด
+record|rɪˈkɔːd|บันทึก (เสียง/ภาพ)|🎙️|We record the interview.|เราบันทึกการสัมภาษณ์
+tape|teɪp|บันทึกลงเทป|📼|They taped the show.|พวกเขาบันทึกรายการลงเทป
+shoot|ʃuːt|ถ่ายทำ, ยิง|🎬|They shoot the film in Rome.|พวกเขาถ่ายหนังที่กรุงโรม
+launch|lɔːntʃ|เปิดตัว, ปล่อย|🚀|They launch a new channel.|พวกเขาเปิดตัวช่องใหม่`],
+["เขียน แก้ไข และตีพิมพ์","Writing, Editing & Publishing",`draft|drɑːft|ร่าง|📝|Draft the article first.|ร่างบทความก่อน
+script|skrɪpt|เขียนบท|🎞️|She scripts the series.|เธอเขียนบทซีรีส์
+scribble|ˈskrɪbəl|เขียนยุกยิก, จดเร็วๆ|✍️|He scribbled a note.|เขาจดโน้ตเร็วๆ
+edit|ˈedɪt|แก้ไข, ตัดต่อ|✂️|She edits the video.|เธอตัดต่อวิดีโอ
+spell|spel|สะกดคำ|🔤|How do you spell it?|คุณสะกดคำนี้อย่างไร
+subtitle|ˈsʌbtaɪtəl|ใส่คำบรรยายใต้ภาพ|💬|They subtitle the film.|พวกเขาใส่คำบรรยายใต้ภาพยนตร์
+translate|trænzˈleɪt|แปล|🌐|Translate it into Thai.|แปลเป็นภาษาไทย
+quote|kwəʊt|อ้างคำพูด|❝|He quoted the mayor.|เขาอ้างคำพูดของนายกเทศมนตรี
+review|rɪˈvjuː|วิจารณ์, ทบทวน|⭐|She reviews movies.|เธอวิจารณ์ภาพยนตร์
+report|rɪˈpɔːt|รายงาน|📰|Reporters report the news.|นักข่าวรายงานข่าว
+publish|ˈpʌblɪʃ|ตีพิมพ์, เผยแพร่|📚|They publish novels.|พวกเขาตีพิมพ์นิยาย
+print|prɪnt|พิมพ์|🖨️|Print the page.|พิมพ์หน้านี้
+reprint|ˌriːˈprɪnt|พิมพ์ซ้ำ|🔄|They reprint the book.|พวกเขาพิมพ์หนังสือซ้ำ
+read|riːd|อ่าน (อดีต: /red/)|📖|I read the news daily.|ฉันอ่านข่าวทุกวัน
+sign|saɪn|ลงนาม, ใช้ภาษามือ|🤟|He signs for the deaf.|เขาใช้ภาษามือสื่อสารกับคนหูหนวก`],
+["โฆษณาและส่งเสริมการขาย","Advertising & Promotion",`advertise|ˈædvətaɪz|โฆษณา|📢|They advertise online.|พวกเขาโฆษณาออนไลน์
+market|ˈmɑːkɪt|ทำการตลาด|🛒|We market the product.|เราทำการตลาดสินค้า
+promote|prəˈməʊt|ส่งเสริม, โปรโมต|🌟|She promotes her book.|เธอโปรโมตหนังสือของเธอ
+rebrand|ˌriːˈbrænd|รีแบรนด์, เปลี่ยนภาพลักษณ์|🏷️|The firm rebrands itself.|บริษัทรีแบรนด์ตัวเอง
+sponsor|ˈspɒnsə|สนับสนุน, เป็นผู้สนับสนุนหลัก|💰|Banks sponsor the show.|ธนาคารเป็นผู้สนับสนุนรายการ
+tout|taʊt|เร่ขาย, โฆษณาชวนเชื่ออย่างโจ่งแจ้ง|📣|Vendors tout their goods.|พ่อค้าเร่ขายสินค้า
+toot|tuːt|ตะโกนโอ้อวด, เป่าแตร (toot one's own horn)|🎺|He toots his own horn.|เขาโอ้อวดตัวเอง
+trend|trend|เป็นกระแส, ติดเทรนด์|📈|The hashtag is trending.|แฮชแท็กนี้กำลังเป็นกระแส`],
+["สื่อสังคมออนไลน์และการติดต่อดิจิทัล","Social Media & Digital Contact",`post|pəʊst|โพสต์, ลงข้อความ|📱|I post photos daily.|ฉันโพสต์รูปทุกวัน
+tweet|twiːt|ทวีต|🐦|She tweets every morning.|เธอทวีตทุกเช้า
+comment|ˈkɒment|แสดงความคิดเห็น|💬|Please comment below.|กรุณาแสดงความคิดเห็นด้านล่าง
+share|ʃeə|แชร์, แบ่งปัน|🔗|Share the video.|แชร์วิดีโอ
+link|lɪŋk|เชื่อมโยง, ใส่ลิงก์|🖇️|Link the article here.|ใส่ลิงก์บทความตรงนี้
+subscribe|səbˈskraɪb|สมัครรับข่าวสาร, ติดตาม|🔔|Subscribe to the channel.|ติดตามช่องนี้
+network|ˈnetwɜːk|สร้างเครือข่าย|🕸️|We network at events.|เราสร้างเครือข่ายในงานอีเวนต์
+connect|kəˈnekt|เชื่อมต่อ|📶|Connect with friends.|เชื่อมต่อกับเพื่อนๆ
+email|ˈiːmeɪl|ส่งอีเมล|📧|I will email you.|ฉันจะส่งอีเมลหาคุณ
+text|tekst|ส่งข้อความ|📲|Text me later.|ส่งข้อความหาฉันทีหลัง
+message|ˈmesɪdʒ|ส่งข้อความ|✉️|Message me anytime.|ส่งข้อความหาฉันเมื่อไรก็ได้`],
+["พูดและเล่า","Speaking & Telling",`say|seɪ|พูด, กล่าว|🗣️|Say it again.|พูดอีกครั้ง
+speak|spiːk|พูด|🎙️|I speak English.|ฉันพูดภาษาอังกฤษ
+tell|tel|บอก, เล่า|📖|Tell me a story.|เล่านิทานให้ฉันฟัง
+talk|tɔːk|พูดคุย|💬|We talk every day.|เราคุยกันทุกวัน
+state|steɪt|แถลง, ระบุ|📜|State your name.|ระบุชื่อของคุณ
+express|ɪkˈspres|แสดงออก|😊|Express your opinion.|แสดงความเห็นของคุณ
+stress|stres|เน้นย้ำ|❗|He stressed the point.|เขาเน้นย้ำประเด็นนั้น
+reveal|rɪˈviːl|เปิดเผย|🎭|They revealed the secret.|พวกเขาเปิดเผยความลับ
+spill|spɪl|หลุดปากเล่าความลับ (spill the beans)|🫘|Do not spill the beans.|อย่าหลุดปากเล่าความลับ
+testify|ˈtestɪfaɪ|ให้การเป็นพยาน|⚖️|She testified in court.|เธอให้การเป็นพยานในศาล
+lecture|ˈlektʃə|บรรยาย|🎓|He lectures on history.|เขาบรรยายเรื่องประวัติศาสตร์
+speechify|ˈspiːtʃɪfaɪ|พูดสุนทรพจน์ยืดยาว (มักเชิงเหน็บ)|😴|He loves to speechify.|เขาชอบพูดสุนทรพจน์ยืดยาว
+interview|ˈɪntəvjuː|สัมภาษณ์|🎤|They interview the star.|พวกเขาสัมภาษณ์ดารา`],
+["สนทนาและโต้ตอบ","Discussion & Interaction",`communicate|kəˈmjuːnɪkeɪt|สื่อสาร|📡|We communicate by email.|เราสื่อสารทางอีเมล
+contact|ˈkɒntækt|ติดต่อ|📞|Contact me tomorrow.|ติดต่อฉันพรุ่งนี้
+correspond|ˌkɒrɪˈspɒnd|ติดต่อทางจดหมาย, สอดคล้องกับ|✉️|We correspond by letter.|เราติดต่อกันทางจดหมาย
+interact|ˌɪntərˈækt|โต้ตอบ, มีปฏิสัมพันธ์|👥|Fans interact with the star.|แฟนๆ โต้ตอบกับดารา
+chat|tʃæt|คุยเล่น, แชท|💬|Let us chat online.|มาแชทออนไลน์กัน
+discuss|dɪˈskʌs|อภิปราย|🗣️|We discuss the topic.|เราอภิปรายหัวข้อนี้
+debate|dɪˈbeɪt|ถกเถียง, โต้วาที|🎙️|They debate the issue.|พวกเขาถกเถียงประเด็นนี้
+moderate|ˈmɒdəreɪt|ควบคุมการอภิปราย, ดูแลเนื้อหา|🧑‍⚖️|She moderates the panel.|เธอควบคุมการอภิปราย
+respond|rɪˈspɒnd|ตอบสนอง|↩️|Respond to the message.|ตอบสนองต่อข้อความ
+reply|rɪˈplaɪ|ตอบกลับ|📨|Please reply soon.|กรุณาตอบกลับเร็วๆ
+refer|rɪˈfɜː|อ้างถึง, ส่งต่อ|👉|He referred to the report.|เขาอ้างถึงรายงาน`],
+["แจ้ง ส่ง และเผยแพร่","Informing & Spreading",`inform|ɪnˈfɔːm|แจ้งให้ทราบ|ℹ️|Inform the team.|แจ้งให้ทีมทราบ
+notify|ˈnəʊtɪfaɪ|แจ้งเตือน|🔔|Notify me by email.|แจ้งเตือนฉันทางอีเมล
+show|ʃəʊ|แสดง, ฉายให้ดู|🖼️|Show me the photo.|ให้ฉันดูรูปหน่อย
+summarize|ˈsʌməraɪz|สรุป|📄|Summarize the article.|สรุปบทความ
+synthesize|ˈsɪnθəsaɪz|สังเคราะห์|⚗️|Synthesize the findings.|สังเคราะห์ผลการค้นพบ
+suggest|səˈdʒest|เสนอแนะ|💡|I suggest a break.|ฉันเสนอให้พัก
+propose|prəˈpəʊz|เสนอ|📨|I propose a new plan.|ฉันเสนอแผนใหม่
+submit|səbˈmɪt|ส่งผลงาน, ยื่น|📤|Submit your essay.|ส่งเรียงความของคุณ
+send|send|ส่ง|📬|Send the file.|ส่งไฟล์
+deliver|dɪˈlɪvə|ส่งมอบ, นำส่ง|🚚|They deliver the news.|พวกเขานำส่งข่าว
+distribute|dɪˈstrɪbjuːt|แจกจ่าย|📦|We distribute flyers.|เราแจกใบปลิว
+disseminate|dɪˈsemɪneɪt|เผยแพร่, ประกาศให้แพร่หลาย|🌍|They disseminate information.|พวกเขาเผยแพร่ข้อมูล
+spread|spred|แพร่กระจาย|🔥|News spreads fast.|ข่าวแพร่กระจายเร็ว`],
+["อารมณ์ท่าที และการควบคุม","Attitude & Control",`scold|skəʊld|ดุด่า|👩‍🏫|Mom scolded the boy.|แม่ดุเด็กชาย
+threaten|ˈθretən|ขู่, คุกคาม|⚠️|He threatened to quit.|เขาขู่ว่าจะลาออก
+sympathize|ˈsɪmpəθaɪz|เห็นอกเห็นใจ|💙|I sympathize with you.|ฉันเห็นใจคุณ
+subdue|səbˈdjuː|ข่มไว้, ทำให้เบาลง|🤫|He subdued his anger.|เขาข่มความโกรธไว้`],
+["คำที่ไม่ใช่กริยา หรือใช้ไม่ตรงรูป","Non-verbs & Special Cases",`hacker|ˈhækə|คำนาม: แฮ็กเกอร์ (กริยาคือ hack)|🥷|The hacker was arrested.|แฮ็กเกอร์ถูกจับกุม
+journalism|ˈdʒɜːnəlɪzəm|คำนาม: วงการข่าว, วารสารศาสตร์|📰|She studies journalism.|เธอเรียนวารสารศาสตร์
+satellite|ˈsætəlaɪt|คำนาม: ดาวเทียม (ใช้เป็นกริยาได้น้อยมาก)|🛰️|The satellite sends signals.|ดาวเทียมส่งสัญญาณ
+subtext|ˈsʌbtekst|คำนาม: ความหมายแฝง|🕵️|Read the subtext carefully.|อ่านความหมายแฝงให้ดี
+tabloid|ˈtæblɔɪd|คำนาม: หนังสือพิมพ์แท็บลอยด์|🗞️|He reads a tabloid.|เขาอ่านหนังสือพิมพ์แท็บลอยด์
+spoke|spəʊk|อดีตกาลของ speak|🗣️|She spoke softly.|เธอพูดเบาๆ
+reflate|riːˈfleɪt|กริยา (เศรษฐศาสตร์): กระตุ้นเศรษฐกิจ, อัดลมใหม่|📈|The bank tried to reflate the economy.|ธนาคารพยายามกระตุ้นเศรษฐกิจ
+tissuing|ˈtɪʃuːɪŋ|ไม่พบในพจนานุกรม (ดูหมายเหตุ)|🧻|Tissuing is not a standard word.|Tissuing ไม่ใช่คำมาตรฐาน`]
+];
+const C=["#ffd6e0","#d6ecff","#d9f5d9","#fff2c2","#e6d9ff","#ffe0cc","#c9f2ee","#f3d9f5"];
+const $=id=>document.getElementById(id);
+let cur=0,voice=null;
+function pick(){const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));
+ voice=v.find(x=>/google uk english male/i.test(x.name))||v.find(x=>/daniel|alex|david|guy|ryan|fred|mark|male|james|george/i.test(x.name))||v[0]||null}
+if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
+function say(t,e){if(e)e.stopPropagation();if(!('speechSynthesis' in window))return;speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice){u.voice=voice;u.lang=voice.lang}u.rate=.85;u.pitch=.8;speechSynthesis.speak(u)}
+function rows(i){return D[i][2].split("\n").map(l=>l.split("|"))}
+function render(){
+ const r=rows(cur);$("sub").textContent=D[cur][1]+" • "+r.length+" คำ";
+ $("tabs").innerHTML=D.map((d,i)=>`<button class="tab${i==cur?' on':''}" data-i="${i}">${i+1}. ${d[0]}</button>`).join("");
+ $("grid").innerHTML=r.map((x,i)=>{const c=C[(i+cur)%C.length];return `<div class="card" data-i="${i}"><div class="in">
+ <div class="face" style="background:${c}"><button class="spk" data-s="${i}" title="ฟังเสียง">🔊</button><div class="em">${x[3]}</div><div class="w">${x[0]}</div><div class="ph">/${x[1]}/</div></div>
+ <div class="face back" style="background:${c}"><div class="th">${x[2]}</div></div></div></div>`}).join("");
+ $("tb").innerHTML=r.map((x,i)=>`<tr><td>${i+1}</td><td class="w2">${x[0]}</td><td class="p">/${x[1]}/</td><td>${x[2]}</td><td>${x[4]}</td><td>${x[5]}</td><td><button data-t="${i}" title="ฟัง">🔊</button></td></tr>`).join("");
+}
+document.addEventListener("click",e=>{
+ const t=e.target.closest(".tab");if(t){cur=+t.dataset.i;render();return}
+ const s=e.target.closest("[data-s]");if(s){say(rows(cur)[s.dataset.s][0],e);return}
+ const b=e.target.closest("[data-t]");if(b){say(rows(cur)[b.dataset.t][4]);return}
+ const c=e.target.closest(".card");if(c){c.classList.toggle("f");if(!c.classList.contains("f"))say(rows(cur)[c.dataset.i][0])}
+});
+render();
+</script></body></html>

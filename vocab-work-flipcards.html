@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Work &amp; Task Actions</title>
+<link href="https://fonts.googleapis.com/css2?family=ABeeZee&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf8ff;--tx:#2b2b36;--sf:#fff;--ln:#eadff3;--ac:#b9a3e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a24;--tx:#eee9f5;--sf:#2a2634;--ln:#403a4e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Thai",system-ui,sans-serif;padding:16px}
+h1{font-family:ABeeZee,sans-serif;text-align:center;margin:8px 0 14px;font-size:1.6rem}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;justify-content:safe center;flex-wrap:wrap}
+.tab{border:0;border-radius:999px;padding:9px 16px;font:600 .85rem "Noto Sans Thai",sans-serif;cursor:pointer;background:var(--sf);color:var(--tx);box-shadow:0 3px 10px rgba(120,90,160,.15);transition:.2s}
+.tab.on{background:var(--ac);color:#2b2b36;transform:translateY(-2px)}
+.sub{text-align:center;opacity:.7;font-size:.85rem;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;max-width:1100px;margin:0 auto}
+.card{height:190px;perspective:900px;cursor:pointer}
+.in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.card.f .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;box-shadow:0 8px 20px rgba(100,80,140,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center;color:#222}
+.back{transform:rotateY(180deg)}
+.em{font-size:3.2rem;line-height:1}
+.w{font-family:ABeeZee,sans-serif;font-size:1.45rem;color:#000;margin-top:6px}
+.ph{font-family:"Times New Roman",Times,serif;font-size:.95rem}
+.th{font-size:1.4rem;font-weight:600}
+.spk{position:absolute;top:8px;right:8px;border:0;background:rgba(255,255,255,.7);border-radius:50%;width:34px;height:34px;font-size:1rem;cursor:pointer}
+.wrap{max-width:1100px;margin:28px auto 0;overflow-x:auto;border-radius:18px;box-shadow:0 6px 18px rgba(100,80,140,.15);background:var(--sf)}
+table{border-collapse:collapse;width:100%;min-width:700px;font-size:.9rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--ln);vertical-align:top}
+th{background:var(--ac);color:#2b2b36;position:sticky;top:0}
+td.w2{font-family:ABeeZee,sans-serif;font-weight:700}
+td.p{font-family:"Times New Roman",serif}
+td button{border:0;background:none;cursor:pointer;font-size:1rem}
+</style></head><body>
+<h1>💼 Work &amp; Task Actions</h1>
+<div class="tabs" id="tabs"></div>
+<div class="sub" id="sub"></div>
+<div class="grid" id="grid"></div>
+<div class="wrap"><table><thead><tr><th>#</th><th>Vocabulary</th><th>Phonetics</th><th>ความหมาย</th><th>Example sentence</th><th>แปลประโยค</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<script>
+const D=[
+["สร้างและผลิต","Building & Producing",`assemble|əˈsembəl|ประกอบ, รวมตัว|🔩|Workers assemble the cars.|คนงานประกอบรถยนต์
+build|bɪld|สร้าง|🧱|They build a house.|พวกเขาสร้างบ้าน
+rebuild|ˌriːˈbɪld|สร้างใหม่|🏚️|We rebuild the bridge.|เราสร้างสะพานขึ้นใหม่
+construct|kənˈstrʌkt|ก่อสร้าง|🏗️|They construct a tower.|พวกเขาก่อสร้างหอคอย
+fabricate|ˈfæbrɪkeɪt|ประดิษฐ์, ผลิตขึ้น (อีกความหมายคือ แต่งเรื่อง)|🏭|They fabricate steel parts.|พวกเขาผลิตชิ้นส่วนเหล็ก
+manufacture|ˌmænjʊˈfæktʃə|ผลิต (ในโรงงาน)|⚙️|The plant manufactures toys.|โรงงานผลิตของเล่น
+produce|prəˈdjuːs|ผลิต, ก่อให้เกิด|📦|Farms produce rice.|ฟาร์มผลิตข้าว
+engineer|ˌendʒɪˈnɪə|ออกแบบวิศวกรรม, สร้างสรรค์อย่างมีระบบ|👷|She engineered a new engine.|เธอออกแบบเครื่องยนต์ใหม่
+create|kriˈeɪt|สร้างสรรค์|🎨|Artists create beauty.|ศิลปินสร้างสรรค์ความงาม
+generate|ˈdʒenəreɪt|ก่อให้เกิด, สร้างขึ้น|⚡|Solar panels generate power.|แผงโซลาร์เซลล์ผลิตไฟฟ้า
+cultivate|ˈkʌltɪveɪt|เพาะปลูก, บ่มเพาะ|🌾|Farmers cultivate the land.|เกษตรกรเพาะปลูกบนที่ดิน
+remodel|ˌriːˈmɒdəl|ปรับปรุงรูปแบบใหม่, รีโนเวต|🛠️|We remodel the kitchen.|เรารีโนเวตห้องครัว
+redesign|ˌriːdɪˈzaɪn|ออกแบบใหม่|📐|They redesign the logo.|พวกเขาออกแบบโลโก้ใหม่
+package|ˈpækɪdʒ|บรรจุหีบห่อ, แพ็กเกจ|🎁|Please package the gift.|กรุณาห่อของขวัญ
+cut|kʌt|ตัด|✂️|Cut the cloth in half.|ตัดผ้าครึ่งหนึ่ง`],
+["วางแผนและออกแบบ","Planning & Designing",`plan|plæn|วางแผน|🗓️|We plan the project.|เราวางแผนโครงการ
+design|dɪˈzaɪn|ออกแบบ|✏️|She designs websites.|เธอออกแบบเว็บไซต์
+develop|dɪˈveləp|พัฒนา|🌱|They develop new software.|พวกเขาพัฒนาซอฟต์แวร์ใหม่
+formulate|ˈfɔːmjəleɪt|กำหนดสูตร, วางหลักการ|🧪|Formulate a clear policy.|วางหลักการนโยบายให้ชัดเจน
+propose|prəˈpəʊz|เสนอ|📨|I propose a new idea.|ฉันเสนอไอเดียใหม่
+prepare|prɪˈpeə|เตรียม|🧳|Prepare the documents.|เตรียมเอกสาร
+schedule|ˈʃedjuːl|กำหนดตารางเวลา|📅|Schedule the meeting.|กำหนดเวลาประชุม
+project|prəˈdʒekt|คาดการณ์, ฉาย|📽️|Experts project higher sales.|ผู้เชี่ยวชาญคาดว่ายอดขายจะสูงขึ้น
+draft|drɑːft|ร่าง|📝|Draft the report first.|ร่างรายงานก่อน`],
+["โปรแกรมและเทคโนโลยี","Programming & Technology",`code|kəʊd|เขียนโค้ด|👨‍💻|He codes every night.|เขาเขียนโค้ดทุกคืน
+program|ˈprəʊɡræm|เขียนโปรแกรม|💻|She programs robots.|เธอเขียนโปรแกรมหุ่นยนต์
+compile|kəmˈpaɪl|คอมไพล์, รวบรวม|🗂️|Compile the source code.|คอมไพล์ซอร์สโค้ด
+compute|kəmˈpjuːt|คำนวณ, ประมวลผล|🧮|Computers compute quickly.|คอมพิวเตอร์ประมวลผลได้เร็ว
+debug|diːˈbʌɡ|แก้บั๊ก, ดีบัก|🐞|I debug the app.|ฉันแก้บั๊กในแอป
+configure|kənˈfɪɡə|ตั้งค่า|🎛️|Configure the router.|ตั้งค่าเราเตอร์
+automate|ˈɔːtəmeɪt|ทำให้อัตโนมัติ|🤖|We automate the reports.|เราทำรายงานให้อัตโนมัติ
+install|ɪnˈstɔːl|ติดตั้ง|⬇️|Install the update.|ติดตั้งอัปเดต
+execute|ˈeksɪkjuːt|ประมวลผลคำสั่ง, ดำเนินการ|▶️|The system executes commands.|ระบบประมวลผลคำสั่ง
+query|ˈkwɪəri|สอบถามข้อมูล, คิวรี|🔎|Query the database.|คิวรีฐานข้อมูล
+queue|kjuː|เข้าคิว, จัดคิว|🚏|Jobs queue for printing.|งานเข้าคิวรอพิมพ์
+retrieve|rɪˈtriːv|ดึงข้อมูลกลับมา, เรียกคืน|📥|Retrieve the lost file.|เรียกคืนไฟล์ที่หาย
+copy|ˈkɒpi|คัดลอก|📋|Copy the text.|คัดลอกข้อความ`],
+["ตรวจสอบ วิเคราะห์ และทดสอบ","Checking, Analysing & Testing",`audit|ˈɔːdɪt|ตรวจสอบบัญชี/ระบบ|🧾|They audit the accounts.|พวกเขาตรวจสอบบัญชี
+calculate|ˈkælkjəleɪt|คำนวณ|🔢|Calculate the total cost.|คำนวณค่าใช้จ่ายทั้งหมด
+check|tʃek|ตรวจสอบ|☑️|Check your answers.|ตรวจคำตอบของคุณ
+diagnose|ˌdaɪəɡˈnəʊz|วินิจฉัย|🩺|Doctors diagnose illness.|แพทย์วินิจฉัยโรค
+inspect|ɪnˈspekt|ตรวจสอบอย่างละเอียด, ตรวจตรา|🔍|He inspects the machines.|เขาตรวจเครื่องจักรอย่างละเอียด
+investigate|ɪnˈvestɪɡeɪt|สืบสวน, สอบสวน|🕵️|Police investigate the case.|ตำรวจสืบสวนคดี
+measure|ˈmeʒə|วัด|📏|Measure the room.|วัดขนาดห้อง
+monitor|ˈmɒnɪtə|ติดตามตรวจสอบ|🖥️|Nurses monitor patients.|พยาบาลติดตามอาการผู้ป่วย
+research|rɪˈsɜːtʃ|วิจัย, ค้นคว้า|🔬|She researches climate change.|เธอวิจัยเรื่องการเปลี่ยนแปลงสภาพภูมิอากาศ
+review|rɪˈvjuː|ทบทวน, ตรวจทาน|📖|Review the contract.|ตรวจทานสัญญา
+test|test|ทดสอบ|🧫|We test the product.|เราทดสอบผลิตภัณฑ์
+synthesize|ˈsɪnθəsaɪz|สังเคราะห์|⚗️|Synthesize the results.|สังเคราะห์ผลลัพธ์`],
+["จัดระเบียบข้อมูลและเอกสาร","Organising Data & Documents",`catalog|ˈkætəlɒɡ|จัดทำรายการ, ทำแค็ตตาล็อก|📚|Librarians catalog books.|บรรณารักษ์จัดทำรายการหนังสือ
+classify|ˈklæsɪfaɪ|จัดประเภท|🗃️|Classify the documents.|จัดประเภทเอกสาร
+sort|sɔːt|คัดแยก, เรียงลำดับ|📦|Sort the mail.|คัดแยกจดหมาย
+segment|seɡˈment|แบ่งส่วน, แบ่งกลุ่ม|🍊|Segment the customers.|แบ่งกลุ่มลูกค้า
+file|faɪl|จัดเก็บเอกสาร, ยื่น (เอกสาร)|🗄️|File the papers neatly.|จัดเก็บเอกสารให้เรียบร้อย
+register|ˈredʒɪstə|ลงทะเบียน|🪪|Register online today.|ลงทะเบียนออนไลน์วันนี้
+author|ˈɔːθə|เขียน, เป็นผู้ประพันธ์|✍️|She authored three books.|เธอเขียนหนังสือสามเล่ม
+edit|ˈedɪt|แก้ไข, ตัดต่อ|🎞️|He edits videos.|เขาตัดต่อวิดีโอ
+proofread|ˈpruːfriːd|ตรวจทานต้นฉบับ|🧐|Proofread your essay.|ตรวจทานเรียงความของคุณ
+revise|rɪˈvaɪz|ปรับปรุงแก้ไข|🔁|Revise the draft.|ปรับปรุงแก้ไขร่าง
+report|rɪˈpɔːt|รายงาน|📊|Report the results today.|รายงานผลวันนี้`],
+["แก้ไขและปรับปรุง","Fixing & Improving",`fix|fɪks|แก้ไข, ซ่อม|🔧|Fix the broken door.|ซ่อมประตูที่พัง
+repair|rɪˈpeə|ซ่อมแซม|🛠️|He repairs bikes.|เขาซ่อมจักรยาน
+remedy|ˈremədi|เยียวยา, แก้ไข|💊|Rest can remedy stress.|การพักผ่อนช่วยเยียวยาความเครียด
+replace|rɪˈpleɪs|เปลี่ยนทดแทน|🔋|Replace the old battery.|เปลี่ยนแบตเตอรี่เก่า
+rehabilitate|ˌriːhəˈbɪlɪteɪt|ฟื้นฟูสภาพ|🏥|They rehabilitate patients.|พวกเขาฟื้นฟูสภาพผู้ป่วย
+refine|rɪˈfaɪn|ปรับปรุงให้ละเอียด, ขัดเกลา|✨|Refine your method.|ปรับปรุงวิธีของคุณให้ละเอียดขึ้น
+optimize|ˈɒptɪmaɪz|ปรับให้เหมาะสมที่สุด|📈|Optimize the website.|ปรับเว็บไซต์ให้เหมาะสมที่สุด
+streamline|ˈstriːmlaɪn|ปรับให้คล่องตัว, ปรับขั้นตอนให้กระชับ|🚄|Streamline the process.|ปรับขั้นตอนให้กระชับ
+restructure|ˌriːˈstrʌktʃə|ปรับโครงสร้างใหม่|🏢|They restructure the company.|พวกเขาปรับโครงสร้างบริษัท
+maintain|meɪnˈteɪn|บำรุงรักษา, คงสภาพ|🧰|Maintain the equipment.|บำรุงรักษาอุปกรณ์
+finalize|ˈfaɪnəlaɪz|สรุปขั้นสุดท้าย|🏁|We finalize the plan today.|เราสรุปแผนวันนี้
+complete|kəmˈpliːt|ทำให้เสร็จสมบูรณ์|✅|Complete the form.|กรอกแบบฟอร์มให้เสร็จสมบูรณ์`],
+["บริหารจัดการและดำเนินงาน","Management & Operations",`manage|ˈmænɪdʒ|บริหาร, จัดการ|💼|She manages a team.|เธอบริหารทีม
+supervise|ˈsuːpəvaɪz|ควบคุมดูแล|👀|He supervises the workers.|เขาควบคุมดูแลคนงาน
+oversee|ˌəʊvəˈsiː|กำกับดูแล|🔭|She oversees the project.|เธอกำกับดูแลโครงการ
+coordinate|kəʊˈɔːdɪneɪt|ประสานงาน|🔗|I coordinate the events.|ฉันประสานงานอีเวนต์
+organize|ˈɔːɡənaɪz|จัดระเบียบ, จัดงาน|🎪|They organize a fair.|พวกเขาจัดงานแฟร์
+operate|ˈɒpəreɪt|ดำเนินการ, ควบคุมเครื่อง|🕹️|He operates a crane.|เขาควบคุมเครน
+handle|ˈhændəl|จัดการ, รับมือ|🤲|She handles complaints.|เธอจัดการเรื่องร้องเรียน
+regulate|ˈreɡjəleɪt|ควบคุม, กำกับ|🚦|Laws regulate traffic.|กฎหมายควบคุมการจราจร
+facilitate|fəˈsɪlɪteɪt|อำนวยความสะดวก, ช่วยให้ราบรื่น|🛤️|Tools facilitate the work.|เครื่องมือช่วยให้งานราบรื่น
+implement|ˈɪmplɪment|นำไปปฏิบัติ|🚀|We implement the plan.|เรานำแผนไปปฏิบัติ
+perform|pəˈfɔːm|ปฏิบัติ, ทำงาน|🏋️|He performs his duties well.|เขาปฏิบัติหน้าที่ได้ดี
+process|ˈprəʊses|ดำเนินการ, ประมวลผล|🔄|They process the orders.|พวกเขาดำเนินการตามคำสั่งซื้อ
+outsource|ˈaʊtsɔːs|จ้างภายนอก|🌍|We outsource the design.|เราจ้างภายนอกทำงานออกแบบ
+collaborate|kəˈlæbəreɪt|ร่วมมือกัน|🧩|Teams collaborate daily.|ทีมร่วมมือกันทุกวัน
+assist|əˈsɪst|ช่วยเหลือ|🛟|Can I assist you?|ให้ฉันช่วยไหม
+consult|kənˈsʌlt|ปรึกษา|👨‍⚕️|Consult an expert.|ปรึกษาผู้เชี่ยวชาญ
+secure|sɪˈkjʊə|ทำให้ปลอดภัย, ได้มาอย่างมั่นคง|🔒|Secure the building at night.|ทำให้อาคารปลอดภัยตอนกลางคืน
+recruit|rɪˈkruːt|รับสมัครงาน, สรรหาบุคลากร|🧑‍💼|We recruit new staff.|เราสรรหาพนักงานใหม่`],
+["ธุรกิจ จัดส่ง และเผยแพร่","Business, Delivery & Publishing",`deliver|dɪˈlɪvə|ส่งมอบ|📬|They deliver on time.|พวกเขาส่งมอบตรงเวลา
+dispatch|dɪˈspætʃ|จัดส่ง, ส่งออกไป|🚚|Dispatch the order today.|จัดส่งออเดอร์วันนี้
+distribute|dɪˈstrɪbjuːt|แจกจ่าย, กระจายสินค้า|🏬|They distribute food.|พวกเขาแจกจ่ายอาหาร
+ship|ʃɪp|จัดส่งสินค้า|🚢|We ship worldwide.|เราจัดส่งสินค้าทั่วโลก
+launch|lɔːntʃ|เปิดตัว, ปล่อย|🚀|They launch a new phone.|พวกเขาเปิดตัวโทรศัพท์รุ่นใหม่
+publish|ˈpʌblɪʃ|ตีพิมพ์, เผยแพร่|📰|She publishes her work.|เธอตีพิมพ์ผลงาน
+market|ˈmɑːkɪt|ทำการตลาด|📣|We market the product online.|เราทำการตลาดสินค้าออนไลน์
+rebrand|ˌriːˈbrænd|รีแบรนด์, เปลี่ยนภาพลักษณ์|🏷️|The firm rebrands itself.|บริษัทรีแบรนด์ตัวเอง
+raise|reɪz|ระดมทุน, ยกขึ้น, ยกระดับ|💰|They raise funds for school.|พวกเขาระดมทุนให้โรงเรียน
+retail|ˈriːteɪl|ขายปลีก|🛒|Shops retail clothes.|ร้านค้าขายปลีกเสื้อผ้า`]
+];
+const C=["#ffd6e0","#d6ecff","#d9f5d9","#fff2c2","#e6d9ff","#ffe0cc","#c9f2ee","#f3d9f5"];
+const $=id=>document.getElementById(id);
+let cur=0,voice=null;
+function pick(){const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));
+ voice=v.find(x=>/google uk english male/i.test(x.name))||v.find(x=>/daniel|alex|david|guy|ryan|fred|mark|male|james|george/i.test(x.name))||v[0]||null}
+if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
+function say(t,e){if(e)e.stopPropagation();if(!('speechSynthesis' in window))return;speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice){u.voice=voice;u.lang=voice.lang}u.rate=.85;u.pitch=.8;speechSynthesis.speak(u)}
+function rows(i){return D[i][2].split("\n").map(l=>l.split("|"))}
+function render(){
+ const r=rows(cur);$("sub").textContent=D[cur][1]+" • "+r.length+" คำ";
+ $("tabs").innerHTML=D.map((d,i)=>`<button class="tab${i==cur?' on':''}" data-i="${i}">${i+1}. ${d[0]}</button>`).join("");
+ $("grid").innerHTML=r.map((x,i)=>{const c=C[(i+cur)%C.length];return `<div class="card" data-i="${i}"><div class="in">
+ <div class="face" style="background:${c}"><button class="spk" data-s="${i}" title="ฟังเสียง">🔊</button><div class="em">${x[3]}</div><div class="w">${x[0]}</div><div class="ph">/${x[1]}/</div></div>
+ <div class="face back" style="background:${c}"><div class="th">${x[2]}</div></div></div></div>`}).join("");
+ $("tb").innerHTML=r.map((x,i)=>`<tr><td>${i+1}</td><td class="w2">${x[0]}</td><td class="p">/${x[1]}/</td><td>${x[2]}</td><td>${x[4]}</td><td>${x[5]}</td><td><button data-t="${i}" title="ฟัง">🔊</button></td></tr>`).join("");
+}
+document.addEventListener("click",e=>{
+ const t=e.target.closest(".tab");if(t){cur=+t.dataset.i;render();return}
+ const s=e.target.closest("[data-s]");if(s){say(rows(cur)[s.dataset.s][0],e);return}
+ const b=e.target.closest("[data-t]");if(b){say(rows(cur)[b.dataset.t][4]);return}
+ const c=e.target.closest(".card");if(c){c.classList.toggle("f");if(!c.classList.contains("f"))say(rows(cur)[c.dataset.i][0])}
+});
+render();
+</script></body></html>

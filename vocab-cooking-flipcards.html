@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cooking &amp; Kitchen Actions</title>
+<link href="https://fonts.googleapis.com/css2?family=ABeeZee&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf8ff;--tx:#2b2b36;--sf:#fff;--ln:#eadff3;--ac:#b9a3e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a24;--tx:#eee9f5;--sf:#2a2634;--ln:#403a4e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Thai",system-ui,sans-serif;padding:16px}
+h1{font-family:ABeeZee,sans-serif;text-align:center;margin:8px 0 14px;font-size:1.6rem}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;justify-content:safe center;flex-wrap:wrap}
+.tab{border:0;border-radius:999px;padding:9px 16px;font:600 .85rem "Noto Sans Thai",sans-serif;cursor:pointer;background:var(--sf);color:var(--tx);box-shadow:0 3px 10px rgba(120,90,160,.15);transition:.2s}
+.tab.on{background:var(--ac);color:#2b2b36;transform:translateY(-2px)}
+.sub{text-align:center;opacity:.7;font-size:.85rem;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;max-width:1100px;margin:0 auto}
+.card{height:190px;perspective:900px;cursor:pointer}
+.in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.card.f .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;box-shadow:0 8px 20px rgba(100,80,140,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center;color:#222}
+.back{transform:rotateY(180deg)}
+.em{font-size:3.2rem;line-height:1}
+.w{font-family:ABeeZee,sans-serif;font-size:1.45rem;color:#000;margin-top:6px}
+.ph{font-family:"Times New Roman",Times,serif;font-size:.95rem}
+.th{font-size:1.4rem;font-weight:600}
+.spk{position:absolute;top:8px;right:8px;border:0;background:rgba(255,255,255,.7);border-radius:50%;width:34px;height:34px;font-size:1rem;cursor:pointer}
+.wrap{max-width:1100px;margin:28px auto 0;overflow-x:auto;border-radius:18px;box-shadow:0 6px 18px rgba(100,80,140,.15);background:var(--sf)}
+table{border-collapse:collapse;width:100%;min-width:700px;font-size:.9rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--ln);vertical-align:top}
+th{background:var(--ac);color:#2b2b36;position:sticky;top:0}
+td.w2{font-family:ABeeZee,sans-serif;font-weight:700}
+td.p{font-family:"Times New Roman",serif}
+td button{border:0;background:none;cursor:pointer;font-size:1rem}
+</style></head><body>
+<h1>🍳 Cooking &amp; Kitchen Actions</h1>
+<div class="tabs" id="tabs"></div>
+<div class="sub" id="sub"></div>
+<div class="grid" id="grid"></div>
+<div class="wrap"><table><thead><tr><th>#</th><th>Vocabulary</th><th>Phonetics</th><th>ความหมาย</th><th>Example sentence</th><th>แปลประโยค</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<script>
+const D=[
+["ความร้อนและวิธีปรุงสุก","Cooking Methods",`cook|kʊk|ทำอาหาร, ปรุงสุก|👩‍🍳|Mom cooks dinner.|แม่ทำอาหารเย็น
+bake|beɪk|อบ|🍞|We bake bread.|เราอบขนมปัง
+roast|rəʊst|ย่างหรืออบในเตา, คั่ว|🍗|Roast the chicken.|อบไก่ในเตา
+broil|brɔɪl|ย่างด้วยความร้อนจากด้านบน (US)|🥩|Broil the steak.|ย่างสเต็กด้วยความร้อนจากด้านบน
+grill|ɡrɪl|ย่าง|🍖|Dad grills fish.|พ่อย่างปลา
+barbecue|ˈbɑːbɪkjuː|ย่างบาร์บีคิว|🔥|We barbecue on Sundays.|เราย่างบาร์บีคิววันอาทิตย์
+toast|təʊst|ปิ้ง (ขนมปัง)|🍞|Toast the bread.|ปิ้งขนมปัง
+boil|bɔɪl|ต้ม|🥚|Boil the eggs.|ต้มไข่
+parboil|ˈpɑːbɔɪl|ลวกครึ่งสุก|🥔|Parboil the potatoes.|ลวกมันฝรั่งครึ่งสุก
+simmer|ˈsɪmə|เคี่ยวไฟอ่อน|🍲|Simmer the soup.|เคี่ยวซุปด้วยไฟอ่อน
+poach|pəʊtʃ|ต้มด้วยน้ำเดือดอ่อน (เช่น ไข่ต้ม)|🍳|Poach two eggs.|ต้มไข่ลวกสองฟอง
+stew|stjuː|ตุ๋น|🥘|Stew the beef slowly.|ตุ๋นเนื้อช้าๆ
+steam|stiːm|นึ่ง|♨️|Steam the fish.|นึ่งปลา
+fry|fraɪ|ทอด, ผัด|🍟|Fry the onions.|ผัดหัวหอม
+deep-fry|ˌdiːpˈfraɪ|ทอดน้ำมันท่วม|🍤|Deep-fry the shrimp.|ทอดกุ้งในน้ำมันท่วม
+stir-fry|ˈstɜːfraɪ|ผัดไฟแรง|🥡|Stir-fry the vegetables.|ผัดผักด้วยไฟแรง
+sauté|ˈsəʊteɪ|ผัดเร็วในน้ำมันน้อย|🍄|Sauté the mushrooms.|ผัดเห็ดเร็วๆ ในน้ำมันน้อย
+sear|sɪə|ทอด/ย่างผิวด้านนอกให้ไหม้เกรียม|🥩|Sear the steak first.|ย่างผิวสเต็กให้เกรียมก่อน
+flambé|flɒmˈbeɪ|จุดไฟเผาแอลกอฮอล์บนอาหาร|🔥|The chef flambés the dessert.|เชฟจุดไฟเผาแอลกอฮอล์บนของหวาน
+sweat|swet|ผัดช้าให้ผักนิ่มโดยไม่เปลี่ยนสี|🧅|Sweat the onions gently.|ผัดหัวหอมช้าๆ ให้นิ่ม
+render|ˈrendə|เคี่ยวไขมันให้ละลาย|🥓|Render the bacon fat.|เคี่ยวไขมันเบคอนให้ละลาย
+deglaze|diːˈɡleɪz|ละลายคราบในกระทะด้วยของเหลว|🍷|Deglaze the pan with wine.|ละลายคราบในกระทะด้วยไวน์
+scald|skɔːld|ลวกน้ำร้อน, ต้มนมจนเกือบเดือด|🥛|Scald the milk.|ต้มนมจนเกือบเดือด
+ferment|fəˈment|หมัก, ทำให้เกิดการหมัก|🥬|We ferment cabbage.|เราหมักกะหล่ำปลี
+steep|stiːp|แช่ (เช่น แช่ชา)|🍵|Steep the tea.|แช่ชา
+preheat|ˌpriːˈhiːt|อุ่นเตาอบล่วงหน้า|🌡️|Preheat the oven.|อุ่นเตาอบล่วงหน้า
+reheat|ˌriːˈhiːt|อุ่นอีกครั้ง|♻️|Reheat the soup.|อุ่นซุปอีกครั้ง
+warm|wɔːm|อุ่น|🔥|Warm the milk.|อุ่นนม
+cool|kuːl|ทำให้เย็น|🧊|Cool the cake.|ทำให้เค้กเย็น
+refrigerate|rɪˈfrɪdʒəreɪt|แช่ตู้เย็น|🧊|Refrigerate the leftovers.|แช่อาหารเหลือในตู้เย็น`],
+["หั่น สับ และขึ้นรูป","Cutting & Shaping",`cut|kʌt|ตัด, หั่น|✂️|Cut the bread.|หั่นขนมปัง
+chop|tʃɒp|สับ, หั่นหยาบๆ|🔪|Chop the garlic.|สับกระเทียม
+slice|slaɪs|หั่นเป็นแผ่น|🍅|Slice the tomato.|หั่นมะเขือเทศเป็นแผ่น
+dice|daɪs|หั่นเต๋า|🧅|Dice the onion.|หั่นหัวหอมเป็นเต๋า
+cube|kjuːb|หั่นเป็นลูกเต๋า|🧊|Cube the cheese.|หั่นชีสเป็นลูกเต๋า
+mince|mɪns|สับละเอียด|🥩|Mince the meat.|สับเนื้อให้ละเอียด
+julienne|ˌdʒuːliˈen|หั่นเป็นเส้นยาวบางๆ|🥕|Julienne the carrots.|หั่นแครอทเป็นเส้นยาวบางๆ
+shred|ʃred|ฉีกเป็นฝอย, หั่นฝอย|🥬|Shred the cabbage.|หั่นกะหล่ำปลีเป็นฝอย
+grate|ɡreɪt|ขูดฝอย|🧀|Grate the cheese.|ขูดชีสเป็นฝอย
+zest|zest|ขูดผิวมะนาว/ส้ม|🍋|Zest the lemon.|ขูดผิวมะนาว
+peel|piːl|ปอก|🥔|Peel the potatoes.|ปอกมันฝรั่ง
+core|kɔː|คว้านเอาไส้ออก|🍎|Core the apple.|คว้านไส้แอปเปิลออก
+trim|trɪm|ตัดแต่ง|✂️|Trim the fat.|ตัดไขมันออก
+fillet|ˈfɪlɪt|แล่เนื้อปลา/เนื้อสัตว์|🐟|Fillet the fish.|แล่เนื้อปลา
+carve|kɑːv|แล่เนื้อ, แกะสลัก|🦃|Dad carves the turkey.|พ่อแล่เนื้อไก่งวง
+score|skɔː|กรีดเป็นรอย|🔪|Score the skin lightly.|กรีดผิวเป็นรอยเบาๆ
+stuff|stʌf|ยัดไส้|🫑|Stuff the peppers.|ยัดไส้พริกหวาน`],
+["ผสมและตีให้เข้ากัน","Mixing & Blending",`mix|mɪks|ผสม|🥣|Mix the flour and eggs.|ผสมแป้งกับไข่
+combine|kəmˈbaɪn|รวมเข้าด้วยกัน|🥄|Combine all the ingredients.|รวมส่วนผสมทั้งหมดเข้าด้วยกัน
+blend|blend|ปั่น, ผสมให้เข้ากัน|🥤|Blend the fruit.|ปั่นผลไม้
+stir|stɜː|คน|🥄|Stir the sauce.|คนซอส
+beat|biːt|ตี|🥚|Beat the eggs.|ตีไข่
+whisk|wɪsk|ตีด้วยที่ตีไข่|🥄|Whisk the cream.|ตีครีม
+whip|wɪp|ตีให้ฟู|🍦|Whip the cream until fluffy.|ตีครีมให้ฟู
+fold|fəʊld|ตะล่อมเบาๆ (ผสมส่วนที่เบา)|🫧|Fold in the egg whites.|ตะล่อมไข่ขาวลงไปเบาๆ
+knead|niːd|นวด (แป้ง)|🥖|Knead the dough.|นวดแป้ง
+dissolve|dɪˈzɒlv|ละลาย|🧂|Dissolve the sugar in water.|ละลายน้ำตาลในน้ำ
+puree|ˈpjʊəreɪ|ปั่นให้ละเอียดเหลว|🥫|Puree the soup.|ปั่นซุปให้ละเอียด
+crush|krʌʃ|บด, ทุบ|🧄|Crush the garlic.|ทุบกระเทียม
+smash|smæʃ|ทุบแตก, ทุบให้แบน|🥔|Smash the potatoes.|ทุบมันฝรั่งให้แบน
+grind|ɡraɪnd|บด, ป่น|☕|Grind the coffee beans.|บดเมล็ดกาแฟ
+tenderize|ˈtendəraɪz|ทำให้เนื้อนุ่ม|🔨|Tenderize the steak.|ทำให้สเต็กนุ่ม
+thicken|ˈθɪkən|ทำให้ข้นขึ้น|🍲|Thicken the sauce.|ทำให้ซอสข้นขึ้น
+reduce|rɪˈdjuːs|เคี่ยวให้งวดลง|📉|Reduce the sauce by half.|เคี่ยวซอสให้งวดลงครึ่งหนึ่ง
+clarify|ˈklærɪfaɪ|ทำให้ใส (เช่น เนยใส)|🧈|Clarify the butter.|ทำเนยให้ใส
+temper|ˈtempə|ปรับอุณหภูมิ/ละลายอย่างค่อยเป็นค่อยไป|🍫|Temper the chocolate.|ละลายช็อกโกแลตอย่างค่อยเป็นค่อยไป`],
+["ปรุงรสและตกแต่ง","Seasoning & Garnishing",`season|ˈsiːzən|ปรุงรส|🧂|Season the soup.|ปรุงรสซุป
+marinate|ˈmærɪneɪt|หมัก (เนื้อสัตว์)|🍗|Marinate the chicken.|หมักไก่
+sprinkle|ˈsprɪŋkəl|โรย|✨|Sprinkle some salt.|โรยเกลือนิดหน่อย
+drizzle|ˈdrɪzəl|หยด, ราดเป็นสาย|🍯|Drizzle honey on top.|ราดน้ำผึ้งด้านบน
+dust|dʌst|โรยแป้ง/น้ำตาลบางๆ|🍩|Dust the cake with sugar.|โรยน้ำตาลบางๆ บนเค้ก
+coat|kəʊt|เคลือบ, ชุบ|🍤|Coat the shrimp in flour.|ชุบกุ้งในแป้ง
+garnish|ˈɡɑːnɪʃ|ตกแต่งจาน|🌿|Garnish with parsley.|ตกแต่งด้วยผักชีฝรั่ง
+pinch|pɪntʃ|หยิบเล็กน้อย (เช่น เกลือหยิบมือ)|🤏|Add a pinch of salt.|ใส่เกลือหยิบมือหนึ่ง
+grease|ɡriːs|ทาน้ำมัน/เนย|🧈|Grease the pan.|ทาน้ำมันที่กระทะ
+toss|tɒs|คลุกเคล้า, โยน|🥗|Toss the salad.|คลุกสลัด`],
+["ตัก เท กรอง และวัด","Pouring, Straining & Measuring",`pour|pɔː|เท, ริน|🫗|Pour the milk.|เทนม
+scoop|skuːp|ตัก|🍨|Scoop the ice cream.|ตักไอศกรีม
+scrape|skreɪp|ขูด, ปาดออก|🥄|Scrape the bowl clean.|ปาดชามให้สะอาด
+skim|skɪm|ช้อนฟองหรือไขมันออก|🫧|Skim the foam off.|ช้อนฟองออก
+drain|dreɪn|สะเด็ดน้ำ, เทน้ำออก|🍝|Drain the pasta.|สะเด็ดน้ำเส้นพาสต้า
+strain|streɪn|กรอง|🫖|Strain the tea.|กรองชา
+squeeze|skwiːz|บีบ, คั้น|🍋|Squeeze the lemon.|บีบมะนาว
+measure|ˈmeʒə|ตวง, วัด|🥛|Measure the flour.|ตวงแป้ง
+weigh|weɪ|ชั่งน้ำหนัก|⚖️|Weigh the sugar.|ชั่งน้ำตาล`],
+["ขั้นตอนเตรียมและจัดการ","Prep & Handling",`prep|prep|เตรียมวัตถุดิบ (ย่อจาก prepare)|🥕|Prep the vegetables.|เตรียมผัก
+soak|səʊk|แช่|🫘|Soak the beans overnight.|แช่ถั่วข้ามคืน
+roll|rəʊl|นวดเป็นแผ่น, ม้วน|🥖|Roll out the dough.|นวดแป้งเป็นแผ่น
+flip|flɪp|พลิก|🥞|Flip the pancake.|พลิกแพนเค้ก
+turn|tɜːn|กลับด้าน|🔄|Turn the fish over.|กลับด้านปลา
+wrap|ræp|ห่อ|🌯|Wrap the sandwich.|ห่อแซนด์วิช
+unmold|ʌnˈməʊld|แกะออกจากพิมพ์|🍮|Unmold the pudding.|แกะพุดดิ้งออกจากพิมพ์
+unpack|ʌnˈpæk|แกะของออก|🛍️|Unpack the groceries.|แกะของที่ซื้อมาออก
+vent|vent|เปิดช่องระบายไอ|♨️|Vent the pot lid.|เปิดช่องระบายไอที่ฝาหม้อ`],
+["ทำความสะอาด","Cleaning Up",`wash|wɒʃ|ล้าง|🧼|Wash the dishes.|ล้างจาน
+wipe|waɪp|เช็ด|🧽|Wipe the counter.|เช็ดเคาน์เตอร์
+wring|rɪŋ|บิดผ้า|💧|Wring the dishcloth.|บิดผ้าเช็ดจาน`],
+["คำนามหรือรูปที่ไม่ใช่กริยา","Non-verbs",`bake-off|ˈbeɪkɒf|คำนาม: การแข่งขันทำขนมอบ|🏆|The bake-off starts today.|การแข่งขันทำขนมอบเริ่มวันนี้
+boilover|ˈbɔɪləʊvə|คำนาม: การเดือดล้นหม้อ (กริยาคือ boil over)|🌋|The boilover made a mess.|การเดือดล้นหม้อทำให้เลอะเทอะ
+sifter|ˈsɪftə|คำนาม: ที่ร่อนแป้ง (กริยาคือ sift /sɪft/ แปลว่า ร่อน)|🥄|Pass me the sifter.|ส่งที่ร่อนแป้งให้ฉันหน่อย`]
+];
+const C=["#ffd6e0","#d6ecff","#d9f5d9","#fff2c2","#e6d9ff","#ffe0cc","#c9f2ee","#f3d9f5"];
+const $=id=>document.getElementById(id);
+let cur=0,voice=null;
+function pick(){const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));
+ voice=v.find(x=>/google uk english male/i.test(x.name))||v.find(x=>/daniel|alex|david|guy|ryan|fred|mark|male|james|george/i.test(x.name))||v[0]||null}
+if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
+function say(t,e){if(e)e.stopPropagation();if(!('speechSynthesis' in window))return;speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice){u.voice=voice;u.lang=voice.lang}u.rate=.85;u.pitch=.8;speechSynthesis.speak(u)}
+function rows(i){return D[i][2].split("\n").map(l=>l.split("|"))}
+function render(){
+ const r=rows(cur);$("sub").textContent=D[cur][1]+" • "+r.length+" คำ";
+ $("tabs").innerHTML=D.map((d,i)=>`<button class="tab${i==cur?' on':''}" data-i="${i}">${i+1}. ${d[0]}</button>`).join("");
+ $("grid").innerHTML=r.map((x,i)=>{const c=C[(i+cur)%C.length];return `<div class="card" data-i="${i}"><div class="in">
+ <div class="face" style="background:${c}"><button class="spk" data-s="${i}" title="ฟังเสียง">🔊</button><div class="em">${x[3]}</div><div class="w">${x[0]}</div><div class="ph">/${x[1]}/</div></div>
+ <div class="face back" style="background:${c}"><div class="th">${x[2]}</div></div></div></div>`}).join("");
+ $("tb").innerHTML=r.map((x,i)=>`<tr><td>${i+1}</td><td class="w2">${x[0]}</td><td class="p">/${x[1]}/</td><td>${x[2]}</td><td>${x[4]}</td><td>${x[5]}</td><td><button data-t="${i}" title="ฟัง">🔊</button></td></tr>`).join("");
+}
+document.addEventListener("click",e=>{
+ const t=e.target.closest(".tab");if(t){cur=+t.dataset.i;render();return}
+ const s=e.target.closest("[data-s]");if(s){say(rows(cur)[s.dataset.s][0],e);return}
+ const b=e.target.closest("[data-t]");if(b){say(rows(cur)[b.dataset.t][4]);return}
+ const c=e.target.closest(".card");if(c){c.classList.toggle("f");if(!c.classList.contains("f"))say(rows(cur)[c.dataset.i][0])}
+});
+render();
+</script></body></html>

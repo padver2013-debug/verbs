@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Household Chores</title>
+<link href="https://fonts.googleapis.com/css2?family=ABeeZee&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf8ff;--tx:#2b2b36;--sf:#fff;--ln:#eadff3;--ac:#b9a3e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a24;--tx:#eee9f5;--sf:#2a2634;--ln:#403a4e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Thai",system-ui,sans-serif;padding:16px}
+h1{font-family:ABeeZee,sans-serif;text-align:center;margin:8px 0 14px;font-size:1.6rem}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;justify-content:safe center;flex-wrap:wrap}
+.tab{border:0;border-radius:999px;padding:9px 16px;font:600 .85rem "Noto Sans Thai",sans-serif;cursor:pointer;background:var(--sf);color:var(--tx);box-shadow:0 3px 10px rgba(120,90,160,.15);transition:.2s}
+.tab.on{background:var(--ac);color:#2b2b36;transform:translateY(-2px)}
+.sub{text-align:center;opacity:.7;font-size:.85rem;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;max-width:1100px;margin:0 auto}
+.card{height:190px;perspective:900px;cursor:pointer}
+.in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.card.f .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;box-shadow:0 8px 20px rgba(100,80,140,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center;color:#222}
+.back{transform:rotateY(180deg)}
+.em{font-size:3.2rem;line-height:1}
+.w{font-family:ABeeZee,sans-serif;font-size:1.45rem;color:#000;margin-top:6px}
+.ph{font-family:"Times New Roman",Times,serif;font-size:.95rem}
+.th{font-size:1.4rem;font-weight:600}
+.spk{position:absolute;top:8px;right:8px;border:0;background:rgba(255,255,255,.7);border-radius:50%;width:34px;height:34px;font-size:1rem;cursor:pointer}
+.wrap{max-width:1100px;margin:28px auto 0;overflow-x:auto;border-radius:18px;box-shadow:0 6px 18px rgba(100,80,140,.15);background:var(--sf)}
+table{border-collapse:collapse;width:100%;min-width:700px;font-size:.9rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--ln);vertical-align:top}
+th{background:var(--ac);color:#2b2b36;position:sticky;top:0}
+td.w2{font-family:ABeeZee,sans-serif;font-weight:700}
+td.p{font-family:"Times New Roman",serif}
+td button{border:0;background:none;cursor:pointer;font-size:1rem}
+</style></head><body>
+<h1>🧹 Household Chores</h1>
+<div class="tabs" id="tabs"></div>
+<div class="sub" id="sub"></div>
+<div class="grid" id="grid"></div>
+<div class="wrap"><table><thead><tr><th>#</th><th>Vocabulary</th><th>Phonetics</th><th>ความหมาย</th><th>Example sentence</th><th>แปลประโยค</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<script>
+const D=[
+["ทำอาหารและเตรียมอาหาร","Cooking & Food Prep",`cook|kʊk|ทำอาหาร|👩‍🍳|Mom cooks dinner.|แม่ทำอาหารเย็น
+prepare|prɪˈpeə|เตรียม|🥗|I prepare the salad.|ฉันเตรียมสลัด
+make|meɪk|ทำ|🍳|She makes breakfast.|เธอทำอาหารเช้า
+bake|beɪk|อบ|🍞|We bake bread.|เราอบขนมปัง
+roast|rəʊst|ย่างในเตาอบ, คั่ว|🍗|Roast the chicken.|ย่างไก่ในเตาอบ
+boil|bɔɪl|ต้ม|🥚|Boil the eggs.|ต้มไข่
+simmer|ˈsɪmə|เคี่ยวไฟอ่อน|🍲|Simmer the soup slowly.|เคี่ยวซุปด้วยไฟอ่อน
+stew|stjuː|ตุ๋น|🥘|She stews the beef.|เธอตุ๋นเนื้อ
+steep|stiːp|แช่ (เช่น แช่ชา)|🍵|Steep the tea for three minutes.|แช่ชาสามนาที
+fry|fraɪ|ทอด, ผัด|🍟|Fry the onions.|ผัดหัวหอม
+grill|ɡrɪl|ย่าง|🍖|Dad grills fish.|พ่อย่างปลา
+heat|hiːt|อุ่น, ทำให้ร้อน|♨️|Heat the milk.|อุ่นนม
+defrost|diːˈfrɒst|ละลายน้ำแข็ง (อาหารแช่แข็ง)|🧊|Defrost the meat first.|ละลายเนื้อก่อน
+chop|tʃɒp|สับ, หั่นเป็นชิ้น|🔪|Chop the garlic.|สับกระเทียม
+slice|slaɪs|หั่นเป็นแผ่น|🍅|Slice the tomato.|หั่นมะเขือเทศเป็นแผ่น
+peel|piːl|ปอก|🍌|Peel the potatoes.|ปอกมันฝรั่ง
+grate|ɡreɪt|ขูดฝอย|🧀|Grate the cheese.|ขูดชีสเป็นฝอย
+zest|zest|ขูดผิวมะนาว/ส้ม|🍋|Zest the lemon.|ขูดผิวมะนาว
+beat|biːt|ตี (ไข่/ส่วนผสม)|🥚|Beat the eggs well.|ตีไข่ให้เข้ากัน
+whisk|wɪsk|ตีให้เข้ากัน|🥄|Whisk the cream.|ตีครีมให้เข้ากัน
+stir|stɜː|คน|🥣|Stir the sauce.|คนซอส
+shake|ʃeɪk|เขย่า|🍹|Shake the bottle.|เขย่าขวด
+pour|pɔː|เท, รินใส่|🫗|Pour the milk in.|เทนมลงไป
+sprinkle|ˈsprɪŋkəl|โรย, โปรย|🧂|Sprinkle some salt.|โรยเกลือนิดหน่อย
+squeeze|skwiːz|บีบ, คั้น|🍊|Squeeze the orange.|คั้นส้ม
+grease|ɡriːs|ทาจาระบี/ทาน้ำมัน (เช่น ทาน้ำมันที่ถาด)|🧈|Grease the baking tray.|ทาน้ำมันที่ถาดอบ`],
+["ทำความสะอาด","Cleaning",`clean|kliːn|ทำความสะอาด|🧹|I clean my room.|ฉันทำความสะอาดห้อง
+wash|wɒʃ|ล้าง, ซัก|🧼|Wash the dishes.|ล้างจาน
+rinse|rɪns|ล้างออกด้วยน้ำเปล่า|🚿|Rinse the cup.|ล้างแก้วด้วยน้ำเปล่า
+wipe|waɪp|เช็ด|🧽|Wipe the table.|เช็ดโต๊ะ
+scrub|skrʌb|ขัด, ถู|🪥|Scrub the floor.|ขัดพื้น
+scour|ˈskaʊə|ขัดล้างอย่างแรง|🍳|Scour the burnt pan.|ขัดกระทะที่ไหม้อย่างแรง
+scrape|skreɪp|ขูดออก|🔧|Scrape the old paint off.|ขูดสีเก่าออก
+sponge|spʌndʒ|เช็ดด้วยฟองน้ำ|🧽|Sponge the counter.|เช็ดเคาน์เตอร์ด้วยฟองน้ำ
+brush|brʌʃ|แปรง|🪮|Brush the carpet.|แปรงพรม
+sweep|swiːp|กวาด|🧹|Sweep the yard.|กวาดลานบ้าน
+mop|mɒp|ถูพื้น|🪣|Mop the kitchen floor.|ถูพื้นห้องครัว
+vacuum|ˈvækjuːm|ดูดฝุ่น|🌀|Vacuum the sofa.|ดูดฝุ่นโซฟา
+dust|dʌst|ปัดฝุ่น|🪶|Dust the shelves.|ปัดฝุ่นชั้นวาง
+polish|ˈpɒlɪʃ|ขัดเงา|✨|Polish the silver.|ขัดเงาเครื่องเงิน
+shine|ʃaɪn|ขัดให้เงางาม, ส่องแสง|🌟|Shine your shoes.|ขัดรองเท้าให้เงางาม
+wax|wæks|ขัดด้วยแว็กซ์|🚗|Dad waxes the car.|พ่อขัดรถด้วยแว็กซ์
+disinfect|ˌdɪsɪnˈfekt|ฆ่าเชื้อ|🦠|Disinfect the doorknob.|ฆ่าเชื้อลูกบิดประตู
+sanitize|ˈsænɪtaɪz|ทำให้ถูกสุขลักษณะ, ฆ่าเชื้อ|🧴|Sanitize your hands.|ทำความสะอาดมือให้ปลอดเชื้อ
+sterilize|ˈsterɪlaɪz|ฆ่าเชื้ออย่างสมบูรณ์, ทำให้ปลอดเชื้อ|🍼|Sterilize the baby bottles.|ฆ่าเชื้อขวดนมเด็ก
+unclog|ʌnˈklɒɡ|ทะลวงท่อตัน|🚽|Unclog the sink.|ทะลวงอ่างล้างจานที่ตัน
+ventilate|ˈventɪleɪt|ระบายอากาศ|🪟|Ventilate the room.|ระบายอากาศในห้อง
+de-ice|diːˈaɪs|ละลายน้ำแข็ง (เช่น ที่กระจกรถ)|❄️|De-ice the windshield.|ละลายน้ำแข็งที่กระจกหน้ารถ`],
+["ซักรีดและพับผ้า","Laundry",`launder|ˈlɔːndə|ซักรีด|🧺|She launders the shirts.|เธอซักรีดเสื้อเชิ้ต
+wring|rɪŋ|บิดผ้า|💧|Wring the towel dry.|บิดผ้าเช็ดตัวให้แห้ง
+hang|hæŋ|แขวน, ตาก|👕|Hang the clothes outside.|ตากผ้าข้างนอก
+iron|ˈaɪən|รีดผ้า|♨️|I iron my uniform.|ฉันรีดชุดยูนิฟอร์ม
+press|pres|รีด, กด|👔|Press the trousers.|รีดกางเกง
+fold|fəʊld|พับ|🧦|Fold the towels.|พับผ้าเช็ดตัว
+unfold|ʌnˈfəʊld|คลี่ออก|🛏️|Unfold the blanket.|คลี่ผ้าห่มออก
+unroll|ʌnˈrəʊl|คลี่ม้วนออก|🧻|Unroll the mat.|คลี่เสื่อออก`],
+["จัดระเบียบและเก็บของ","Tidying & Organising",`tidy|ˈtaɪdi|จัดให้เป็นระเบียบ|🧸|Tidy your toys.|เก็บของเล่นให้เป็นระเบียบ
+organise|ˈɔːɡənaɪz|จัดระเบียบ|🗄️|Organise the closet.|จัดระเบียบตู้เสื้อผ้า
+arrange|əˈreɪndʒ|จัดเรียง|💐|Arrange the books.|จัดเรียงหนังสือ
+re-arrange|ˌriːəˈreɪndʒ|จัดเรียงใหม่|🛋️|Re-arrange the furniture.|จัดเรียงเฟอร์นิเจอร์ใหม่
+straighten|ˈstreɪtən|จัดให้ตรง, จัดให้เรียบร้อย|🖼️|Straighten the picture.|จัดรูปภาพให้ตรง
+declutter|diːˈklʌtə|เคลียร์ของรกออก|📦|Declutter your desk.|เคลียร์ของรกออกจากโต๊ะ
+purge|pɜːdʒ|กวาดล้าง, ทิ้งของที่ไม่ใช้|🗑️|Purge the old clothes.|ทิ้งเสื้อผ้าเก่าที่ไม่ใช้
+clear|klɪə|เคลียร์, เก็บกวาด|🍽️|Clear the table.|เก็บโต๊ะ
+sort|sɔːt|คัดแยก|📚|Sort the laundry.|คัดแยกผ้า
+store|stɔː|เก็บ, จัดเก็บ|🧰|Store the tools here.|เก็บเครื่องมือไว้ตรงนี้
+re-stock|ˌriːˈstɒk|เติมสต็อกใหม่|🛒|Re-stock the fridge.|เติมของในตู้เย็น
+garner|ˈɡɑːnə|รวบรวม, เก็บสะสม|🌾|She garners old photos.|เธอเก็บสะสมรูปถ่ายเก่า
+strew|struː|โปรยกระจาย, วางเกลื่อน|🧦|Socks were strewn on the floor.|ถุงเท้าวางเกลื่อนบนพื้น
+pack|pæk|บรรจุ, จัดกระเป๋า|🎒|Pack your bag.|จัดกระเป๋าของคุณ
+unpack|ʌnˈpæk|แกะของออก|🧳|Unpack the groceries.|แกะของที่ซื้อมาออก
+load|ləʊd|ใส่ของเข้า (เช่น เครื่องล้างจาน)|🍽️|Load the dishwasher.|ใส่จานเข้าเครื่องล้างจาน
+unload|ʌnˈləʊd|นำของออก|📤|Unload the washing machine.|เอาผ้าออกจากเครื่องซัก
+empty|ˈempti|เทออก, ทำให้ว่าง|🪣|Empty the bin.|เทถังขยะ
+recycle|ˌriːˈsaɪkəl|รีไซเคิล|♻️|We recycle bottles.|เรารีไซเคิลขวด`],
+["สวนและสัตว์เลี้ยง","Garden & Pets",`mow|məʊ|ตัดหญ้า|🚜|Dad mows the lawn.|พ่อตัดหญ้า
+weed|wiːd|ถอนวัชพืช|🌿|Weed the garden bed.|ถอนวัชพืชในแปลงสวน
+trim|trɪm|ตัดแต่ง|✂️|Trim the hedge.|ตัดแต่งรั้วต้นไม้
+water|ˈwɔːtə|รดน้ำ|🪴|Water the plants.|รดน้ำต้นไม้
+feed|fiːd|ให้อาหาร|🐕|Feed the dog twice a day.|ให้อาหารสุนัขวันละสองครั้ง`],
+["ไฟฟ้าและการปรับตั้ง","Electrical & Adjusting",`unplug|ʌnˈplʌɡ|ถอดปลั๊ก|🔌|Unplug the iron.|ถอดปลั๊กเตารีด
+turn|tɜːn|หมุน, หัน (เช่น turn on/off)|🔄|Turn off the light.|ปิดไฟ
+undo|ʌnˈduː|แก้ออก, ปลดออก|🪢|Undo the button.|ปลดกระดุมออก`],
+["คำที่ไม่ใช่กริยา (Non-verbs ในรายการเดิม)","Non-verbs",`oven|ˈʌvən|คำนาม: เตาอบ|♨️|The oven is hot.|เตาอบร้อน
+spatula|ˈspætʃʊlə|คำนาม: ตะหลิว, ไม้พาย|🍳|Use a spatula to flip it.|ใช้ตะหลิวพลิกมัน
+sifter|ˈsɪftə|คำนาม: ที่ร่อน (กริยาคือ sift /sɪft/ แปลว่า ร่อน)|🥄|Pass me the sifter.|ส่งที่ร่อนให้ฉันหน่อย
+kneepads|ˈniːpædz|คำนาม: สนับเข่า|🦵|Wear kneepads when scrubbing.|ใส่สนับเข่าเวลาขัดพื้น
+spotless|ˈspɒtləs|คุณศัพท์: สะอาดหมดจด|✨|The kitchen is spotless.|ห้องครัวสะอาดหมดจด
+untidy|ʌnˈtaɪdi|คุณศัพท์: รก, ไม่เป็นระเบียบ|🌪️|His room is untidy.|ห้องของเขารกไม่เป็นระเบียบ`]
+];
+const C=["#ffd6e0","#d6ecff","#d9f5d9","#fff2c2","#e6d9ff","#ffe0cc","#c9f2ee","#f3d9f5"];
+const $=id=>document.getElementById(id);
+let cur=0,voice=null;
+function pick(){const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));
+ voice=v.find(x=>/google uk english male/i.test(x.name))||v.find(x=>/daniel|alex|david|guy|ryan|fred|mark|male|james|george/i.test(x.name))||v[0]||null}
+if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
+function say(t,e){if(e)e.stopPropagation();if(!('speechSynthesis' in window))return;speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice){u.voice=voice;u.lang=voice.lang}u.rate=.85;u.pitch=.8;speechSynthesis.speak(u)}
+function rows(i){return D[i][2].split("\n").map(l=>l.split("|"))}
+function render(){
+ const r=rows(cur);$("sub").textContent=D[cur][1]+" • "+r.length+" คำ";
+ $("tabs").innerHTML=D.map((d,i)=>`<button class="tab${i==cur?' on':''}" data-i="${i}">${i+1}. ${d[0]}</button>`).join("");
+ $("grid").innerHTML=r.map((x,i)=>{const c=C[(i+cur)%C.length];return `<div class="card" data-i="${i}"><div class="in">
+ <div class="face" style="background:${c}"><button class="spk" data-s="${i}" title="ฟังเสียง">🔊</button><div class="em">${x[3]}</div><div class="w">${x[0]}</div><div class="ph">/${x[1]}/</div></div>
+ <div class="face back" style="background:${c}"><div class="th">${x[2]}</div></div></div></div>`}).join("");
+ $("tb").innerHTML=r.map((x,i)=>`<tr><td>${i+1}</td><td class="w2">${x[0]}</td><td class="p">/${x[1]}/</td><td>${x[2]}</td><td>${x[4]}</td><td>${x[5]}</td><td><button data-t="${i}" title="ฟัง">🔊</button></td></tr>`).join("");
+}
+document.addEventListener("click",e=>{
+ const t=e.target.closest(".tab");if(t){cur=+t.dataset.i;render();return}
+ const s=e.target.closest("[data-s]");if(s){say(rows(cur)[s.dataset.s][0],e);return}
+ const b=e.target.closest("[data-t]");if(b){say(rows(cur)[b.dataset.t][4]);return}
+ const c=e.target.closest(".card");if(c){c.classList.toggle("f");if(!c.classList.contains("f"))say(rows(cur)[c.dataset.i][0])}
+});
+render();
+</script></body></html>

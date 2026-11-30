@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fixing &amp; Handling Things</title>
+<link href="https://fonts.googleapis.com/css2?family=ABeeZee&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf8ff;--tx:#2b2b36;--sf:#fff;--ln:#eadff3;--ac:#b9a3e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a24;--tx:#eee9f5;--sf:#2a2634;--ln:#403a4e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Thai",system-ui,sans-serif;padding:16px}
+h1{font-family:ABeeZee,sans-serif;text-align:center;margin:8px 0 14px;font-size:1.6rem}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;justify-content:safe center;flex-wrap:wrap}
+.tab{border:0;border-radius:999px;padding:9px 16px;font:600 .85rem "Noto Sans Thai",sans-serif;cursor:pointer;background:var(--sf);color:var(--tx);box-shadow:0 3px 10px rgba(120,90,160,.15);transition:.2s}
+.tab.on{background:var(--ac);color:#2b2b36;transform:translateY(-2px)}
+.sub{text-align:center;opacity:.7;font-size:.85rem;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;max-width:1100px;margin:0 auto}
+.card{height:190px;perspective:900px;cursor:pointer}
+.in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.card.f .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;box-shadow:0 8px 20px rgba(100,80,140,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center;color:#222}
+.back{transform:rotateY(180deg)}
+.em{font-size:3.2rem;line-height:1}
+.w{font-family:ABeeZee,sans-serif;font-size:1.45rem;color:#000;margin-top:6px}
+.ph{font-family:"Times New Roman",Times,serif;font-size:.95rem}
+.th{font-size:1.4rem;font-weight:600}
+.spk{position:absolute;top:8px;right:8px;border:0;background:rgba(255,255,255,.7);border-radius:50%;width:34px;height:34px;font-size:1rem;cursor:pointer}
+.wrap{max-width:1100px;margin:28px auto 0;overflow-x:auto;border-radius:18px;box-shadow:0 6px 18px rgba(100,80,140,.15);background:var(--sf)}
+table{border-collapse:collapse;width:100%;min-width:700px;font-size:.9rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--ln);vertical-align:top}
+th{background:var(--ac);color:#2b2b36;position:sticky;top:0}
+td.w2{font-family:ABeeZee,sans-serif;font-weight:700}
+td.p{font-family:"Times New Roman",serif}
+td button{border:0;background:none;cursor:pointer;font-size:1rem}
+</style></head><body>
+<h1>🔧 Fixing &amp; Handling Things</h1>
+<div class="tabs" id="tabs"></div>
+<div class="sub" id="sub"></div>
+<div class="grid" id="grid"></div>
+<div class="wrap"><table><thead><tr><th>#</th><th>Vocabulary</th><th>Phonetics</th><th>ความหมาย</th><th>Example sentence</th><th>แปลประโยค</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<script>
+const D=[
+["ประกอบ ติดตั้ง และเชื่อมต่อ","Assembling & Connecting",`assemble|əˈsembəl|ประกอบ|🪑|Assemble the shelf.|ประกอบชั้นวางของ
+disassemble|ˌdɪsəˈsembəl|แยกชิ้นส่วน|🔧|Disassemble the engine.|แยกชิ้นส่วนเครื่องยนต์
+dismantle|dɪsˈmæntəl|รื้อถอน|🏚️|They dismantle the stage.|พวกเขารื้อถอนเวที
+connect|kəˈnekt|เชื่อมต่อ|🔗|Connect the hose.|เชื่อมต่อสายยาง
+disconnect|ˌdɪskəˈnekt|ตัดการเชื่อมต่อ|📵|Disconnect the cable.|ตัดการเชื่อมต่อสายเคเบิล
+fit|fɪt|ติดตั้งให้พอดี|🧩|Fit the new door.|ติดตั้งประตูใหม่ให้พอดี
+refit|ˌriːˈfɪt|ติดตั้งใหม่|🔄|Refit the window.|ติดตั้งหน้าต่างใหม่
+install|ɪnˈstɔːl|ติดตั้ง|⬇️|Install the light.|ติดตั้งโคมไฟ
+re-install|ˌriːɪnˈstɔːl|ติดตั้งใหม่|♻️|Re-install the sink.|ติดตั้งอ่างล้างหน้าใหม่
+mount|maʊnt|ติดตั้งบนฐาน|📺|Mount the TV on the wall.|ติดทีวีบนผนัง
+remount|ˌriːˈmaʊnt|ติดตั้งบนฐานใหม่|🖼️|Remount the mirror.|ติดกระจกใหม่
+re-join|ˌriːˈdʒɔɪn|ต่อกลับเข้าด้วยกัน|🪢|Re-join the two pipes.|ต่อท่อสองท่อกลับเข้าด้วยกัน
+unite|juːˈnaɪt|รวมเป็นหนึ่ง|🤝|Unite the two parts.|รวมสองชิ้นส่วนเป็นหนึ่ง
+plug|plʌɡ|เสียบ, อุดรู|🔌|Plug in the lamp.|เสียบปลั๊กโคมไฟ
+unplug|ʌnˈplʌɡ|ถอดปลั๊ก|🔌|Unplug the heater.|ถอดปลั๊กเครื่องทำความร้อน
+secure|sɪˈkjʊə|ยึดให้มั่นคง|🔒|Secure the ladder.|ยึดบันไดให้มั่นคง
+un-secure|ˌʌnsɪˈkjʊə|ปลดการยึด (ไม่ใช่คำมาตรฐาน)|🔓|He un-secured the straps.|เขาปลดสายรัดที่ยึดไว้`],
+["ยึด ติด และต่อ","Fastening & Joining",`fasten|ˈfɑːsən|ยึด, ติด, รัด|🪢|Fasten your seat belt.|คาดเข็มขัดนิรภัย
+unfasten|ʌnˈfɑːsən|ปลด, แก้ออก|🔓|Unfasten the strap.|ปลดสายรัด
+bolt|bəʊlt|ยึดด้วยสลักเกลียว|🔩|Bolt the frame down.|ยึดโครงด้วยสลักเกลียว
+unbolt|ʌnˈbəʊlt|ถอดสลักเกลียว|🔩|Unbolt the gate.|ถอดสลักเกลียวประตูรั้ว
+screw|skruː|ขันสกรู|🪛|Screw the lid on.|ขันฝาให้แน่น
+re-screw|ˌriːˈskruː|ขันสกรูใหม่|🪛|Re-screw the panel.|ขันสกรูแผงใหม่
+unscrew|ʌnˈskruː|คลายสกรู|🪛|Unscrew the cap.|คลายฝาออก
+retighten|ˌriːˈtaɪtən|ขันให้แน่นอีกครั้ง|🔧|Retighten the nut.|ขันน็อตให้แน่นอีกครั้ง
+nail|neɪl|ตอกตะปู|📌|Nail the board.|ตอกตะปูแผ่นไม้
+hammer|ˈhæmə|ตีด้วยค้อน|🔨|Hammer the nail in.|ตอกตะปูด้วยค้อน
+rivet|ˈrɪvɪt|ย้ำหมุด|🔘|Rivet the metal sheets.|ย้ำหมุดแผ่นโลหะ
+staple|ˈsteɪpəl|เย็บด้วยลวดเย็บกระดาษ|📎|Staple the pages.|เย็บหน้ากระดาษ
+pin|pɪn|ปักหมุด, ยึดด้วยหมุด|📍|Pin the notice up.|ปักหมุดประกาศ
+tack|tæk|ตอกหมุดเล็ก, เย็บหลวมๆ|📌|Tack the cloth down.|ตอกหมุดยึดผ้า
+tuck|tʌk|ซุก, พับเก็บ|🛏️|Tuck the sheet in.|พับผ้าปูที่นอนเก็บเข้าไป
+clip|klɪp|หนีบ|🖇️|Clip the papers.|หนีบกระดาษ
+clamp|klæmp|จับด้วยที่หนีบ|🗜️|Clamp the wood.|หนีบไม้ไว้
+unclamp|ʌnˈklæmp|ปลดที่หนีบ|🗜️|Unclamp the board.|ปลดที่หนีบแผ่นไม้
+hook|hʊk|เกี่ยว|🪝|Hook the rope on.|เกี่ยวเชือกไว้
+unhook|ʌnˈhʊk|ปลดตะขอ|🪝|Unhook the trailer.|ปลดตะขอรถพ่วง
+unlatch|ʌnˈlætʃ|ปลดสลัก|🚪|Unlatch the gate.|ปลดสลักประตู
+uncap|ʌnˈkæp|เปิดฝา|🍾|Uncap the bottle.|เปิดฝาขวด
+unlock|ʌnˈlɒk|ปลดล็อก|🔑|Unlock the door.|ปลดล็อกประตู
+thread|θred|ร้อยเข้า, ร้อยด้าย|🧵|Thread the needle.|ร้อยด้ายเข้าเข็ม
+sew|səʊ|เย็บ|🪡|Sew the button on.|เย็บกระดุมติด
+tape|teɪp|ติดเทป|📼|Tape the box shut.|ติดเทปปิดกล่อง
+glue|ɡluː|ติดกาว|🧴|Glue the pieces together.|ติดกาวชิ้นส่วนเข้าด้วยกัน
+re-glue|ˌriːˈɡluː|ติดกาวใหม่|🧴|Re-glue the leg.|ติดกาวขาโต๊ะใหม่
+cement|sɪˈment|ยึดด้วยซีเมนต์หรือกาว|🧱|Cement the tiles.|ยึดกระเบื้องด้วยซีเมนต์
+solder|ˈsɒldə|บัดกรี|🔥|Solder the wires.|บัดกรีสายไฟ
+splice|splaɪs|ต่อ (เชือก/สายไฟ/ฟิล์ม)|✂️|Splice the two ropes.|ต่อเชือกสองเส้น`],
+["ซ่อมและฟื้นฟู","Repairing & Restoring",`fix|fɪks|แก้ไข, ซ่อม|🔧|Fix the leaking tap.|ซ่อมก๊อกน้ำรั่ว
+repair|rɪˈpeə|ซ่อมแซม|🛠️|He repairs bikes.|เขาซ่อมจักรยาน
+mend|mend|ซ่อม, ปะ (ผ้า/ของเล็ก)|🧦|Mend the torn sock.|ปะถุงเท้าที่ขาด
+patch|pætʃ|ปะ, ปิดรอยรั่ว|🩹|Patch the hole.|ปะรูรั่ว
+re-patch|ˌriːˈpætʃ|ปะใหม่|🩹|Re-patch the tire.|ปะยางใหม่
+rectify|ˈrektɪfaɪ|แก้ไขให้ถูกต้อง|✅|Rectify the fault.|แก้ไขข้อบกพร่องให้ถูกต้อง
+restore|rɪˈstɔː|บูรณะ, กู้คืน|🏛️|They restore old chairs.|พวกเขาบูรณะเก้าอี้เก่า
+renovate|ˈrenəveɪt|ปรับปรุงซ่อมแซมใหม่|🏠|We renovate the kitchen.|เราปรับปรุงห้องครัว
+rebuild|ˌriːˈbɪld|สร้างใหม่|🧱|Rebuild the wall.|สร้างกำแพงใหม่
+reconstruct|ˌriːkənˈstrʌkt|สร้างขึ้นใหม่|🏗️|They reconstruct the bridge.|พวกเขาสร้างสะพานขึ้นใหม่
+redo|ˌriːˈduː|ทำใหม่|🔁|Redo the paint job.|ทาสีใหม่
+redesign|ˌriːdɪˈzaɪn|ออกแบบใหม่|📐|Redesign the layout.|ออกแบบผังใหม่
+remodel|ˌriːˈmɒdəl|ปรับปรุงรูปแบบใหม่|🛁|They remodel the bathroom.|พวกเขาปรับปรุงห้องน้ำ
+re-cover|ˌriːˈkʌvə|หุ้มใหม่, คลุมใหม่|🛋️|Re-cover the sofa.|หุ้มโซฟาใหม่
+resurface|ˌriːˈsɜːfɪs|ปูผิวใหม่|🛣️|They resurface the road.|พวกเขาปูผิวถนนใหม่
+restructure|ˌriːˈstrʌktʃə|ปรับโครงสร้างใหม่|🏢|Restructure the frame.|ปรับโครงสร้างโครงเฟรมใหม่
+structure|ˈstrʌktʃə|จัดโครงสร้าง|📊|Structure the plan well.|จัดโครงสร้างแผนให้ดี
+replace|rɪˈpleɪs|เปลี่ยนทดแทน|🔋|Replace the battery.|เปลี่ยนแบตเตอรี่
+recycle|ˌriːˈsaɪkəl|รีไซเคิล|♻️|Recycle the old parts.|รีไซเคิลชิ้นส่วนเก่า
+undo|ʌnˈduː|แก้ออก, ย้อนกลับ|↩️|Undo the knot.|แก้ปม
+diagnose|ˌdaɪəɡˈnəʊz|วินิจฉัยอาการเสีย|🩺|Diagnose the problem.|วินิจฉัยปัญหา
+troubleshoot|ˈtrʌbəlʃuːt|หาสาเหตุและแก้ปัญหา|🛠️|Troubleshoot the engine.|หาสาเหตุและแก้ปัญหาเครื่องยนต์
+tackle|ˈtækəl|รับมือ, จัดการ (ปัญหา)|💪|Tackle the leak first.|จัดการรอยรั่วก่อน`],
+["ปรับตั้งและดัดแปลง","Adjusting & Modifying",`adjust|əˈdʒʌst|ปรับ|🎛️|Adjust the seat.|ปรับเบาะนั่ง
+calibrate|ˈkælɪbreɪt|ปรับเทียบมาตรฐาน|⚖️|Calibrate the scale.|ปรับเทียบเครื่องชั่ง
+tune|tjuːn|จูน, ปรับเสียง/เครื่องยนต์|🎸|Tune the guitar.|จูนกีตาร์
+tweak|twiːk|ปรับเล็กน้อย|🤏|Tweak the settings.|ปรับการตั้งค่าเล็กน้อย
+modify|ˈmɒdɪfaɪ|ดัดแปลง|🛠️|Modify the design.|ดัดแปลงแบบ
+reset|ˌriːˈset|ตั้งค่าใหม่|🔁|Reset the timer.|ตั้งตัวจับเวลาใหม่
+reshape|ˌriːˈʃeɪp|ขึ้นรูปใหม่|🏺|Reshape the clay.|ขึ้นรูปดินเหนียวใหม่
+straighten|ˈstreɪtən|ทำให้ตรง|📏|Straighten the bent rod.|ดัดแท่งที่งอให้ตรง
+shift|ʃɪft|เลื่อน, ย้ายตำแหน่ง|↔️|Shift the cabinet left.|เลื่อนตู้ไปทางซ้าย
+tilt|tɪlt|เอียง|📐|Tilt the shade.|เอียงโคมไฟ
+time|taɪm|ตั้งเวลา, จับเวลา|⏱️|Time the oven.|ตั้งเวลาเตาอบ
+turn|tɜːn|หมุน, หัน|🔄|Turn the knob.|หมุนลูกบิด
+twist|twɪst|บิด|🌀|Twist the cap off.|บิดฝาออก
+switch|swɪtʃ|สลับ, เปลี่ยน, เปิดปิดสวิตช์|💡|Switch off the light.|ปิดไฟ
+toggle|ˈtɒɡəl|สลับสถานะ (เปิด/ปิด)|🎚️|Toggle the switch.|สลับสวิตช์เปิดปิด
+update|ʌpˈdeɪt|อัปเดต|🆕|Update the firmware.|อัปเดตเฟิร์มแวร์
+upgrade|ʌpˈɡreɪd|อัปเกรด|⬆️|Upgrade the memory.|อัปเกรดหน่วยความจำ
+transform|trænsˈfɔːm|เปลี่ยนรูป|🦋|Transform the room.|เปลี่ยนโฉมห้อง
+translate|trænzˈleɪt|แปล, แปลงความหมาย|🌐|Translate the manual.|แปลคู่มือ
+tamper|ˈtæmpə|แทรกแซง, ยุ่งกับ (มักใช้ tamper with)|🚫|Do not tamper with the lock.|อย่ายุ่งกับกุญแจ`],
+["ตัด เจาะ และขึ้นรูป","Cutting, Drilling & Shaping",`cut|kʌt|ตัด|✂️|Cut the pipe.|ตัดท่อ
+saw|sɔː|เลื่อย|🪚|Saw the plank.|เลื่อยแผ่นไม้
+drill|drɪl|เจาะด้วยสว่าน|🔩|Drill a hole.|เจาะรู
+bore|bɔː|เจาะรู (ขนาดใหญ่/ลึก)|🕳️|Bore a deep hole.|เจาะรูลึก
+prick|prɪk|แทงเบาๆ, ทิ่ม|📍|Prick the surface.|แทงผิวเบาๆ
+file|faɪl|ตะไบ, ถูด้วยตะไบ|🪛|File the rough edge.|ตะไบขอบที่หยาบ
+sand|sænd|ขัดด้วยกระดาษทราย|🪵|Sand the table.|ขัดโต๊ะด้วยกระดาษทราย
+smooth|smuːð|ทำให้เรียบ|🧈|Smooth the surface.|ทำผิวให้เรียบ
+sharpen|ˈʃɑːpən|ลับให้คม|🔪|Sharpen the knife.|ลับมีด
+strip|strɪp|ปอกออก, ลอกออก|🪢|Strip the old paint.|ลอกสีเก่าออก
+trim|trɪm|ตัดแต่ง|✂️|Trim the edges.|ตัดแต่งขอบ
+truncate|trʌŋˈkeɪt|ตัดให้สั้นลง|📏|Truncate the cable.|ตัดสายให้สั้นลง
+scrape|skreɪp|ขูด|🔧|Scrape off the rust.|ขูดสนิมออก
+scratch|skrætʃ|ขีดข่วน, เกา|🐱|Do not scratch the table.|อย่าขีดข่วนโต๊ะ
+peel|piːl|ปอก, ลอก|🍊|Peel the sticker off.|ลอกสติกเกอร์ออก
+tear|teə|ฉีก|📄|Tear the tape off.|ฉีกเทปออก
+sift|sɪft|ร่อน, คัดกรอง|🥄|Sift the sand.|ร่อนทราย
+swage|sweɪdʒ|ตีขึ้นรูปโลหะ|⚒️|Swage the metal rod.|ตีขึ้นรูปแท่งโลหะ`],
+["ทำความสะอาด บำรุงรักษา และป้องกัน","Cleaning, Maintaining & Protecting",`clean|kliːn|ทำความสะอาด|🧹|Clean the tools.|ทำความสะอาดเครื่องมือ
+rinse|rɪns|ล้างออกด้วยน้ำเปล่า|🚿|Rinse the parts.|ล้างชิ้นส่วนด้วยน้ำเปล่า
+scour|ˈskaʊə|ขัดล้างอย่างแรง|🧽|Scour the rusty pan.|ขัดกระทะขึ้นสนิมอย่างแรง
+sanitize|ˈsænɪtaɪz|ฆ่าเชื้อ|🧴|Sanitize the handles.|ฆ่าเชื้อที่จับ
+vacuum|ˈvækjuːm|ดูดฝุ่น|🌀|Vacuum the sawdust.|ดูดขี้เลื่อย
+sweep|swiːp|กวาด|🧹|Sweep the workshop.|กวาดโรงงาน
+polish|ˈpɒlɪʃ|ขัดเงา|✨|Polish the metal.|ขัดเงาโลหะ
+shine|ʃaɪn|ขัดให้เงางาม|🌟|Shine the car.|ขัดรถให้เงางาม
+oil|ɔɪl|หยอดน้ำมัน|🛢️|Oil the hinges.|หยอดน้ำมันบานพับ
+re-oil|ˌriːˈɔɪl|หยอดน้ำมันใหม่|🛢️|Re-oil the chain.|หยอดน้ำมันโซ่ใหม่
+lubricate|ˈluːbrɪkeɪt|หล่อลื่น|💧|Lubricate the gears.|หล่อลื่นเฟือง
+unlube|ʌnˈluːb|ล้างสารหล่อลื่นออก (ศัพท์เฉพาะ/ภาษาพูด)|🧼|Unlube the part first.|ล้างสารหล่อลื่นออกจากชิ้นส่วนก่อน
+maintain|meɪnˈteɪn|บำรุงรักษา|🧰|Maintain the machine.|บำรุงรักษาเครื่องจักร
+service|ˈsɜːvɪs|ตรวจเช็กและบำรุงรักษา|🚗|Service the car yearly.|ตรวจเช็กรถทุกปี
+ventilate|ˈventɪleɪt|ระบายอากาศ|🪟|Ventilate the garage.|ระบายอากาศในโรงรถ
+vaporize|ˈveɪpəraɪz|ทำให้กลายเป็นไอ|♨️|Heat vaporizes water.|ความร้อนทำให้น้ำกลายเป็นไอ
+spray|spreɪ|พ่น, ฉีดพ่น|🎨|Spray the fence.|พ่นสีรั้ว
+fill|fɪl|เติม, อุดรู|🪣|Fill the crack.|อุดรอยแตก
+insulate|ˈɪnsjəleɪt|หุ้มฉนวน|🧤|Insulate the pipes.|หุ้มฉนวนท่อ
+proof|pruːf|ทำให้กันน้ำ/กันไฟ (เช่น waterproof)|☔|Proof the roof.|ทำให้หลังคากันน้ำ
+seal|siːl|ผนึก, ปิดผนึก|🔏|Seal the gap.|ปิดผนึกช่องว่าง
+unseal|ʌnˈsiːl|แกะผนึก|📦|Unseal the package.|แกะผนึกพัสดุ
+treat|triːt|บำบัด, เคลือบผิว|🪵|Treat the wood.|เคลือบผิวไม้
+temper|ˈtempə|อบชุบ (โลหะ), ผสมให้พอดี|🔥|Temper the steel.|อบชุบเหล็กกล้า
+strengthen|ˈstreŋθən|ทำให้แข็งแรง|💪|Strengthen the beam.|ทำให้คานแข็งแรง
+stabilize|ˈsteɪbəlaɪz|ทำให้มั่นคง|⚓|Stabilize the table.|ทำให้โต๊ะมั่นคง
+support|səˈpɔːt|ค้ำจุน, รองรับ|🏗️|Posts support the roof.|เสาค้ำจุนหลังคา`],
+["จับ ยก และเคลื่อนย้าย","Handling & Moving",`handle|ˈhændəl|จับถือ, จัดการ|🤲|Handle with care.|จับถืออย่างระมัดระวัง
+touch|tʌtʃ|สัมผัส|👆|Do not touch the wire.|อย่าแตะสายไฟ
+lift|lɪft|ยก|🏋️|Lift the box.|ยกกล่อง
+push|pʊʃ|ผลัก|🚪|Push the cart.|ผลักรถเข็น
+tug|tʌɡ|ดึงกระชาก|🪢|Tug the rope.|ดึงเชือกกระชาก
+tow|təʊ|ลาก (รถ/เรือ)|🚛|Tow the car.|ลากรถ
+thrust|θrʌst|ผลักอย่างแรง, แทง|💥|Thrust the pole in.|ผลักเสาลงไปอย่างแรง
+pump|pʌmp|สูบ|⛽|Pump the tire.|สูบลมยาง
+squeeze|skwiːz|บีบ|🧴|Squeeze the tube.|บีบหลอด
+stretch|stretʃ|ยืด|↔️|Stretch the cable.|ยืดสาย
+throw|θrəʊ|โยน|🥏|Throw it away.|โยนมันทิ้ง
+toss|tɒs|โยน, ขว้างเบาๆ|🧤|Toss me the wrench.|โยนประแจให้ฉัน
+tip|tɪp|เอียงเท, เททิ้ง|🪣|Tip the bucket.|เทถัง
+tumble|ˈtʌmbəl|ล้มกลิ้ง|🌀|The boxes tumbled down.|กล่องล้มกลิ้งลงมา
+totter|ˈtɒtə|เดินเซ, โคลงเคลง|🪜|The ladder totters.|บันไดโคลงเคลง
+trample|ˈtræmpəl|เหยียบย่ำ|🐘|Do not trample the cables.|อย่าเหยียบย่ำสายเคเบิล
+tread|tred|เหยียบ, ย่ำ|👣|Tread on the board.|เหยียบบนแผ่นไม้
+trudge|trʌdʒ|เดินลากเท้าอย่างเหนื่อยล้า|🥵|He trudged to the shed.|เขาเดินลากเท้าไปที่โรงเก็บของ
+transfer|trænsˈfɜː|ย้าย, ถ่ายโอน|📦|Transfer the tools.|ย้ายเครื่องมือ
+transport|trænˈspɔːt|ขนส่ง|🚚|Transport the wood.|ขนส่งไม้
+trap|træp|ดักจับ, กักไว้|🪤|The filter traps dust.|ตัวกรองดักฝุ่น
+trash|træʃ|ทิ้งขยะ, ทำลาย|🗑️|Trash the broken parts.|ทิ้งชิ้นส่วนที่พัง
+shovel|ˈʃʌvəl|ตักด้วยพลั่ว|⛏️|Shovel the sand.|ตักทรายด้วยพลั่ว
+sort|sɔːt|คัดแยก|🗂️|Sort the screws.|คัดแยกสกรู
+unload|ʌnˈləʊd|นำของออก|📤|Unload the truck.|ขนของลงจากรถบรรทุก
+unpack|ʌnˈpæk|แกะของออก|🧳|Unpack the toolbox.|แกะกล่องเครื่องมือ
+uncover|ʌnˈkʌvə|เปิดออก, ค้นพบ|🔍|Uncover the engine.|เปิดฝาครอบเครื่องยนต์
+unfold|ʌnˈfəʊld|คลี่ออก|🗺️|Unfold the ladder.|คลี่บันไดออก
+unravel|ʌnˈrævəl|คลายปม, ไขปม|🧶|Unravel the rope.|คลายปมเชือก
+untangle|ʌnˈtæŋɡəl|แก้ที่พันกัน|🧵|Untangle the wires.|แก้สายไฟที่พันกัน
+use|juːz|ใช้|🛠️|Use the right tool.|ใช้เครื่องมือที่ถูกต้อง
+utilize|ˈjuːtɪlaɪz|ใช้ประโยชน์|♻️|Utilize the scrap wood.|ใช้ประโยชน์จากเศษไม้`],
+["วัด ทดสอบ และตรวจสอบ","Measuring, Testing & Verifying",`measure|ˈmeʒə|วัด|📏|Measure the board.|วัดแผ่นไม้
+test|test|ทดสอบ|🧪|Test the circuit.|ทดสอบวงจร
+verify|ˈverɪfaɪ|ตรวจสอบความถูกต้อง|✔️|Verify the size.|ตรวจสอบขนาด
+validate|ˈvælɪdeɪt|ยืนยันความถูกต้อง|✅|Validate the result.|ยืนยันความถูกต้องของผลลัพธ์
+trace|treɪs|สืบย้อนรอย, ลอกลาย|🔎|Trace the leak.|สืบหาจุดรั่ว
+track|træk|ติดตาม|📍|Track the repair.|ติดตามงานซ่อม
+tick|tɪk|ติ๊กถูก, เดินเสียงติ๊กๆ|☑️|Tick the checklist.|ติ๊กถูกในรายการตรวจสอบ
+target|ˈtɑːɡɪt|เล็งเป้า, กำหนดเป้าหมาย|🎯|Target the weak spot.|เล็งไปที่จุดอ่อน
+trust|trʌst|ไว้วางใจ|🤝|I trust this tool.|ฉันไว้ใจเครื่องมือนี้
+try|traɪ|ลอง, พยายาม|🙌|Try again.|ลองอีกครั้ง`],
+["ไฟฟ้าและเครื่องกล","Electrical & Mechanical",`re-wire|ˌriːˈwaɪə|เดินสายไฟใหม่|🔌|Re-wire the house.|เดินสายไฟในบ้านใหม่
+short|ʃɔːt|ลัดวงจร (short-circuit)|⚡|The wire shorted out.|สายไฟลัดวงจร
+shock|ʃɒk|ทำให้ช็อก, ไฟดูด|⚠️|The wire shocked him.|สายไฟทำให้เขาถูกไฟดูด
+transmit|trænzˈmɪt|ส่งสัญญาณ, ถ่ายทอด|📡|Cables transmit power.|สายเคเบิลส่งกำลังไฟ
+throttle|ˈθrɒtəl|ควบคุมคันเร่ง, บีบ|🏍️|Throttle the engine down.|ลดคันเร่งเครื่องยนต์
+torque|tɔːk|ขันด้วยแรงบิด (ใช้เป็นนามเป็นหลัก)|🔧|Torque the bolt to 50.|ขันโบลต์ด้วยแรงบิด 50`],
+["อื่นๆ และคำที่ไม่ใช่กริยาโดยตรง","Others & Non-verbs",`tolerate|ˈtɒləreɪt|กริยา: อดทน, ยอมรับได้|😐|I cannot tolerate the noise.|ฉันทนเสียงดังไม่ได้
+tire|ˈtaɪə|กริยา: เหนื่อย, ทำให้เหนื่อย (นาม: ยางรถ ใน UK สะกด tyre)|🛞|Long work tires me.|งานยาวทำให้ฉันเหนื่อย
+top|tɒp|กริยา: ปิดด้านบน, เหนือกว่า|🔝|Top the jar with a lid.|ปิดฝาขวดโหลด้านบน
+trade|treɪd|กริยา: ค้าขาย, แลกเปลี่ยน|🔄|They trade old tools.|พวกเขาแลกเครื่องมือเก่า
+triple|ˈtrɪpəl|กริยา: เพิ่มเป็นสามเท่า|3️⃣|Sales tripled this year.|ยอดขายเพิ่มเป็นสามเท่าปีนี้
+type|taɪp|กริยา: พิมพ์|⌨️|Type the code.|พิมพ์รหัส
+tarmac|ˈtɑːmæk|นาม: ถนนลาดยาง (กริยาพบน้อย)|🛣️|The tarmac is hot.|ถนนลาดยางร้อน
+tin|tɪn|นาม: ดีบุก, กระป๋อง|🥫|Open the tin.|เปิดกระป๋อง
+tongs|tɒŋz|นาม: คีม (พหูพจน์เสมอ)|🥢|Use tongs to lift it.|ใช้คีมคีบมันขึ้นมา
+tool|tuːl|นาม: เครื่องมือ|🛠️|This tool is handy.|เครื่องมือนี้สะดวกมาก
+tractor|ˈtræktə|นาม: รถแทรกเตอร์|🚜|The tractor is broken.|รถแทรกเตอร์เสีย
+trunk|trʌŋk|นาม: ลำต้น, ท้ายรถ|🚗|Put it in the trunk.|ใส่ไว้ที่ท้ายรถ
+tube|tjuːb|นาม: ท่อ, หลอด|🧪|The tube is blocked.|ท่อตัน
+valve|vælv|นาม: วาล์ว|🚰|Close the valve.|ปิดวาล์ว
+tight|taɪt|คุณศัพท์: แน่น|🔒|The lid is too tight.|ฝาแน่นเกินไป
+unstuck|ʌnˈstʌk|คุณศัพท์: หลุดออก, ไม่ติดแล้ว|🔓|The drawer came unstuck.|ลิ้นชักหลุดออกมาแล้ว`]
+];
+const C=["#ffd6e0","#d6ecff","#d9f5d9","#fff2c2","#e6d9ff","#ffe0cc","#c9f2ee","#f3d9f5"];
+const $=id=>document.getElementById(id);
+let cur=0,voice=null;
+function pick(){const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));
+ voice=v.find(x=>/google uk english male/i.test(x.name))||v.find(x=>/daniel|alex|david|guy|ryan|fred|mark|male|james|george/i.test(x.name))||v[0]||null}
+if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
+function say(t,e){if(e)e.stopPropagation();if(!('speechSynthesis' in window))return;speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice){u.voice=voice;u.lang=voice.lang}u.rate=.85;u.pitch=.8;speechSynthesis.speak(u)}
+function rows(i){return D[i][2].split("\n").map(l=>l.split("|"))}
+function render(){
+ const r=rows(cur);$("sub").textContent=D[cur][1]+" • "+r.length+" คำ";
+ $("tabs").innerHTML=D.map((d,i)=>`<button class="tab${i==cur?' on':''}" data-i="${i}">${i+1}. ${d[0]}</button>`).join("");
+ $("grid").innerHTML=r.map((x,i)=>{const c=C[(i+cur)%C.length];return `<div class="card" data-i="${i}"><div class="in">
+ <div class="face" style="background:${c}"><button class="spk" data-s="${i}" title="ฟังเสียง">🔊</button><div class="em">${x[3]}</div><div class="w">${x[0]}</div><div class="ph">/${x[1]}/</div></div>
+ <div class="face back" style="background:${c}"><div class="th">${x[2]}</div></div></div></div>`}).join("");
+ $("tb").innerHTML=r.map((x,i)=>`<tr><td>${i+1}</td><td class="w2">${x[0]}</td><td class="p">/${x[1]}/</td><td>${x[2]}</td><td>${x[4]}</td><td>${x[5]}</td><td><button data-t="${i}" title="ฟัง">🔊</button></td></tr>`).join("");
+}
+document.addEventListener("click",e=>{
+ const t=e.target.closest(".tab");if(t){cur=+t.dataset.i;render();return}
+ const s=e.target.closest("[data-s]");if(s){say(rows(cur)[s.dataset.s][0],e);return}
+ const b=e.target.closest("[data-t]");if(b){say(rows(cur)[b.dataset.t][4]);return}
+ const c=e.target.closest(".card");if(c){c.classList.toggle("f");if(!c.classList.contains("f"))say(rows(cur)[c.dataset.i][0])}
+});
+render();
+</script></body></html>

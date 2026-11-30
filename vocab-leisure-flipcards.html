@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fun &amp; Leisure Activities</title>
+<link href="https://fonts.googleapis.com/css2?family=ABeeZee&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf8ff;--tx:#2b2b36;--sf:#fff;--ln:#eadff3;--ac:#b9a3e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a24;--tx:#eee9f5;--sf:#2a2634;--ln:#403a4e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Thai",system-ui,sans-serif;padding:16px}
+h1{font-family:ABeeZee,sans-serif;text-align:center;margin:8px 0 14px;font-size:1.6rem}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;justify-content:safe center;flex-wrap:wrap}
+.tab{border:0;border-radius:999px;padding:9px 16px;font:600 .85rem "Noto Sans Thai",sans-serif;cursor:pointer;background:var(--sf);color:var(--tx);box-shadow:0 3px 10px rgba(120,90,160,.15);transition:.2s}
+.tab.on{background:var(--ac);color:#2b2b36;transform:translateY(-2px)}
+.sub{text-align:center;opacity:.7;font-size:.85rem;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;max-width:1100px;margin:0 auto}
+.card{height:190px;perspective:900px;cursor:pointer}
+.in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.card.f .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;box-shadow:0 8px 20px rgba(100,80,140,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center;color:#222}
+.back{transform:rotateY(180deg)}
+.em{font-size:3.2rem;line-height:1}
+.w{font-family:ABeeZee,sans-serif;font-size:1.45rem;color:#000;margin-top:6px}
+.ph{font-family:"Times New Roman",Times,serif;font-size:.95rem}
+.th{font-size:1.4rem;font-weight:600}
+.spk{position:absolute;top:8px;right:8px;border:0;background:rgba(255,255,255,.7);border-radius:50%;width:34px;height:34px;font-size:1rem;cursor:pointer}
+.wrap{max-width:1100px;margin:28px auto 0;overflow-x:auto;border-radius:18px;box-shadow:0 6px 18px rgba(100,80,140,.15);background:var(--sf)}
+table{border-collapse:collapse;width:100%;min-width:700px;font-size:.9rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--ln);vertical-align:top}
+th{background:var(--ac);color:#2b2b36;position:sticky;top:0}
+td.w2{font-family:ABeeZee,sans-serif;font-weight:700}
+td.p{font-family:"Times New Roman",serif}
+td button{border:0;background:none;cursor:pointer;font-size:1rem}
+</style></head><body>
+<h1>🎡 Fun &amp; Leisure Activities</h1>
+<div class="tabs" id="tabs"></div>
+<div class="sub" id="sub"></div>
+<div class="grid" id="grid"></div>
+<div class="wrap"><table><thead><tr><th>#</th><th>Vocabulary</th><th>Phonetics</th><th>ความหมาย</th><th>Example sentence</th><th>แปลประโยค</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<script>
+const D=[
+["เที่ยวและเดินเล่น","Travelling & Strolling",`stroll|strəʊl|เดินเล่น|🚶|We stroll along the beach.|เราเดินเล่นริมชายหาด
+saunter|ˈsɔːntə|เดินเอื่อยๆ สบายๆ|😎|He sauntered into the cafe.|เขาเดินเอื่อยๆ เข้าไปในคาเฟ่
+ramble|ˈræmbəl|เดินท่องเที่ยวไปเรื่อย, พูดวกวน|🥾|They ramble through the hills.|พวกเขาเดินท่องไปตามเนินเขา
+roam|rəʊm|เดินท่อง, เร่ร่อน|🧭|Cows roam the fields.|วัวเดินท่องไปตามทุ่ง
+mosey|ˈməʊzi|เดินเอื่อยๆ (ภาษาพูด)|🐢|Let us mosey over there.|เดินเอื่อยๆ ไปทางนั้นกัน
+pootle|ˈpuːtəl|ไปเรื่อยเปื่อย (ภาษาพูด UK)|🚗|We pootled around town.|เราขับเล่นไปเรื่อยเปื่อยรอบเมือง
+prowl|praʊl|เดินย่อง, เดินสอดส่อง|🐆|A cat prowls at night.|แมวเดินย่องตอนกลางคืน
+dally|ˈdæli|เอ้อระเหย, ล่าช้า|⏳|Do not dally on the way.|อย่าเอ้อระเหยระหว่างทาง
+drift|drɪft|ล่องลอย, ไหลไปเรื่อยๆ|🍃|The boat drifts slowly.|เรือล่องลอยช้าๆ
+cruise|kruːz|ล่องเรือ, ขับเที่ยวช้าๆ|🛳️|They cruise the river.|พวกเขาล่องเรือในแม่น้ำ
+travel|ˈtrævəl|เดินทาง|✈️|I love to travel.|ฉันชอบเดินทาง
+sightsee|ˈsaɪtsiː|เที่ยวชมสถานที่|📷|We sightsee in Rome.|เราเที่ยวชมสถานที่ในกรุงโรม
+explore|ɪkˈsplɔː|สำรวจ|🗺️|Let us explore the old town.|มาสำรวจเมืองเก่ากัน
+escape|ɪˈskeɪp|หนี, หลีกหนี|🏝️|We escape to the island.|เราหนีไปเกาะ
+camp|kæmp|ตั้งแคมป์|⛺|They camp by the lake.|พวกเขาตั้งแคมป์ริมทะเลสาบ
+hike|haɪk|เดินป่า, เดินเขา|🥾|We hike every weekend.|เราเดินป่าทุกสุดสัปดาห์`],
+["กีฬากลางแจ้งและกิจกรรมทางน้ำ","Outdoor Sports & Water Activities",`bike|baɪk|ขี่จักรยาน|🚲|I bike to work.|ฉันขี่จักรยานไปทำงาน
+cycle|ˈsaɪkəl|ปั่นจักรยาน|🚴|They cycle along the river.|พวกเขาปั่นจักรยานริมแม่น้ำ
+jog|dʒɒɡ|วิ่งเหยาะๆ|🏃|She jogs in the park.|เธอวิ่งเหยาะๆ ในสวน
+climb|klaɪm|ปีน|🧗|He climbs the mountain.|เขาปีนภูเขา
+canter|ˈkæntə|ควบม้าช้าๆ|🐎|She cantered across the field.|เธอควบม้าช้าๆ ข้ามทุ่ง
+chase|tʃeɪs|ไล่ตาม|🐕|Dogs chase the ball.|สุนัขไล่ตามลูกบอล
+ski|skiː|เล่นสกี|⛷️|We ski in winter.|เราเล่นสกีหน้าหนาว
+skate|skeɪt|เล่นสเก็ต|⛸️|Kids skate on the ice.|เด็กๆ เล่นสเก็ตบนน้ำแข็ง
+surf|sɜːf|เล่นกระดานโต้คลื่น|🏄|He surfs big waves.|เขาเล่นเซิร์ฟคลื่นใหญ่
+swim|swɪm|ว่ายน้ำ|🏊|We swim in the sea.|เราว่ายน้ำในทะเล
+sail|seɪl|แล่นเรือใบ|⛵|They sail every summer.|พวกเขาแล่นเรือใบทุกหน้าร้อน
+paddle|ˈpædəl|พาย|🛶|We paddle across the lake.|เราพายข้ามทะเลสาบ
+kayak|ˈkaɪæk|พายคายัค|🚣|She kayaks down the river.|เธอพายคายัคตามแม่น้ำ
+snorkel|ˈsnɔːkəl|ดำน้ำตื้น|🤿|We snorkel with fish.|เราดำน้ำตื้นดูปลา
+scuba|ˈskuːbə|ดำน้ำลึก|🐠|They scuba dive on weekends.|พวกเขาดำน้ำลึกวันหยุด
+fish|fɪʃ|ตกปลา|🎣|Dad fishes at dawn.|พ่อตกปลาตอนรุ่งสาง
+angle|ˈæŋɡəl|ตกปลาด้วยเบ็ด, เอียงมุม|🪝|He angles for trout.|เขาตกปลาเทราต์ด้วยเบ็ด
+bowl|bəʊl|เล่นโบว์ลิ่ง, กลิ้งลูก|🎳|We bowl on Fridays.|เราเล่นโบว์ลิ่งวันศุกร์
+compete|kəmˈpiːt|แข่งขัน|🏅|They compete in a race.|พวกเขาแข่งขันวิ่ง
+exercise|ˈeksəsaɪz|ออกกำลังกาย|🏋️|Exercise every day.|ออกกำลังกายทุกวัน
+exert|ɪɡˈzɜːt|ออกแรง, ใช้กำลัง|💪|Do not exert yourself.|อย่าออกแรงมากเกินไป
+romp|rɒmp|เล่นซนอย่างสนุกสนาน|🐶|Puppies romp in the garden.|ลูกสุนัขเล่นซนในสวน`],
+["พักผ่อนและผ่อนคลาย","Resting & Relaxing",`relax|rɪˈlæks|ผ่อนคลาย|🧘|Relax by the pool.|ผ่อนคลายข้างสระน้ำ
+chill|tʃɪl|ชิลล์, พักผ่อนสบายๆ (ภาษาพูด)|😌|Let us chill at home.|ชิลล์อยู่บ้านกันเถอะ
+lounge|laʊndʒ|นั่งนอนเอกเขนก|🛋️|He lounges on the sofa.|เขานั่งนอนเอกเขนกบนโซฟา
+laze|leɪz|ใช้เวลาอย่างเกียจคร้านสบายๆ|🦥|We laze around on Sundays.|เราใช้เวลาสบายๆ วันอาทิตย์
+doze|dəʊz|งีบ, สัปหงก|😪|Grandpa dozes in the chair.|คุณตางีบบนเก้าอี้
+dream|driːm|ฝัน, ฝันกลางวัน|💭|I dream of the sea.|ฉันฝันถึงทะเล
+bask|bɑːsk|อาบแดด, เพลิดเพลินกับความอบอุ่น|☀️|Cats bask in the sun.|แมวอาบแดด
+meditate|ˈmedɪteɪt|นั่งสมาธิ|🪷|She meditates each morning.|เธอนั่งสมาธิทุกเช้า
+cuddle|ˈkʌdəl|กอดแนบ|🧸|The kids cuddle on the couch.|เด็กๆ กอดกันบนโซฟา
+dwell|dwel|พำนัก, ครุ่นคิดอยู่กับ|🏡|Do not dwell on mistakes.|อย่าครุ่นคิดอยู่กับความผิดพลาด`],
+["กิน ดื่ม และสังสรรค์","Eating, Drinking & Celebrating",`eat|iːt|กิน|🍽️|We eat together.|เรากินข้าวด้วยกัน
+drink|drɪŋk|ดื่ม|🥤|Drink some water.|ดื่มน้ำหน่อย
+dine|daɪn|รับประทานอาหาร (ทางการ)|🍷|They dine at eight.|พวกเขารับประทานอาหารตอนสองทุ่ม
+brunch|brʌntʃ|กินมื้อสาย (ระหว่างเช้ากับเที่ยง)|🥞|We brunch on Sundays.|เรากินมื้อสายวันอาทิตย์
+feast|fiːst|กินเลี้ยง, ฉลองด้วยอาหาร|🍗|They feast on New Year.|พวกเขากินเลี้ยงวันปีใหม่
+binge|bɪndʒ|กินหรือทำอะไรอย่างหนักเกินพอดี|📺|I binge a whole series.|ฉันดูซีรีส์รวดเดียวทั้งเรื่อง
+munch|mʌntʃ|เคี้ยวตุ้ยๆ|🥨|Kids munch on snacks.|เด็กๆ เคี้ยวขนมตุ้ยๆ
+dunk|dʌŋk|จุ่ม (เช่น จุ่มขนมในกาแฟ)|🍪|He dunks a cookie in milk.|เขาจุ่มคุกกี้ในนม
+grill|ɡrɪl|ย่าง|🍖|We grill fish outside.|เราย่างปลานอกบ้าน
+cook|kʊk|ทำอาหาร|👩‍🍳|She cooks dinner.|เธอทำอาหารเย็น
+picnic|ˈpɪknɪk|ปิกนิก|🧺|We picnic in the park.|เราปิกนิกในสวน
+drive-thru|ˈdraɪv θruː|ซื้ออาหารแบบไดรฟ์ทรู|🍔|We drive-thru for dinner.|เราซื้ออาหารเย็นแบบไดรฟ์ทรู
+carouse|kəˈraʊz|ดื่มสังสรรค์สนุกสนาน|🍻|They caroused all night.|พวกเขาดื่มสังสรรค์ทั้งคืน
+party|ˈpɑːti|ปาร์ตี้, เลี้ยงสังสรรค์|🎉|We party on weekends.|เราปาร์ตี้ในวันหยุด
+celebrate|ˈselɪbreɪt|ฉลอง|🥂|Let us celebrate!|มาฉลองกันเถอะ`],
+["พูดคุยและเข้าสังคม","Socialising & Humour",`chat|tʃæt|คุยเล่น|💬|We chat over coffee.|เราคุยเล่นกันตอนกินกาแฟ
+converse|kənˈvɜːs|สนทนา|🗣️|They converse in English.|พวกเขาสนทนาเป็นภาษาอังกฤษ
+gossip|ˈɡɒsɪp|นินทา, ซุบซิบ|🤭|They gossip about neighbors.|พวกเขานินทาเพื่อนบ้าน
+mingle|ˈmɪŋɡəl|ผสมผสานเข้ากลุ่ม, พูดคุยกับหลายคน|🥂|Guests mingle at the party.|แขกพูดคุยกับหลายคนในงานปาร์ตี้
+hobnob|ˈhɒbnɒb|คบหาสนิทสนม (มักกับคนมีชื่อเสียง)|🤵|He hobnobs with celebrities.|เขาคบหาสนิทสนมกับคนดัง
+socialize|ˈsəʊʃəlaɪz|เข้าสังคม|👥|I socialize with friends.|ฉันเข้าสังคมกับเพื่อนๆ
+joke|dʒəʊk|พูดเล่น, ล้อเล่น|😜|He jokes all the time.|เขาพูดเล่นตลอดเวลา
+laugh|lɑːf|หัวเราะ|😂|We laugh together.|เราหัวเราะด้วยกัน
+cheer|tʃɪə|เชียร์, ส่งเสียงให้กำลังใจ|📣|Fans cheer loudly.|แฟนๆ เชียร์เสียงดัง
+entertain|ˌentəˈteɪn|ให้ความบันเทิง, รับรองแขก|🎭|The clown entertains kids.|ตัวตลกให้ความบันเทิงเด็กๆ
+amuse|əˈmjuːz|ทำให้ขบขัน|🤡|The story amused us.|เรื่องนั้นทำให้เราขบขัน`],
+["งานอดิเรกและงานฝีมือ","Hobbies & Crafts",`paint|peɪnt|วาดภาพสี, ทาสี|🖌️|She paints landscapes.|เธอวาดภาพทิวทัศน์
+draft|drɑːft|ร่าง, ร่างภาพ|✏️|He drafts a sketch.|เขาร่างภาพสเก็ตช์
+craft|krɑːft|ประดิษฐ์ด้วยฝีมือ|🧶|She crafts paper flowers.|เธอประดิษฐ์ดอกไม้กระดาษ
+carve|kɑːv|แกะสลัก|🪵|He carves wood.|เขาแกะสลักไม้
+knit|nɪt|ถักนิตติ้ง|🧣|Grandma knits scarves.|คุณยายถักผ้าพันคอ
+photograph|ˈfəʊtəɡrɑːf|ถ่ายภาพ|📷|He photographs birds.|เขาถ่ายภาพนก
+beautify|ˈbjuːtɪfaɪ|ทำให้สวยงาม|🌸|We beautify the garden.|เราทำให้สวนสวยงาม
+garden|ˈɡɑːdən|ทำสวน|🌱|Mom gardens on Sundays.|แม่ทำสวนวันอาทิตย์
+collect|kəˈlekt|สะสม|🪙|He collects old coins.|เขาสะสมเหรียญเก่า
+dabble|ˈdæbəl|ลองทำเล่นๆ, ทำเป็นงานอดิเรกแบบไม่จริงจัง|🎨|I dabble in painting.|ฉันลองวาดภาพเล่นๆ
+experiment|ɪkˈsperɪment|ทดลอง|🧪|She experiments with recipes.|เธอทดลองสูตรอาหาร
+decode|ˌdiːˈkəʊd|ถอดรหัส|🔐|Kids decode secret messages.|เด็กๆ ถอดรหัสข้อความลับ
+puzzle|ˈpʌzəl|ต่อจิ๊กซอว์/แก้ปริศนา, ทำให้งง|🧩|We puzzle over the riddle.|เรางงกับปริศนานี้
+read|riːd|อ่าน (อดีต: /red/)|📖|I read before bed.|ฉันอ่านหนังสือก่อนนอน
+browse|braʊz|เดินดูของ, เรียกดู|🛍️|We browse the shops.|เราเดินดูของในร้าน
+shop|ʃɒp|ซื้อของ, ช็อปปิ้ง|🛒|She shops on weekends.|เธอช็อปปิ้งวันหยุด
+birdwatch|ˈbɜːdwɒtʃ|ดูนก|🐦|Grandpa birdwatches daily.|คุณตาดูนกทุกวัน`],
+["ดนตรี การแสดง และเกม","Music, Performance & Games",`act|ækt|แสดง (ละคร/ภาพยนตร์), กระทำ|🎬|She acts in plays.|เธอแสดงละครเวที
+dance|dɑːns|เต้นรำ|💃|They dance all night.|พวกเขาเต้นรำทั้งคืน
+sing|sɪŋ|ร้องเพลง|🎤|I sing in the shower.|ฉันร้องเพลงในห้องน้ำ
+drum|drʌm|ตีกลอง|🥁|He drums in a band.|เขาตีกลองในวงดนตรี
+play|pleɪ|เล่น (เกม/ดนตรี/กีฬา)|🎮|We play chess.|เราเล่นหมากรุก
+game|ɡeɪm|เล่นเกม (พบน้อยในรูปกริยา)|🕹️|They game all weekend.|พวกเขาเล่นเกมทั้งสุดสัปดาห์
+gamble|ˈɡæmbəl|เล่นพนัน, เสี่ยงโชค|🎰|He gambles at the casino.|เขาเล่นพนันที่คาสิโน
+listen|ˈlɪsən|ฟัง|🎧|I listen to music.|ฉันฟังเพลง`],
+["อื่นๆ","Others",`enjoy|ɪnˈdʒɔɪ|สนุกกับ, เพลิดเพลิน|😄|I enjoy hiking.|ฉันสนุกกับการเดินป่า
+experience|ɪkˈspɪəriəns|ประสบ, ได้สัมผัสประสบการณ์|🌏|We experience new cultures.|เราได้สัมผัสวัฒนธรรมใหม่ๆ
+catch|kætʃ|จับ, ทัน (เช่น catch a bus), ตกปลาได้|🎣|I caught three fish.|ฉันตกปลาได้สามตัว
+gawk|ɡɔːk|จ้องมองอย่างเงอะงะ|😮|Tourists gawk at the tower.|นักท่องเที่ยวจ้องมองหอคอยอย่างเงอะงะ
+baffle|ˈbæfəl|ทำให้งงงวย|🤯|The puzzle baffled me.|ปริศนานั้นทำให้ฉันงงงวย
+blaze|bleɪz|ลุกโชน|🔥|The campfire blazes.|กองไฟลุกโชน
+divert|daɪˈvɜːt|เบี่ยงเบน, ทำให้เพลิดเพลิน|🎈|Games divert the kids.|เกมทำให้เด็กๆ เพลิดเพลิน
+excursion|ɪkˈskɜːʃən|ทัศนศึกษา, เที่ยวระยะสั้น (คำนาม)|🚌|We took an excursion.|เราไปทัศนศึกษา
+expedition|ˌekspəˈdɪʃən|การเดินทางสำรวจ (คำนาม)|🧗|The expedition reached the peak.|คณะสำรวจไปถึงยอดเขา`]
+];
+const C=["#ffd6e0","#d6ecff","#d9f5d9","#fff2c2","#e6d9ff","#ffe0cc","#c9f2ee","#f3d9f5"];
+const $=id=>document.getElementById(id);
+let cur=0,voice=null;
+function pick(){const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));
+ voice=v.find(x=>/google uk english male/i.test(x.name))||v.find(x=>/daniel|alex|david|guy|ryan|fred|mark|male|james|george/i.test(x.name))||v[0]||null}
+if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
+function say(t,e){if(e)e.stopPropagation();if(!('speechSynthesis' in window))return;speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice){u.voice=voice;u.lang=voice.lang}u.rate=.85;u.pitch=.8;speechSynthesis.speak(u)}
+function rows(i){return D[i][2].split("\n").map(l=>l.split("|"))}
+function render(){
+ const r=rows(cur);$("sub").textContent=D[cur][1]+" • "+r.length+" คำ";
+ $("tabs").innerHTML=D.map((d,i)=>`<button class="tab${i==cur?' on':''}" data-i="${i}">${i+1}. ${d[0]}</button>`).join("");
+ $("grid").innerHTML=r.map((x,i)=>{const c=C[(i+cur)%C.length];return `<div class="card" data-i="${i}"><div class="in">
+ <div class="face" style="background:${c}"><button class="spk" data-s="${i}" title="ฟังเสียง">🔊</button><div class="em">${x[3]}</div><div class="w">${x[0]}</div><div class="ph">/${x[1]}/</div></div>
+ <div class="face back" style="background:${c}"><div class="th">${x[2]}</div></div></div></div>`}).join("");
+ $("tb").innerHTML=r.map((x,i)=>`<tr><td>${i+1}</td><td class="w2">${x[0]}</td><td class="p">/${x[1]}/</td><td>${x[2]}</td><td>${x[4]}</td><td>${x[5]}</td><td><button data-t="${i}" title="ฟัง">🔊</button></td></tr>`).join("");
+}
+document.addEventListener("click",e=>{
+ const t=e.target.closest(".tab");if(t){cur=+t.dataset.i;render();return}
+ const s=e.target.closest("[data-s]");if(s){say(rows(cur)[s.dataset.s][0],e);return}
+ const b=e.target.closest("[data-t]");if(b){say(rows(cur)[b.dataset.t][4]);return}
+ const c=e.target.closest(".card");if(c){c.classList.toggle("f");if(!c.classList.contains("f"))say(rows(cur)[c.dataset.i][0])}
+});
+render();
+</script></body></html>

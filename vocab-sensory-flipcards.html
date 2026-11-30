@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sensory Actions</title>
+<link href="https://fonts.googleapis.com/css2?family=ABeeZee&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf8ff;--tx:#2b2b36;--sf:#fff;--ln:#eadff3;--ac:#b9a3e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a24;--tx:#eee9f5;--sf:#2a2634;--ln:#403a4e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Thai",system-ui,sans-serif;padding:16px}
+h1{font-family:ABeeZee,sans-serif;text-align:center;margin:8px 0 14px;font-size:1.6rem}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;justify-content:safe center;flex-wrap:wrap}
+.tab{border:0;border-radius:999px;padding:9px 16px;font:600 .85rem "Noto Sans Thai",sans-serif;cursor:pointer;background:var(--sf);color:var(--tx);box-shadow:0 3px 10px rgba(120,90,160,.15);transition:.2s}
+.tab.on{background:var(--ac);color:#2b2b36;transform:translateY(-2px)}
+.sub{text-align:center;opacity:.7;font-size:.85rem;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;max-width:1100px;margin:0 auto}
+.card{height:190px;perspective:900px;cursor:pointer}
+.in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.card.f .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;box-shadow:0 8px 20px rgba(100,80,140,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center;color:#222}
+.back{transform:rotateY(180deg)}
+.em{font-size:3.2rem;line-height:1}
+.w{font-family:ABeeZee,sans-serif;font-size:1.45rem;color:#000;margin-top:6px}
+.ph{font-family:"Times New Roman",Times,serif;font-size:.95rem}
+.th{font-size:1.4rem;font-weight:600}
+.spk{position:absolute;top:8px;right:8px;border:0;background:rgba(255,255,255,.7);border-radius:50%;width:34px;height:34px;font-size:1rem;cursor:pointer}
+.wrap{max-width:1100px;margin:28px auto 0;overflow-x:auto;border-radius:18px;box-shadow:0 6px 18px rgba(100,80,140,.15);background:var(--sf)}
+table{border-collapse:collapse;width:100%;min-width:700px;font-size:.9rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--ln);vertical-align:top}
+th{background:var(--ac);color:#2b2b36;position:sticky;top:0}
+td.w2{font-family:ABeeZee,sans-serif;font-weight:700}
+td.p{font-family:"Times New Roman",serif}
+td button{border:0;background:none;cursor:pointer;font-size:1rem}
+</style></head><body>
+<h1>👁️ Sensory Actions</h1>
+<div class="tabs" id="tabs"></div>
+<div class="sub" id="sub"></div>
+<div class="grid" id="grid"></div>
+<div class="wrap"><table><thead><tr><th>#</th><th>Vocabulary</th><th>Phonetics</th><th>ความหมาย</th><th>Example sentence</th><th>แปลประโยค</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<script>
+const D=[
+["มองและจ้อง","Looking & Staring",`see|siː|เห็น|👀|I see a bird.|ฉันเห็นนกตัวหนึ่ง
+look|lʊk|มอง|🙂|Look at the sky.|มองท้องฟ้าสิ
+watch|wɒtʃ|ดู, เฝ้าดู|📺|We watch a movie.|เราดูหนัง
+view|vjuː|ชม, มองดู|🏞️|Tourists view the lake.|นักท่องเที่ยวชมทะเลสาบ
+observe|əbˈzɜːv|สังเกต|🔭|Scientists observe stars.|นักวิทยาศาสตร์สังเกตดวงดาว
+spot|spɒt|มองเห็น, สังเกตเห็น|📍|I spotted him in the crowd.|ฉันเห็นเขาท่ามกลางฝูงชน
+glimpse|ɡlɪmps|เหลือบเห็น|⚡|She glimpsed a fox.|เธอเหลือบเห็นสุนัขจิ้งจอก
+glance|ɡlɑːns|เหลือบมอง|👁️|He glanced at his watch.|เขาเหลือบมองนาฬิกา
+gaze|ɡeɪz|จ้องมองอย่างเหม่อลอย|🌌|She gazes at the stars.|เธอจ้องมองดวงดาวอย่างเหม่อลอย
+stare|steə|จ้อง|😳|Do not stare at people.|อย่าจ้องคน
+glare|ɡleə|จ้องเขม็ง (อย่างโกรธ)|😠|He glared at me.|เขาจ้องเขม็งใส่ฉัน
+gawk|ɡɔːk|จ้องอย่างเงอะงะ, อ้าปากค้างมอง|😮|Crowds gawk at the car.|ฝูงชนอ้าปากค้างมองรถ
+ogle|ˈəʊɡəl|มองอย่างหื่นกระหาย|🧐|Do not ogle strangers.|อย่ามองคนแปลกหน้าแบบหื่นกระหาย
+peer|pɪə|เพ่งมอง, ชะโงกมอง|🪟|She peered through the window.|เธอชะโงกมองทางหน้าต่าง
+squint|skwɪnt|หรี่ตามอง|😑|I squint in the sun.|ฉันหรี่ตาใต้แสงแดด
+scan|skæn|กวาดตามอง, สแกน|📄|Scan the page quickly.|กวาดตาอ่านหน้ากระดาษเร็วๆ
+survey|səˈveɪ|สำรวจ, กวาดตามองโดยรอบ|🗺️|He surveyed the room.|เขากวาดตามองไปทั่วห้อง
+eyeball|ˈaɪbɔːl|จ้องมอง (ภาษาพูด)|🧿|Stop eyeballing my food.|เลิกจ้องอาหารฉันได้แล้ว
+rubberneck|ˈrʌbənek|ชะโงกดูเหตุการณ์|🚗|Drivers rubberneck at accidents.|คนขับรถชะโงกดูอุบัติเหตุ
+witness|ˈwɪtnəs|เป็นพยาน, ประจักษ์เห็น|👨‍⚖️|She witnessed the crash.|เธอเป็นประจักษ์พยานการชน`],
+["ตรวจสอบและรับรู้","Examining & Perceiving",`notice|ˈnəʊtɪs|สังเกตเห็น|💡|I notice a small crack.|ฉันสังเกตเห็นรอยร้าวเล็กๆ
+examine|ɪɡˈzæmɪn|ตรวจสอบ, พิจารณาละเอียด|🔍|The doctor examines him.|หมอตรวจร่างกายเขา
+inspect|ɪnˈspekt|ตรวจตรา|🧑‍🏭|He inspects the goods.|เขาตรวจตราสินค้า
+detect|dɪˈtekt|ตรวจพบ|📡|The alarm detects smoke.|สัญญาณเตือนตรวจพบควัน
+discern|dɪˈsɜːn|แยกแยะ, มองเห็นความแตกต่าง|👓|I can discern two shapes.|ฉันแยกแยะรูปทรงสองแบบได้
+perceive|pəˈsiːv|รับรู้|🧠|We perceive colors differently.|เรารับรู้สีต่างกัน
+recognize|ˈrekəɡnaɪz|จำได้, รู้จัก|🪪|I recognize that voice.|ฉันจำเสียงนั้นได้`],
+["แสงและประกาย","Light & Glow",`flash|flæʃ|แวบ, ส่องแวบ|📸|Lightning flashed across the sky.|ฟ้าแลบแวบผ่านท้องฟ้า
+flicker|ˈflɪkə|กะพริบ, วูบไหว|🕯️|The candle flickers.|เทียนวูบไหว
+glisten|ˈɡlɪsən|แวววาว (ของเปียกชื้น)|💧|Dew glistens on grass.|น้ำค้างแวววาวบนหญ้า
+glow|ɡləʊ|เรืองแสง, เปล่งประกาย|💡|Fireflies glow at night.|หิ่งห้อยเรืองแสงตอนกลางคืน
+twinkle|ˈtwɪŋkəl|ระยิบระยับ|⭐|Stars twinkle above.|ดวงดาวระยิบระยับเบื้องบน
+scintillate|ˈsɪntɪleɪt|เปล่งประกายแวบวับ|✨|Diamonds scintillate.|เพชรเปล่งประกายแวบวับ
+radiate|ˈreɪdieɪt|แผ่รังสี, เปล่งออกมา|☀️|The sun radiates heat.|ดวงอาทิตย์แผ่ความร้อน
+dazzle|ˈdæzəl|ทำให้ตาพร่า, ตื่นตา|🌟|The lights dazzle me.|แสงไฟทำให้ฉันตาพร่า
+blind|blaɪnd|ทำให้ตาบอด, บดบัง|🕶️|The sun blinded him.|แสงอาทิตย์ทำให้เขาตาพร่า`],
+["ฟัง","Hearing",`hear|hɪə|ได้ยิน|👂|I hear music.|ฉันได้ยินเสียงเพลง
+listen|ˈlɪsən|ฟัง|🎧|Listen carefully.|ฟังให้ดี
+overhear|ˌəʊvəˈhɪə|แอบได้ยิน|🤫|I overheard their talk.|ฉันแอบได้ยินที่พวกเขาคุยกัน
+hark|hɑːk|ฟังให้ดี (ภาษาโบราณ)|📜|Hark, the bells ring!|ฟังสิ ระฆังดังแล้ว
+sound|saʊnd|ส่งเสียง, ฟังดูเหมือน|🔊|That sounds great.|ฟังดูดีมาก
+echo|ˈekəʊ|สะท้อนเสียง, ก้อง|⛰️|Voices echo in the cave.|เสียงก้องในถ้ำ
+resound|rɪˈzaʊnd|ก้องกังวาน|🔔|Bells resound in the valley.|เสียงระฆังก้องกังวานในหุบเขา
+reverberate|rɪˈvɜːbəreɪt|สะท้อนก้อง, ส่งผลสะเทือน|🥁|The drum reverberates.|เสียงกลองสะท้อนก้อง`],
+["เสียงต่างๆ","Types of Sounds",`buzz|bʌz|ส่งเสียงหึ่งๆ|🐝|Bees buzz around.|ผึ้งส่งเสียงหึ่งๆ รอบๆ
+hum|hʌm|ฮัมเพลง, หึ่งๆ|🎵|She hums a tune.|เธอฮัมเพลง
+whistle|ˈwɪsəl|ผิวปาก, หวีด|😗|He whistles happily.|เขาผิวปากอย่างมีความสุข
+clatter|ˈklætə|เสียงกระทบกันดังกราว|🍳|Dishes clatter in the sink.|จานชามกระทบกันดังกราวในอ่าง
+rattle|ˈrætəl|เสียงกระดกกระดึก, สั่นเสียงดัง|🪇|The window rattles.|หน้าต่างสั่นดังกึกกัก
+rustle|ˈrʌsəl|เสียงกรอบแกรบ|🍂|Leaves rustle in the wind.|ใบไม้ส่งเสียงกรอบแกรบตามลม
+crunch|krʌntʃ|เคี้ยวเสียงกรุบ, เสียงกรอบ|🥨|Chips crunch loudly.|มันฝรั่งทอดกรุบกรอบเสียงดัง`],
+["สัมผัสและจับต้อง","Touch",`feel|fiːl|รู้สึก, สัมผัสด้วยมือ|🤚|Feel the soft fur.|ลองสัมผัสขนนุ่มๆ
+touch|tʌtʃ|สัมผัส, แตะ|👆|Do not touch it.|อย่าแตะมัน
+handle|ˈhændəl|จับถือ, จัดการ|🤲|Handle with care.|จับถืออย่างระมัดระวัง
+stroke|strəʊk|ลูบ, ลูบไล้|🐈|She strokes the cat.|เธอลูบแมว
+pat|pæt|ตบเบาๆ, ลูบเบาๆ|🐕|Pat the dog gently.|ลูบสุนัขเบาๆ
+rub|rʌb|ถู, นวด|🧽|Rub your hands together.|ถูมือเข้าด้วยกัน
+scratch|skrætʃ|เกา, ข่วน|🐱|The cat scratches me.|แมวข่วนฉัน
+palpate|ˈpælpeɪt|คลำ, ตรวจด้วยการคลำ (ศัพท์แพทย์)|🩺|Doctors palpate the belly.|แพทย์คลำหน้าท้อง
+tickle|ˈtɪkəl|จั๊กจี้|🤣|Do not tickle me!|อย่าจั๊กจี้ฉัน
+squish|skwɪʃ|บีบจนแบน, เหยียบจนแฉะ|🍇|Kids squish the grapes.|เด็กๆ บีบองุ่นจนแบน`],
+["ความรู้สึกทางกาย","Physical Sensations",`prickle|ˈprɪkəl|รู้สึกเหมือนมีเข็มทิ่ม, ซ่าๆ|🌵|My foot prickles.|เท้าฉันรู้สึกซ่าๆ
+sting|stɪŋ|แสบ, ต่อย|🐝|A bee stung me.|ผึ้งต่อยฉัน
+smart|smɑːt|แสบ, เจ็บแปลบ|🧴|The cut smarts.|แผลแสบ
+scorch|skɔːtʃ|ลวก, ไหม้เกรียม|🔥|The sun scorches the sand.|ดวงอาทิตย์แผดเผาทราย
+chill|tʃɪl|ทำให้เย็น, หนาวสั่น|🧊|Chill the drinks.|แช่เครื่องดื่มให้เย็น
+warm|wɔːm|อุ่น, ทำให้อุ่น|🧤|Warm your hands.|ทำมือให้อุ่น
+strain|streɪn|ฝืน, ตึงเครียด, กรอง|😖|Do not strain your eyes.|อย่าฝืนสายตา`],
+["ดมกลิ่น","Smell",`smell|smel|ได้กลิ่น, ส่งกลิ่น|👃|I smell fresh bread.|ฉันได้กลิ่นขนมปังสด
+sniff|snɪf|สูดดม, ดมๆ|🐶|Dogs sniff everything.|สุนัขดมทุกอย่าง
+scent|sent|ได้กลิ่น, ใส่กลิ่นหอม|🌸|Flowers scent the room.|ดอกไม้ทำให้ห้องหอม
+stink|stɪŋk|เหม็น, ส่งกลิ่นเหม็น|🦨|The trash stinks.|ขยะส่งกลิ่นเหม็น`],
+["รับรส กิน และดื่ม","Taste, Eating & Drinking",`taste|teɪst|ชิม, มีรสชาติ|😋|Taste the soup.|ชิมซุป
+sample|ˈsɑːmpəl|ชิมตัวอย่าง, ลองดู|🍡|Sample the cheese.|ลองชิมชีส
+lick|lɪk|เลีย|👅|Kids lick ice cream.|เด็กๆ เลียไอศกรีม
+sip|sɪp|จิบ|☕|She sips her tea.|เธอจิบชา
+slurp|slɜːp|ดูดเสียงดัง, ซดเสียงดัง|🍜|Do not slurp your soup.|อย่าซดซุปเสียงดัง
+suck|sʌk|ดูด|🥤|He sucks the juice.|เขาดูดน้ำผลไม้
+swallow|ˈswɒləʊ|กลืน|💊|Swallow the pill.|กลืนยา
+gulp|ɡʌlp|กลืนเอื๊อก, ดื่มรวดเดียว|🥛|He gulped the milk.|เขาดื่มนมรวดเดียว
+savor|ˈseɪvə|ลิ้มรสอย่างละเมียด|🍷|Savor every bite.|ลิ้มรสทุกคำอย่างละเมียด
+relish|ˈrelɪʃ|เพลิดเพลินกับ, ชอบมาก|😍|He relishes spicy food.|เขาชอบอาหารเผ็ดมาก`],
+["ปฏิกิริยาทางสีหน้าและเสียงจากร่างกาย","Reactions",`gasp|ɡɑːsp|หอบหายใจ, อ้าปากค้างด้วยความตกใจ|😲|She gasped in shock.|เธออ้าปากค้างด้วยความตกใจ
+sigh|saɪ|ถอนหายใจ|😮‍💨|He sighed with relief.|เขาถอนหายใจโล่งอก
+snort|snɔːt|ส่งเสียงฟืดฟาด, หัวเราะฟึดฟัด|🐷|She snorted with laughter.|เธอหัวเราะฟึดฟัด
+snore|snɔː|นอนกรน|😴|Dad snores loudly.|พ่อนอนกรนเสียงดัง
+grimace|ˈɡrɪməs|ทำหน้าบูดเบี้ยว|😖|He grimaced at the taste.|เขาทำหน้าบูดเบี้ยวเพราะรสชาติ
+scowl|skaʊl|ทำหน้าขึ้งเครียด|😠|She scowled at me.|เธอทำหน้าขึ้งเครียดใส่ฉัน
+wince|wɪns|ทำหน้าเหยเก, สะดุ้งเพราะเจ็บ|😣|He winced in pain.|เขาสะดุ้งหน้าเหยเกเพราะเจ็บ`],
+["อื่นๆ","Others",`catch|kætʃ|จับ, รับ, ได้ยิน/เห็นโดยบังเอิญ|🧤|I caught a glimpse of her.|ฉันเหลือบเห็นเธอโดยบังเอิญ
+reimburse|ˌriːɪmˈbɜːs|จ่ายคืน, ชดใช้เงิน (ไม่เกี่ยวกับประสาทสัมผัส)|💵|The firm will reimburse you.|บริษัทจะจ่ายเงินคืนให้คุณ
+sensation|senˈseɪʃən|ความรู้สึก (คำนาม)|🫨|I felt a tingling sensation.|ฉันรู้สึกซ่าๆ ชาๆ`]
+];
+const C=["#ffd6e0","#d6ecff","#d9f5d9","#fff2c2","#e6d9ff","#ffe0cc","#c9f2ee","#f3d9f5"];
+const $=id=>document.getElementById(id);
+let cur=0,voice=null;
+function pick(){const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));
+ voice=v.find(x=>/google uk english male/i.test(x.name))||v.find(x=>/daniel|alex|david|guy|ryan|fred|mark|male|james|george/i.test(x.name))||v[0]||null}
+if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
+function say(t,e){if(e)e.stopPropagation();if(!('speechSynthesis' in window))return;speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice){u.voice=voice;u.lang=voice.lang}u.rate=.85;u.pitch=.8;speechSynthesis.speak(u)}
+function rows(i){return D[i][2].split("\n").map(l=>l.split("|"))}
+function render(){
+ const r=rows(cur);$("sub").textContent=D[cur][1]+" • "+r.length+" คำ";
+ $("tabs").innerHTML=D.map((d,i)=>`<button class="tab${i==cur?' on':''}" data-i="${i}">${i+1}. ${d[0]}</button>`).join("");
+ $("grid").innerHTML=r.map((x,i)=>{const c=C[(i+cur)%C.length];return `<div class="card" data-i="${i}"><div class="in">
+ <div class="face" style="background:${c}"><button class="spk" data-s="${i}" title="ฟังเสียง">🔊</button><div class="em">${x[3]}</div><div class="w">${x[0]}</div><div class="ph">/${x[1]}/</div></div>
+ <div class="face back" style="background:${c}"><div class="th">${x[2]}</div></div></div></div>`}).join("");
+ $("tb").innerHTML=r.map((x,i)=>`<tr><td>${i+1}</td><td class="w2">${x[0]}</td><td class="p">/${x[1]}/</td><td>${x[2]}</td><td>${x[4]}</td><td>${x[5]}</td><td><button data-t="${i}" title="ฟัง">🔊</button></td></tr>`).join("");
+}
+document.addEventListener("click",e=>{
+ const t=e.target.closest(".tab");if(t){cur=+t.dataset.i;render();return}
+ const s=e.target.closest("[data-s]");if(s){say(rows(cur)[s.dataset.s][0],e);return}
+ const b=e.target.closest("[data-t]");if(b){say(rows(cur)[b.dataset.t][4]);return}
+ const c=e.target.closest(".card");if(c){c.classList.toggle("f");if(!c.classList.contains("f"))say(rows(cur)[c.dataset.i][0])}
+});
+render();
+</script></body></html>

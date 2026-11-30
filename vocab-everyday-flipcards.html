@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Everyday Actions</title>
+<link href="https://fonts.googleapis.com/css2?family=ABeeZee&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf8ff;--tx:#2b2b36;--sf:#fff;--ln:#eadff3;--ac:#b9a3e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a24;--tx:#eee9f5;--sf:#2a2634;--ln:#403a4e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Thai",system-ui,sans-serif;padding:16px}
+h1{font-family:ABeeZee,sans-serif;text-align:center;margin:8px 0 14px;font-size:1.6rem}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;justify-content:safe center;flex-wrap:wrap}
+.tab{border:0;border-radius:999px;padding:9px 16px;font:600 .85rem "Noto Sans Thai",sans-serif;cursor:pointer;background:var(--sf);color:var(--tx);box-shadow:0 3px 10px rgba(120,90,160,.15);transition:.2s}
+.tab.on{background:var(--ac);color:#2b2b36;transform:translateY(-2px)}
+.sub{text-align:center;opacity:.7;font-size:.85rem;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;max-width:1100px;margin:0 auto}
+.card{height:190px;perspective:900px;cursor:pointer}
+.in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.card.f .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;box-shadow:0 8px 20px rgba(100,80,140,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center;color:#222}
+.back{transform:rotateY(180deg)}
+.em{font-size:3.2rem;line-height:1}
+.w{font-family:ABeeZee,sans-serif;font-size:1.45rem;color:#000;margin-top:6px}
+.ph{font-family:"Times New Roman",Times,serif;font-size:.95rem}
+.th{font-size:1.4rem;font-weight:600}
+.spk{position:absolute;top:8px;right:8px;border:0;background:rgba(255,255,255,.7);border-radius:50%;width:34px;height:34px;font-size:1rem;cursor:pointer}
+.wrap{max-width:1100px;margin:28px auto 0;overflow-x:auto;border-radius:18px;box-shadow:0 6px 18px rgba(100,80,140,.15);background:var(--sf)}
+table{border-collapse:collapse;width:100%;min-width:700px;font-size:.9rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--ln);vertical-align:top}
+th{background:var(--ac);color:#2b2b36;position:sticky;top:0}
+td.w2{font-family:ABeeZee,sans-serif;font-weight:700}
+td.p{font-family:"Times New Roman",serif}
+td button{border:0;background:none;cursor:pointer;font-size:1rem}
+</style></head><body>
+<h1>☀️ Everyday Actions</h1>
+<div class="tabs" id="tabs"></div>
+<div class="sub" id="sub"></div>
+<div class="grid" id="grid"></div>
+<div class="wrap"><table><thead><tr><th>#</th><th>Vocabulary</th><th>Phonetics</th><th>ความหมาย</th><th>Example sentence</th><th>แปลประโยค</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<script>
+const D=[
+["กิจวัตรประจำวันและการดูแลตัวเอง","Daily Routine & Personal Care",`wake up|weɪk ʌp|ตื่นนอน|⏰|I wake up at six.|ฉันตื่นนอนหกโมง
+get up|ɡet ʌp|ลุกจากที่นอน|🛏️|Get up, it is late.|ลุกขึ้นได้แล้ว สายแล้ว
+sleep|sliːp|นอนหลับ|😴|I sleep eight hours.|ฉันนอนแปดชั่วโมง
+rest|rest|พักผ่อน|🛋️|Rest after lunch.|พักผ่อนหลังมื้อเที่ยง
+relax|rɪˈlæks|ผ่อนคลาย|🧘|Relax on the sofa.|ผ่อนคลายบนโซฟา
+dress|dres|แต่งตัว|👔|She dresses quickly.|เธอแต่งตัวเร็ว
+wear|weə|สวมใส่|👕|I wear a uniform.|ฉันสวมชุดยูนิฟอร์ม
+brush|brʌʃ|แปรง (ฟัน/ผม)|🪥|Brush your teeth.|แปรงฟัน
+comb|kəʊm|หวี (ผม)|💇|Comb your hair.|หวีผม
+shave|ʃeɪv|โกน (หนวด/ขน)|🪒|Dad shaves daily.|พ่อโกนหนวดทุกวัน
+shower|ˈʃaʊə|อาบน้ำ (ฝักบัว)|🚿|I shower every morning.|ฉันอาบน้ำทุกเช้า
+wash|wɒʃ|ล้าง, ซัก|🧼|Wash your hands.|ล้างมือ
+eat|iːt|กิน|🍚|We eat breakfast together.|เรากินอาหารเช้าด้วยกัน
+drink|drɪŋk|ดื่ม|🥤|Drink more water.|ดื่มน้ำเยอะๆ
+exercise|ˈeksəsaɪz|ออกกำลังกาย|🏋️|I exercise daily.|ฉันออกกำลังกายทุกวัน
+run|rʌn|วิ่ง|🏃|He runs in the park.|เขาวิ่งในสวน
+walk|wɔːk|เดิน|🚶|We walk to school.|เราเดินไปโรงเรียน`],
+["งานบ้านและการดูแลสิ่งของ","Household Chores",`clean|kliːn|ทำความสะอาด|🧹|I clean my room.|ฉันทำความสะอาดห้อง
+sweep|swiːp|กวาด|🧹|Sweep the floor.|กวาดพื้น
+mop|mɒp|ถูพื้น|🪣|Mop the kitchen.|ถูพื้นครัว
+vacuum|ˈvækjuːm|ดูดฝุ่น|🌀|Vacuum the carpet.|ดูดฝุ่นพรม
+dust|dʌst|ปัดฝุ่น|🪶|Dust the shelves.|ปัดฝุ่นชั้นวาง
+tidy|ˈtaɪdi|จัดให้เป็นระเบียบ|🧸|Tidy your toys.|เก็บของเล่นให้เป็นระเบียบ
+empty|ˈempti|เทออก, ทำให้ว่าง|🗑️|Empty the bin.|เทถังขยะ
+iron|ˈaɪən|รีดผ้า|♨️|I iron my shirt.|ฉันรีดเสื้อเชิ้ต
+fold|fəʊld|พับ|🧦|Fold the towels.|พับผ้าเช็ดตัว
+hang|hæŋ|แขวน, ตาก|👕|Hang the clothes outside.|ตากผ้าข้างนอก
+dry|draɪ|ทำให้แห้ง, ตากแห้ง|☀️|Dry the dishes.|เช็ดจานให้แห้ง
+pack|pæk|บรรจุ, จัดกระเป๋า|🎒|Pack your bag.|จัดกระเป๋าของคุณ
+cook|kʊk|ทำอาหาร|👩‍🍳|Mom cooks dinner.|แม่ทำอาหารเย็น
+prepare|prɪˈpeə|เตรียม|🥗|I prepare lunch.|ฉันเตรียมอาหารเที่ยง
+feed|fiːd|ให้อาหาร|🐕|Feed the dog.|ให้อาหารสุนัข
+water|ˈwɔːtə|รดน้ำ|🪴|Water the plants.|รดน้ำต้นไม้
+repair|rɪˈpeə|ซ่อมแซม|🛠️|Dad repairs the chair.|พ่อซ่อมเก้าอี้
+recycle|ˌriːˈsaɪkəl|รีไซเคิล|♻️|We recycle bottles.|เรารีไซเคิลขวด
+organise|ˈɔːɡənaɪz|จัดระเบียบ, จัดการ|🗄️|Organise your desk.|จัดระเบียบโต๊ะของคุณ
+check|tʃek|ตรวจสอบ|☑️|Check the doors.|ตรวจประตู
+change|tʃeɪndʒ|เปลี่ยน|🔄|Change the sheets.|เปลี่ยนผ้าปูที่นอน`],
+["กริยาเคลื่อนไหวและการเคลื่อนย้ายสิ่งของ","Movement & Handling Objects",`bring|brɪŋ|นำมา|🎁|Bring your book.|เอาหนังสือมาด้วย
+carry|ˈkæri|ถือ, แบก|🧳|I carry the bag.|ฉันถือกระเป๋า
+take|teɪk|เอาไป, หยิบ|🤲|Take an umbrella.|เอาร่มไปด้วย
+give|ɡɪv|ให้|🎀|Give me the pen.|ให้ปากกาฉันหน่อย
+hold|həʊld|จับ, ถือไว้|🤝|Hold my hand.|จับมือฉันไว้
+throw|θrəʊ|โยน, ขว้าง|🥏|Throw the ball.|โยนลูกบอล
+put|pʊt|วาง, ใส่|📥|Put it on the table.|วางมันบนโต๊ะ
+get|ɡet|ได้รับ, ไปเอา|📬|Get the mail.|ไปเอาจดหมาย
+keep|kiːp|เก็บไว้, รักษา|🗃️|Keep the receipt.|เก็บใบเสร็จไว้
+go|ɡəʊ|ไป|➡️|I go to work.|ฉันไปทำงาน
+come|kʌm|มา|⬅️|Come here.|มาที่นี่
+leave|liːv|ออกไป, จากไป|🚪|I leave at eight.|ฉันออกจากบ้านแปดโมง
+return|rɪˈtɜːn|กลับ, คืน|↩️|Return the book.|คืนหนังสือ
+move|muːv|เคลื่อนที่, ย้าย|🚚|Move the chair.|ย้ายเก้าอี้
+drive|draɪv|ขับ (รถ)|🚗|Dad drives to work.|พ่อขับรถไปทำงาน
+ride|raɪd|ขี่ (จักรยาน/ม้า)|🚲|I ride a bike.|ฉันขี่จักรยาน
+visit|ˈvɪzɪt|เยี่ยม, ไปเยือน|🏠|We visit Grandma.|เราไปเยี่ยมคุณยาย
+sit|sɪt|นั่ง|🪑|Sit down, please.|เชิญนั่งลง
+stand|stænd|ยืน|🧍|Stand in line.|ยืนต่อแถว
+lie|laɪ|นอนลง (อีกความหมายคือ โกหก)|🛌|Lie on the bed.|นอนลงบนเตียง
+open|ˈəʊpən|เปิด|📂|Open the window.|เปิดหน้าต่าง
+close|kləʊz|ปิด|🚪|Close the door.|ปิดประตู
+lock|lɒk|ล็อก, ใส่กุญแจ|🔒|Lock the door.|ล็อกประตู
+unlock|ʌnˈlɒk|ปลดล็อก|🔓|Unlock the gate.|ปลดล็อกประตูรั้ว
+turn on|tɜːn ɒn|เปิด (เครื่องใช้ไฟฟ้า)|💡|Turn on the light.|เปิดไฟ
+turn off|tɜːn ɒf|ปิด (เครื่องใช้ไฟฟ้า)|🔌|Turn off the TV.|ปิดทีวี
+touch|tʌtʃ|สัมผัส, แตะ|👆|Do not touch it.|อย่าแตะมัน`],
+["กริยาเกี่ยวกับการซื้อ การจ่าย และการจัดหา","Shopping & Transactions",`buy|baɪ|ซื้อ|🛍️|I buy fresh fruit.|ฉันซื้อผลไม้สด
+shop|ʃɒp|ซื้อของ, ช็อปปิ้ง|🛒|We shop on Sundays.|เราช็อปปิ้งวันอาทิตย์
+pay|peɪ|จ่ายเงิน|💳|I pay by card.|ฉันจ่ายด้วยบัตร
+order|ˈɔːdə|สั่ง (อาหาร/สินค้า)|📱|I order food online.|ฉันสั่งอาหารออนไลน์
+find|faɪnd|พบ, หา|🔍|I cannot find my keys.|ฉันหากุญแจไม่เจอ
+lose|luːz|ทำหาย, แพ้|😢|I lost my wallet.|ฉันทำกระเป๋าสตางค์หาย
+use|juːz|ใช้|🛠️|Use a spoon.|ใช้ช้อน`],
+["กริยาเกี่ยวกับการเรียน การทำงาน และการสื่อสาร","Study, Work & Communication",`study|ˈstʌdi|เรียน, ศึกษา|📚|I study English.|ฉันเรียนภาษาอังกฤษ
+learn|lɜːn|เรียนรู้|💡|Kids learn fast.|เด็กๆ เรียนรู้เร็ว
+work|wɜːk|ทำงาน|💼|I work in an office.|ฉันทำงานในออฟฟิศ
+make|meɪk|ทำ, สร้าง|🔨|Make a plan.|ทำแผน
+call|kɔːl|โทรหา, เรียก|📞|Call me later.|โทรหาฉันทีหลัง
+talk|tɔːk|พูดคุย|💬|We talk every day.|เราคุยกันทุกวัน
+listen|ˈlɪsən|ฟัง|🎧|Listen to the teacher.|ฟังครู
+read|riːd|อ่าน (อดีต: /red/)|📖|I read before bed.|ฉันอ่านหนังสือก่อนนอน
+write|raɪt|เขียน|✍️|Write your name.|เขียนชื่อของคุณ
+watch|wɒtʃ|ดู (ดูทีวี/เฝ้าดู)|📺|We watch TV at night.|เราดูทีวีตอนกลางคืน
+meet|miːt|พบ, เจอ|🤝|Let us meet at noon.|เจอกันตอนเที่ยงนะ
+help|help|ช่วยเหลือ|🛟|Can you help me?|ช่วยฉันได้ไหม
+wait|weɪt|รอ|⏳|Wait here, please.|กรุณารอที่นี่
+play|pleɪ|เล่น|🎮|Kids play outside.|เด็กๆ เล่นข้างนอก`],
+["กริยาเกี่ยวกับความคิดและการตัดสินใจ","Mental Verbs",`decide|dɪˈsaɪd|ตัดสินใจ|🪙|I decided to go.|ฉันตัดสินใจไป
+choose|tʃuːz|เลือก|👆|Choose a color.|เลือกสีสักสี
+plan|plæn|วางแผน|🗓️|We plan a trip.|เราวางแผนเที่ยว
+remember|rɪˈmembə|จำได้, จดจำ|🧠|I remember her name.|ฉันจำชื่อเธอได้
+forget|fəˈɡet|ลืม|🤦|Do not forget your keys.|อย่าลืมกุญแจ`]
+];
+const C=["#ffd6e0","#d6ecff","#d9f5d9","#fff2c2","#e6d9ff","#ffe0cc","#c9f2ee","#f3d9f5"];
+const $=id=>document.getElementById(id);
+let cur=0,voice=null;
+function pick(){const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));
+ voice=v.find(x=>/google uk english male/i.test(x.name))||v.find(x=>/daniel|alex|david|guy|ryan|fred|mark|male|james|george/i.test(x.name))||v[0]||null}
+if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
+function say(t,e){if(e)e.stopPropagation();if(!('speechSynthesis' in window))return;speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice){u.voice=voice;u.lang=voice.lang}u.rate=.85;u.pitch=.8;speechSynthesis.speak(u)}
+function rows(i){return D[i][2].split("\n").map(l=>l.split("|"))}
+function render(){
+ const r=rows(cur);$("sub").textContent=D[cur][1]+" • "+r.length+" คำ";
+ $("tabs").innerHTML=D.map((d,i)=>`<button class="tab${i==cur?' on':''}" data-i="${i}">${i+1}. ${d[0]}</button>`).join("");
+ $("grid").innerHTML=r.map((x,i)=>{const c=C[(i+cur)%C.length];return `<div class="card" data-i="${i}"><div class="in">
+ <div class="face" style="background:${c}"><button class="spk" data-s="${i}" title="ฟังเสียง">🔊</button><div class="em">${x[3]}</div><div class="w">${x[0]}</div><div class="ph">/${x[1]}/</div></div>
+ <div class="face back" style="background:${c}"><div class="th">${x[2]}</div></div></div></div>`}).join("");
+ $("tb").innerHTML=r.map((x,i)=>`<tr><td>${i+1}</td><td class="w2">${x[0]}</td><td class="p">/${x[1]}/</td><td>${x[2]}</td><td>${x[4]}</td><td>${x[5]}</td><td><button data-t="${i}" title="ฟัง">🔊</button></td></tr>`).join("");
+}
+document.addEventListener("click",e=>{
+ const t=e.target.closest(".tab");if(t){cur=+t.dataset.i;render();return}
+ const s=e.target.closest("[data-s]");if(s){say(rows(cur)[s.dataset.s][0],e);return}
+ const b=e.target.closest("[data-t]");if(b){say(rows(cur)[b.dataset.t][4]);return}
+ const c=e.target.closest(".card");if(c){c.classList.toggle("f");if(!c.classList.contains("f"))say(rows(cur)[c.dataset.i][0])}
+});
+render();
+</script></body></html>

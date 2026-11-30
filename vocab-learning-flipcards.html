@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Learning &amp; Study Actions</title>
+<link href="https://fonts.googleapis.com/css2?family=ABeeZee&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf8ff;--tx:#2b2b36;--sf:#fff;--ln:#eadff3;--ac:#b9a3e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a24;--tx:#eee9f5;--sf:#2a2634;--ln:#403a4e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Thai",system-ui,sans-serif;padding:16px}
+h1{font-family:ABeeZee,sans-serif;text-align:center;margin:8px 0 14px;font-size:1.6rem}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;justify-content:safe center;flex-wrap:wrap}
+.tab{border:0;border-radius:999px;padding:9px 16px;font:600 .85rem "Noto Sans Thai",sans-serif;cursor:pointer;background:var(--sf);color:var(--tx);box-shadow:0 3px 10px rgba(120,90,160,.15);transition:.2s}
+.tab.on{background:var(--ac);color:#2b2b36;transform:translateY(-2px)}
+.sub{text-align:center;opacity:.7;font-size:.85rem;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;max-width:1100px;margin:0 auto}
+.card{height:190px;perspective:900px;cursor:pointer}
+.in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.card.f .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;box-shadow:0 8px 20px rgba(100,80,140,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center;color:#222}
+.back{transform:rotateY(180deg)}
+.em{font-size:3.2rem;line-height:1}
+.w{font-family:ABeeZee,sans-serif;font-size:1.45rem;color:#000;margin-top:6px}
+.ph{font-family:"Times New Roman",Times,serif;font-size:.95rem}
+.th{font-size:1.4rem;font-weight:600}
+.spk{position:absolute;top:8px;right:8px;border:0;background:rgba(255,255,255,.7);border-radius:50%;width:34px;height:34px;font-size:1rem;cursor:pointer}
+.wrap{max-width:1100px;margin:28px auto 0;overflow-x:auto;border-radius:18px;box-shadow:0 6px 18px rgba(100,80,140,.15);background:var(--sf)}
+table{border-collapse:collapse;width:100%;min-width:700px;font-size:.9rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--ln);vertical-align:top}
+th{background:var(--ac);color:#2b2b36;position:sticky;top:0}
+td.w2{font-family:ABeeZee,sans-serif;font-weight:700}
+td.p{font-family:"Times New Roman",serif}
+td button{border:0;background:none;cursor:pointer;font-size:1rem}
+</style></head><body>
+<h1>🎓 Learning &amp; Study Actions</h1>
+<div class="tabs" id="tabs"></div>
+<div class="sub" id="sub"></div>
+<div class="grid" id="grid"></div>
+<div class="wrap"><table><thead><tr><th>#</th><th>Vocabulary</th><th>Phonetics</th><th>ความหมาย</th><th>Example sentence</th><th>แปลประโยค</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<script>
+const D=[
+["เรียนรู้และทำความเข้าใจ","Learning & Understanding",`learn|lɜːn|เรียนรู้|📖|I learn English daily.|ฉันเรียนภาษาอังกฤษทุกวัน
+absorb|əbˈzɔːb|ดูดซับ, ซึมซับความรู้|🧽|Kids absorb new words fast.|เด็กๆ ซึมซับคำใหม่ได้เร็ว
+comprehend|ˌkɒmprɪˈhend|เข้าใจอย่างถ่องแท้|🧠|I comprehend the lesson.|ฉันเข้าใจบทเรียนอย่างถ่องแท้
+grasp|ɡrɑːsp|เข้าใจ, คว้าไว้|🤏|She grasps the idea quickly.|เธอเข้าใจแนวคิดได้เร็ว
+master|ˈmɑːstə|เชี่ยวชาญ, เรียนรู้จนชำนาญ|🥋|He mastered the piano.|เขาเล่นเปียโนได้เชี่ยวชาญ
+familiarize|fəˈmɪliəraɪz|ทำให้คุ้นเคย|🗺️|Familiarize yourself with the rules.|ทำความคุ้นเคยกับกฎ
+immerse|ɪˈmɜːs|ดื่มด่ำ, จมจ่อมอยู่กับ|🤿|She immersed herself in study.|เธอจมจ่อมอยู่กับการเรียน
+imitate|ˈɪmɪteɪt|เลียนแบบ|🦜|Children imitate adults.|เด็กๆ เลียนแบบผู้ใหญ่`],
+["ฝึกฝนและท่องจำ","Practising & Memorising",`memorize|ˈmeməraɪz|ท่องจำ|🧩|Memorize ten words today.|ท่องจำสิบคำวันนี้
+cram|kræm|อ่านอัดก่อนสอบ, ยัดเยียด|🌙|He crams the night before.|เขาอ่านอัดคืนก่อนสอบ
+drill|drɪl|ฝึกซ้ำๆ, เจาะ|🔂|Drill the verbs daily.|ฝึกกริยาซ้ำๆ ทุกวัน
+exercise|ˈeksəsaɪz|ฝึกหัด, ออกกำลัง|🏋️|Exercise your brain.|ฝึกสมองของคุณ
+apply|əˈplaɪ|นำไปใช้, สมัคร|🛠️|Apply what you learn.|นำสิ่งที่เรียนไปใช้
+iterate|ˈɪtəreɪt|ทำซ้ำเพื่อปรับปรุง|♻️|We iterate until it works.|เราทำซ้ำจนกว่าจะได้ผล
+keep|kiːp|เก็บไว้, รักษา|🗃️|Keep your notes safe.|เก็บโน้ตของคุณไว้ให้ดี`],
+["เข้าเรียนและจดจ่อ","Attending & Focusing",`attend|əˈtend|เข้าร่วม, เข้าเรียน|🏫|I attend class every day.|ฉันเข้าเรียนทุกวัน
+enroll|ɪnˈrəʊl|ลงทะเบียนเรียน|📝|She enrolled in a course.|เธอลงทะเบียนเรียนคอร์ส
+listen|ˈlɪsən|ฟัง|👂|Listen to the teacher.|ฟังครู
+concentrate|ˈkɒnsəntreɪt|มีสมาธิ, จดจ่อ|🧘|Concentrate on the task.|มีสมาธิกับงาน
+focus|ˈfəʊkəs|โฟกัส, ให้ความสนใจ|🎯|Focus on the lesson.|ให้ความสนใจกับบทเรียน`],
+["วิเคราะห์และสังเกต","Analysing & Observing",`analyze|ˈænəlaɪz|วิเคราะห์|🔬|We analyze the data.|เราวิเคราะห์ข้อมูล
+calculate|ˈkælkjəleɪt|คำนวณ|🧮|Calculate the average.|คำนวณค่าเฉลี่ย
+compute|kəmˈpjuːt|คำนวณ, ประมวลผล|💻|Computers compute fast.|คอมพิวเตอร์ประมวลผลได้เร็ว
+compare|kəmˈpeə|เปรียบเทียบ|🆚|Compare the two texts.|เปรียบเทียบสองข้อความ
+classify|ˈklæsɪfaɪ|จัดประเภท|🗂️|Classify the animals.|จัดประเภทสัตว์
+distinguish|dɪˈstɪŋɡwɪʃ|แยกแยะ|👁️|Distinguish fact from opinion.|แยกแยะข้อเท็จจริงจากความเห็น
+discern|dɪˈsɜːn|จำแนก, มองเห็นความแตกต่าง|👓|I can discern a faint sound.|ฉันแยกแยะเสียงแผ่วๆ ได้
+detect|dɪˈtekt|ตรวจพบ|📡|Sensors detect motion.|เซนเซอร์ตรวจพบการเคลื่อนไหว
+diagnose|ˌdaɪəɡˈnəʊz|วินิจฉัย|🩺|Doctors diagnose illness.|แพทย์วินิจฉัยโรค
+evaluate|ɪˈvæljueɪt|ประเมินค่า|⭐|Teachers evaluate essays.|ครูประเมินเรียงความ
+examine|ɪɡˈzæmɪn|ตรวจสอบ, พิจารณาละเอียด|🔍|He examines the sample.|เขาตรวจตัวอย่างอย่างละเอียด
+inspect|ɪnˈspekt|ตรวจตรา|🧐|Inspect the equipment.|ตรวจตราอุปกรณ์
+interpret|ɪnˈtɜːprɪt|ตีความ|💭|Interpret the poem.|ตีความบทกวี
+identify|aɪˈdentɪfaɪ|ระบุ, ชี้ชัด|🪪|Identify the main idea.|ระบุใจความสำคัญ
+observe|əbˈzɜːv|สังเกต|🔭|Observe the experiment.|สังเกตการทดลอง
+monitor|ˈmɒnɪtə|ติดตามตรวจสอบ|🖥️|Monitor your progress.|ติดตามความก้าวหน้าของคุณ
+locate|ləʊˈkeɪt|ระบุตำแหน่ง, หาที่ตั้ง|📍|Locate Thailand on the map.|หาตำแหน่งประเทศไทยบนแผนที่
+determine|dɪˈtɜːmɪn|กำหนด, ตัดสินให้แน่ชัด|📌|Tests determine the cause.|การทดสอบกำหนดสาเหตุได้`],
+["สรุปและคาดการณ์","Concluding & Predicting",`conclude|kənˈkluːd|สรุป|🏁|We conclude the lesson.|เราสรุปบทเรียน
+deduce|dɪˈdjuːs|อนุมาน|🕵️|He deduced the answer.|เขาอนุมานคำตอบได้
+derive|dɪˈraɪv|สืบเนื่องมาจาก, ได้มาจาก|🌿|Many words derive from Latin.|คำหลายคำมาจากภาษาละติน
+extrapolate|ɪkˈstræpəleɪt|คาดการณ์จากข้อมูลที่มี|📈|Extrapolate from the data.|คาดการณ์จากข้อมูลที่มี
+generalize|ˈdʒenrəlaɪz|สรุปเหมารวม, ขยายความเป็นหลักทั่วไป|🌐|Do not generalize too fast.|อย่าสรุปเหมารวมเร็วเกินไป
+contemplate|ˈkɒntəmpleɪt|ใคร่ครวญ|🤔|She contemplates her goals.|เธอใคร่ครวญเป้าหมาย
+guess|ɡes|เดา|🎲|Guess the meaning.|เดาความหมาย
+expect|ɪkˈspekt|คาดหวัง, คาดว่า|⏳|I expect a good score.|ฉันคาดหวังคะแนนดีๆ`],
+["ค้นคว้าและสำรวจ","Research & Discovery",`investigate|ɪnˈvestɪɡeɪt|สืบสวน, ศึกษาอย่างลึก|🕵️|We investigate the cause.|เราศึกษาสาเหตุอย่างลึก
+explore|ɪkˈsplɔː|สำรวจ|🧭|Let us explore the topic.|มาสำรวจหัวข้อนี้กัน
+experiment|ɪkˈsperɪment|ทดลอง|🧪|Students experiment in class.|นักเรียนทดลองในห้อง
+enquire|ɪnˈkwaɪə|สอบถาม (สะกดแบบ UK)|❓|I enquired about the course.|ฉันสอบถามเรื่องคอร์ส
+inquire|ɪnˈkwaɪə|สอบถาม, สืบถาม|🙋|Inquire at the office.|สอบถามที่สำนักงาน
+interview|ˈɪntəvjuː|สัมภาษณ์|🎤|She interviews experts.|เธอสัมภาษณ์ผู้เชี่ยวชาญ
+gather|ˈɡæðə|รวบรวม|🧺|Gather the facts first.|รวบรวมข้อเท็จจริงก่อน
+collect|kəˈlekt|เก็บรวบรวม|🪣|Collect the samples.|เก็บรวบรวมตัวอย่าง
+compile|kəmˈpaɪl|เรียบเรียงรวม, รวบรวมจัดทำ|📚|He compiled a word list.|เขารวบรวมรายการคำศัพท์
+extract|ɪkˈstrækt|สกัด, ดึงออกมา|⚗️|Extract the key points.|ดึงประเด็นสำคัญออกมา
+discover|dɪˈskʌvə|ค้นพบ|💡|She discovered a new method.|เธอค้นพบวิธีใหม่
+brainstorm|ˈbreɪnstɔːm|ระดมความคิด|⛈️|Let us brainstorm ideas.|มาระดมความคิดกัน`],
+["สร้างสรรค์และพัฒนาแนวคิด","Developing Ideas",`conceptualize|kənˈseptʃuəlaɪz|สร้างแนวคิด|💭|She conceptualized a project.|เธอสร้างแนวคิดโครงงาน
+formulate|ˈfɔːmjəleɪt|กำหนดสูตร, วางหลักการ|🧬|Formulate a clear question.|ตั้งคำถามให้ชัดเจน
+design|dɪˈzaɪn|ออกแบบ|📐|Design an experiment.|ออกแบบการทดลอง
+develop|dɪˈveləp|พัฒนา|🌱|Develop your skills.|พัฒนาทักษะของคุณ
+model|ˈmɒdəl|สร้างแบบจำลอง, เป็นแบบอย่าง|🧩|Teachers model good habits.|ครูเป็นแบบอย่างนิสัยที่ดี
+improve|ɪmˈpruːv|ปรับปรุง, ทำให้ดีขึ้น|📈|I want to improve my grammar.|ฉันอยากพัฒนาไวยากรณ์
+expand|ɪkˈspænd|ขยาย, ขยายความ|↔️|Expand your vocabulary.|ขยายคลังคำศัพท์ของคุณ
+overcome|ˌəʊvəˈkʌm|เอาชนะ, ฝ่าฟัน|🏔️|He overcame his fear.|เขาเอาชนะความกลัว`],
+["อธิบายและนำเสนอ","Explaining & Presenting",`explain|ɪkˈspleɪn|อธิบาย|👩‍🏫|Explain it simply.|อธิบายให้ง่ายๆ
+clarify|ˈklærɪfaɪ|ทำให้กระจ่าง|🔆|Please clarify your point.|กรุณาทำให้ประเด็นกระจ่าง
+elucidate|ɪˈluːsɪdeɪt|อธิบายให้กระจ่างชัด (ทางการ)|🕯️|He elucidated the theory.|เขาอธิบายทฤษฎีให้กระจ่างชัด
+define|dɪˈfaɪn|นิยาม|📘|Define the term.|นิยามคำนี้
+demonstrate|ˈdemənstreɪt|สาธิต, แสดงให้เห็น|🧑‍🔬|She demonstrates the method.|เธอสาธิตวิธีการ
+illustrate|ˈɪləstreɪt|อธิบายด้วยตัวอย่าง, วาดภาพประกอบ|🖼️|Illustrate with an example.|อธิบายด้วยตัวอย่าง
+highlight|ˈhaɪlaɪt|เน้น, ไฮไลต์|🖍️|Highlight the key words.|ไฮไลต์คำสำคัญ
+emphasize|ˈemfəsaɪz|เน้นย้ำ|❗|Teachers emphasize practice.|ครูเน้นย้ำเรื่องการฝึก
+exhibit|ɪɡˈzɪbɪt|จัดแสดง, แสดงออก|🏛️|Students exhibit their work.|นักเรียนจัดแสดงผลงาน
+express|ɪkˈspres|แสดงออก, ถ่ายทอด|😊|Express your opinion.|แสดงความคิดเห็นของคุณ
+communicate|kəˈmjuːnɪkeɪt|สื่อสาร|💬|Learn to communicate well.|เรียนรู้ที่จะสื่อสารให้ดี
+outline|ˈaʊtlaɪn|ร่างโครงเรื่อง, สรุปประเด็นหลัก|🗒️|Outline your essay first.|ร่างโครงเรียงความก่อน`],
+["เขียนและบันทึก","Writing & Recording",`cite|saɪt|อ้างอิง|🔗|Cite your sources.|อ้างอิงแหล่งที่มาของคุณ
+document|ˈdɒkjʊment|บันทึกเป็นเอกสาร|📄|Document every step.|บันทึกทุกขั้นตอนเป็นเอกสาร
+note|nəʊt|จดบันทึก, สังเกต|📒|Note the main points.|จดประเด็นหลัก
+jot|dʒɒt|จดย่อๆ|✏️|Jot down a few words.|จดคำสั้นๆ ไว้
+edit|ˈedɪt|แก้ไข, ตัดต่อ|🖊️|Edit your essay.|แก้ไขเรียงความของคุณ
+essay|eˈseɪ|พยายาม, ลองทำ|🎓|He essayed a difficult task.|เขาลองทำงานที่ยาก
+critique|krɪˈtiːk|วิจารณ์|📝|Critique the article.|วิจารณ์บทความ`],
+["อภิปรายและร่วมมือ","Discussion & Collaboration",`discuss|dɪˈskʌs|อภิปราย, พูดคุย|🗣️|We discuss the topic.|เราพูดคุยเรื่องหัวข้อ
+debate|dɪˈbeɪt|โต้วาที, ถกเถียง|🎙️|Students debate daily.|นักเรียนโต้วาทีทุกวัน
+exchange|ɪksˈtʃeɪndʒ|แลกเปลี่ยน|🔄|Exchange ideas freely.|แลกเปลี่ยนความคิดได้อย่างอิสระ
+collaborate|kəˈlæbəreɪt|ร่วมมือกัน|🤝|They collaborate on projects.|พวกเขาทำโครงงานร่วมกัน
+consult|kənˈsʌlt|ปรึกษา|👨‍🏫|Consult your tutor.|ปรึกษาติวเตอร์ของคุณ
+lecture|ˈlektʃə|บรรยาย|🎓|The professor lectures today.|ศาสตราจารย์บรรยายวันนี้`],
+["สอนและให้คำแนะนำ","Teaching & Mentoring",`educate|ˈedʒʊkeɪt|ให้การศึกษา|🏫|Schools educate children.|โรงเรียนให้การศึกษาเด็กๆ
+coach|kəʊtʃ|ฝึกสอน, โค้ช|📣|He coaches the team.|เขาฝึกสอนทีม
+mentor|ˈmentɔː|เป็นที่ปรึกษา, ดูแลแนะแนว|🧑‍🏫|She mentors young staff.|เธอดูแลแนะแนวพนักงานใหม่
+motivate|ˈməʊtɪveɪt|กระตุ้นแรงจูงใจ|🔥|Praise motivates students.|คำชมกระตุ้นแรงจูงใจนักเรียน
+inspire|ɪnˈspaɪə|สร้างแรงบันดาลใจ|🌠|Teachers inspire us.|ครูสร้างแรงบันดาลใจให้เรา
+certify|ˈsɜːtɪfaɪ|รับรอง, ออกใบรับรอง|📜|They certify the course.|พวกเขารับรองหลักสูตร`],
+["อื่นๆ","Others",`cuddle|ˈkʌdəl|กอด|🧸|The child cuddles a toy.|เด็กน้อยกอดตุ๊กตา
+hypothesis|haɪˈpɒθəsɪs|สมมติฐาน (คำนามพหูพจน์: hypotheses)|🔬|Test your hypothesis.|ทดสอบสมมติฐานของคุณ`]
+];
+const C=["#ffd6e0","#d6ecff","#d9f5d9","#fff2c2","#e6d9ff","#ffe0cc","#c9f2ee","#f3d9f5"];
+const $=id=>document.getElementById(id);
+let cur=0,voice=null;
+function pick(){const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));
+ voice=v.find(x=>/google uk english male/i.test(x.name))||v.find(x=>/daniel|alex|david|guy|ryan|fred|mark|male|james|george/i.test(x.name))||v[0]||null}
+if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
+function say(t,e){if(e)e.stopPropagation();if(!('speechSynthesis' in window))return;speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice){u.voice=voice;u.lang=voice.lang}u.rate=.85;u.pitch=.8;speechSynthesis.speak(u)}
+function rows(i){return D[i][2].split("\n").map(l=>l.split("|"))}
+function render(){
+ const r=rows(cur);$("sub").textContent=D[cur][1]+" • "+r.length+" คำ";
+ $("tabs").innerHTML=D.map((d,i)=>`<button class="tab${i==cur?' on':''}" data-i="${i}">${i+1}. ${d[0]}</button>`).join("");
+ $("grid").innerHTML=r.map((x,i)=>{const c=C[(i+cur)%C.length];return `<div class="card" data-i="${i}"><div class="in">
+ <div class="face" style="background:${c}"><button class="spk" data-s="${i}" title="ฟังเสียง">🔊</button><div class="em">${x[3]}</div><div class="w">${x[0]}</div><div class="ph">/${x[1]}/</div></div>
+ <div class="face back" style="background:${c}"><div class="th">${x[2]}</div></div></div></div>`}).join("");
+ $("tb").innerHTML=r.map((x,i)=>`<tr><td>${i+1}</td><td class="w2">${x[0]}</td><td class="p">/${x[1]}/</td><td>${x[2]}</td><td>${x[4]}</td><td>${x[5]}</td><td><button data-t="${i}" title="ฟัง">🔊</button></td></tr>`).join("");
+}
+document.addEventListener("click",e=>{
+ const t=e.target.closest(".tab");if(t){cur=+t.dataset.i;render();return}
+ const s=e.target.closest("[data-s]");if(s){say(rows(cur)[s.dataset.s][0],e);return}
+ const b=e.target.closest("[data-t]");if(b){say(rows(cur)[b.dataset.t][4]);return}
+ const c=e.target.closest(".card");if(c){c.classList.toggle("f");if(!c.classList.contains("f"))say(rows(cur)[c.dataset.i][0])}
+});
+render();
+</script></body></html>

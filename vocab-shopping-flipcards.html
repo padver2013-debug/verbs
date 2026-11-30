@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shopping Actions</title>
+<link href="https://fonts.googleapis.com/css2?family=ABeeZee&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf8ff;--tx:#2b2b36;--sf:#fff;--ln:#eadff3;--ac:#b9a3e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a24;--tx:#eee9f5;--sf:#2a2634;--ln:#403a4e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Thai",system-ui,sans-serif;padding:16px}
+h1{font-family:ABeeZee,sans-serif;text-align:center;margin:8px 0 14px;font-size:1.6rem}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;justify-content:safe center;flex-wrap:wrap}
+.tab{border:0;border-radius:999px;padding:9px 16px;font:600 .85rem "Noto Sans Thai",sans-serif;cursor:pointer;background:var(--sf);color:var(--tx);box-shadow:0 3px 10px rgba(120,90,160,.15);transition:.2s}
+.tab.on{background:var(--ac);color:#2b2b36;transform:translateY(-2px)}
+.sub{text-align:center;opacity:.7;font-size:.85rem;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;max-width:1100px;margin:0 auto}
+.card{height:190px;perspective:900px;cursor:pointer}
+.in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.card.f .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;box-shadow:0 8px 20px rgba(100,80,140,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center;color:#222}
+.back{transform:rotateY(180deg)}
+.em{font-size:3.2rem;line-height:1}
+.w{font-family:ABeeZee,sans-serif;font-size:1.45rem;color:#000;margin-top:6px}
+.ph{font-family:"Times New Roman",Times,serif;font-size:.95rem}
+.th{font-size:1.4rem;font-weight:600}
+.spk{position:absolute;top:8px;right:8px;border:0;background:rgba(255,255,255,.7);border-radius:50%;width:34px;height:34px;font-size:1rem;cursor:pointer}
+.wrap{max-width:1100px;margin:28px auto 0;overflow-x:auto;border-radius:18px;box-shadow:0 6px 18px rgba(100,80,140,.15);background:var(--sf)}
+table{border-collapse:collapse;width:100%;min-width:700px;font-size:.9rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--ln);vertical-align:top}
+th{background:var(--ac);color:#2b2b36;position:sticky;top:0}
+td.w2{font-family:ABeeZee,sans-serif;font-weight:700}
+td.p{font-family:"Times New Roman",serif}
+td button{border:0;background:none;cursor:pointer;font-size:1rem}
+</style></head><body>
+<h1>🛒 Shopping Actions</h1>
+<div class="tabs" id="tabs"></div>
+<div class="sub" id="sub"></div>
+<div class="grid" id="grid"></div>
+<div class="wrap"><table><thead><tr><th>#</th><th>Vocabulary</th><th>Phonetics</th><th>ความหมาย</th><th>Example sentence</th><th>แปลประโยค</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<script>
+const D=[
+["เดินดูและค้นหา","Browsing & Searching",`browse|braʊz|เดินดูของ, เรียกดู|🛍️|We browse the shops.|เราเดินดูของในร้าน
+window-shop|ˈwɪndəʊ ʃɒp|เดินดูของหน้าร้านโดยไม่ซื้อ|🪟|She likes to window-shop.|เธอชอบเดินดูของหน้าร้าน
+shop|ʃɒp|ซื้อของ, ช็อปปิ้ง|🛒|I shop on weekends.|ฉันช็อปปิ้งวันหยุด
+visit|ˈvɪzɪt|ไปเยือน, ไปที่ร้าน|🏬|Visit our new store.|แวะมาที่ร้านใหม่ของเรา
+walk|wɔːk|เดิน|🚶|We walk around the mall.|เราเดินรอบห้าง
+wander|ˈwɒndə|เดินเตร็ดเตร่|🧭|He wanders through the market.|เขาเดินเตร็ดเตร่ในตลาด
+stroll|strəʊl|เดินเล่น|🌳|They stroll along the street.|พวกเขาเดินเล่นตามถนน
+look|lʊk|มอง, ดู|👀|Look at this dress.|ดูชุดนี้สิ
+view|vjuː|ชม, ดู|🖼️|View the full range.|ชมสินค้าทั้งหมด
+watch|wɒtʃ|ดู, เฝ้าดู|⌚|Watch the price drop.|เฝ้าดูราคาลดลง
+spot|spɒt|สังเกตเห็น|📍|I spotted a sale sign.|ฉันเห็นป้ายลดราคา
+skim|skɪm|กวาดตาอ่านผ่านๆ|📄|Skim the product list.|กวาดตาดูรายการสินค้า
+survey|səˈveɪ|สำรวจ|🗺️|They survey the stalls.|พวกเขาสำรวจแผงขายของ
+search|sɜːtʃ|ค้นหา|🔍|Search for shoes online.|ค้นหารองเท้าออนไลน์
+locate|ləʊˈkeɪt|ระบุตำแหน่ง, หาที่ตั้ง|📌|Locate the nearest store.|หาร้านที่ใกล้ที่สุด
+find|faɪnd|พบ, หา|🎁|I found a good deal.|ฉันพบข้อเสนอดีๆ
+navigate|ˈnævɪɡeɪt|นำทาง, หาเส้นทาง|🧭|Navigate the website easily.|ใช้เว็บไซต์ได้ง่ายๆ
+filter|ˈfɪltə|กรอง|🧪|Filter by price.|กรองตามราคา
+sort|sɔːt|คัดแยก, เรียงลำดับ|📶|Sort by popularity.|เรียงตามความนิยม`],
+["ตรวจดู ลอง และเปรียบเทียบ","Examining & Trying",`inspect|ɪnˈspekt|ตรวจดูอย่างละเอียด|🔍|Inspect the fruit.|ตรวจดูผลไม้อย่างละเอียด
+scrutinise|ˈskruːtɪnaɪz|พิจารณาอย่างถี่ถ้วน|🧐|She scrutinised the label.|เธอพิจารณาฉลากอย่างถี่ถ้วน
+touch|tʌtʃ|สัมผัส|👆|Touch the fabric.|ลองสัมผัสผ้า
+squeeze|skwiːz|บีบ (เช่น ลองบีบผลไม้)|🍊|Squeeze the peach gently.|บีบลูกพีชเบาๆ
+sniff|snɪf|ดมกลิ่น|👃|Sniff the perfume.|ดมน้ำหอม
+taste|teɪst|ชิม|😋|Taste the cheese.|ชิมชีส
+sample|ˈsɑːmpəl|ชิมตัวอย่าง, ลองดู|🍡|Sample the snacks.|ลองชิมขนมตัวอย่าง
+test|test|ทดสอบ|🧪|Test the speaker.|ทดสอบลำโพง
+try|traɪ|ลอง|🙌|Try this color.|ลองสีนี้
+try on|traɪ ɒn|ลองสวม|👗|Try on the jacket.|ลองสวมแจ็กเก็ต
+wear|weə|สวมใส่|👟|Wear them for a minute.|ลองสวมสักครู่
+fit|fɪt|พอดีตัว|👖|These jeans fit well.|กางเกงยีนส์ตัวนี้พอดีตัว
+size|saɪz|ดูขนาด, จัดตามขนาด|📏|Size the shoes first.|ดูขนาดรองเท้าก่อน
+measure|ˈmeʒə|วัด|📐|Measure the sofa.|วัดขนาดโซฟา
+weigh|weɪ|ชั่งน้ำหนัก|⚖️|Weigh the apples.|ชั่งแอปเปิล
+use|juːz|ใช้|🖱️|Use the demo model.|ลองใช้เครื่องตัวอย่าง
+compare|kəmˈpeə|เปรียบเทียบ|🆚|Compare the prices.|เปรียบเทียบราคา
+match|mætʃ|จับคู่, เข้ากัน|🧣|The scarf matches the coat.|ผ้าพันคอเข้ากับเสื้อโค้ท
+evaluate|ɪˈvæljueɪt|ประเมินค่า|⭐|Evaluate the quality.|ประเมินคุณภาพ
+value|ˈvæljuː|ให้คุณค่า, ประเมินราคา|💎|They value the watch highly.|พวกเขาประเมินนาฬิกาเรือนนี้สูง
+study|ˈstʌdi|ศึกษา|📖|Study the reviews.|ศึกษารีวิว
+enquire|ɪnˈkwaɪə|สอบถาม|❓|Enquire at the desk.|สอบถามที่เคาน์เตอร์
+query|ˈkwɪəri|สอบถาม, ตั้งข้อสงสัย|🙋|I query the price.|ฉันสอบถามเรื่องราคา`],
+["เลือกและอยากได้","Choosing & Wanting",`choose|tʃuːz|เลือก|👆|Choose a color.|เลือกสีสักสี
+select|sɪˈlekt|คัดเลือก|☑️|Select your size.|เลือกไซซ์ของคุณ
+decide|dɪˈsaɪd|ตัดสินใจ|🪙|I decided to buy it.|ฉันตัดสินใจซื้อมัน
+pick|pɪk|หยิบ, เลือก|🍎|Pick the ripe ones.|เลือกลูกที่สุก
+take|teɪk|เอา, หยิบไป|🤲|I will take this one.|ฉันเอาอันนี้
+grab|ɡræb|คว้า, ฉวย|🫳|Grab a basket.|หยิบตะกร้า
+snap up|snæp ʌp|รีบคว้าไว้ (ของลดราคา)|⚡|Snap up the bargain.|รีบคว้าของลดราคา
+gather|ˈɡæðə|รวบรวม|🧺|Gather your items.|รวบรวมของของคุณ
+like|laɪk|ชอบ|👍|I like this bag.|ฉันชอบกระเป๋าใบนี้
+want|wɒnt|ต้องการ|🙏|I want a new phone.|ฉันต้องการโทรศัพท์เครื่องใหม่
+wish|wɪʃ|ปรารถนา|🌠|I wish I could buy it.|ฉันอยากซื้อมันได้
+tempt|tempt|ล่อใจ, ยั่วให้อยากได้|😈|The cake tempts me.|เค้กนั้นยั่วให้ฉันอยากกิน
+tick|tɪk|ติ๊กเลือก|✅|Tick the items you want.|ติ๊กเลือกสิ่งที่ต้องการ
+tag|tæɡ|ติดป้าย, แท็ก|🏷️|Tag the sale items.|ติดป้ายสินค้าลดราคา
+mark|mɑːk|ทำเครื่องหมาย|🖍️|Mark your favorites.|ทำเครื่องหมายรายการโปรด`],
+["ซื้อ สั่ง ยืม และเช่า","Buying, Ordering & Borrowing",`buy|baɪ|ซื้อ|🛍️|I buy fresh fruit.|ฉันซื้อผลไม้สด
+purchase|ˈpɜːtʃəs|ซื้อ (ทางการ)|🧾|He purchased a car.|เขาซื้อรถยนต์
+obtain|əbˈteɪn|ได้มา|📦|Obtain a free sample.|รับตัวอย่างฟรี
+procure|prəˈkjʊə|จัดหามา|🏭|They procure supplies.|พวกเขาจัดหาวัสดุ
+order|ˈɔːdə|สั่งซื้อ|📱|I order food online.|ฉันสั่งอาหารออนไลน์
+pre-order|ˌpriːˈɔːdə|สั่งซื้อล่วงหน้า|🗓️|Pre-order the new game.|สั่งเกมใหม่ล่วงหน้า
+re-order|ˌriːˈɔːdə|สั่งซื้อซ้ำ|🔁|Re-order the same item.|สั่งสินค้าเดิมซ้ำ
+place|pleɪs|ส่งคำสั่งซื้อ (place an order)|📝|Place an order today.|สั่งซื้อวันนี้
+specify|ˈspesɪfaɪ|ระบุรายละเอียด|🔤|Specify the size and color.|ระบุไซซ์และสี
+cart|kɑːt|ใส่ตะกร้า|🛒|Cart the shoes first.|ใส่รองเท้าลงตะกร้าก่อน
+bid|bɪd|ประมูล|🔨|He bid fifty dollars.|เขาประมูลห้าสิบดอลลาร์
+outbid|ˌaʊtˈbɪd|ประมูลสู้ราคาสูงกว่า|📈|She outbid everyone.|เธอประมูลสู้ทุกคนได้
+win|wɪn|ชนะ (ประมูล/รางวัล)|🏆|I won the auction.|ฉันชนะการประมูล
+claim|kleɪm|เรียกร้อง, รับสิทธิ์|🎟️|Claim your free gift.|รับของขวัญฟรีของคุณ
+reclaim|rɪˈkleɪm|ขอคืน, เรียกคืน|💵|Reclaim the tax.|ขอคืนภาษี
+redeem|rɪˈdiːm|แลกคูปองหรือแต้ม|🎫|Redeem your points.|แลกแต้มของคุณ
+receive|rɪˈsiːv|ได้รับ|📬|I received the parcel.|ฉันได้รับพัสดุ
+borrow|ˈbɒrəʊ|ยืม|🤲|Can I borrow your bag?|ขอยืมกระเป๋าได้ไหม
+lend|lend|ให้ยืม|🤝|I lend him money.|ฉันให้เขายืมเงิน
+lease|liːs|เช่า (ระยะยาว), ให้เช่า|🔑|They lease a shop.|พวกเขาเช่าร้าน`],
+["จ่ายเงินและการเงิน","Paying & Money",`pay|peɪ|จ่ายเงิน|💳|I pay by card.|ฉันจ่ายด้วยบัตร
+overpay|ˌəʊvəˈpeɪ|จ่ายเกิน|💸|Do not overpay for it.|อย่าจ่ายแพงเกินไป
+charge|tʃɑːdʒ|เรียกเก็บเงิน, ชาร์จบัตร|🧾|They charge ten dollars.|พวกเขาเรียกเก็บสิบดอลลาร์
+overcharge|ˌəʊvəˈtʃɑːdʒ|เก็บเงินแพงเกินจริง|😠|The shop overcharged me.|ร้านเก็บเงินฉันแพงเกินจริง
+cash|kæʃ|แลกเป็นเงินสด|💵|Cash the check.|เอาเช็คไปแลกเป็นเงินสด
+credit|ˈkredɪt|เครดิต, ลงบัญชีเข้า|🏦|They credited my account.|พวกเขาโอนเงินเข้าบัญชีฉัน
+withdraw|wɪðˈdrɔː|ถอนเงิน|🏧|I withdraw cash.|ฉันถอนเงินสด
+transfer|trænsˈfɜː|โอนเงิน|📲|Transfer the money.|โอนเงิน
+settle|ˈsetəl|ชำระ, จ่ายให้เรียบร้อย|✅|Settle the bill.|ชำระบิล
+split|splɪt|แบ่ง (จ่ายคนละครึ่ง)|🍕|Let us split the bill.|มาหารบิลกัน
+tip|tɪp|ให้ทิป|🙏|We tip the waiter.|เราให้ทิปพนักงานเสิร์ฟ
+total|ˈtəʊtəl|รวมยอด|🧮|Total the items.|รวมยอดสินค้า
+price|praɪs|กำหนดราคา|🏷️|They price it fairly.|พวกเขากำหนดราคาอย่างยุติธรรม
+quote|kwəʊt|เสนอราคา|💬|Quote me a price.|เสนอราคาให้ฉันหน่อย
+invoice|ˈɪnvɔɪs|ออกใบแจ้งหนี้|📄|Invoice the client.|ออกใบแจ้งหนี้ให้ลูกค้า
+spend|spend|ใช้จ่าย|💰|We spend too much.|เราใช้จ่ายมากเกินไป
+splurge|splɜːdʒ|ใช้เงินฟุ่มเฟือย|🛍️|She splurged on shoes.|เธอใช้เงินฟุ่มเฟือยซื้อรองเท้า
+save|seɪv|ประหยัด, เก็บออม|🐷|I save every month.|ฉันเก็บออมทุกเดือน
+budget|ˈbʌdʒɪt|วางงบประมาณ|📊|Budget your spending.|วางงบการใช้จ่าย
+finance|ˈfaɪnæns|ให้เงินทุน, ผ่อนชำระ|🚗|They finance the car.|พวกเขาผ่อนรถ
+invest|ɪnˈvest|ลงทุน|📈|He invests in stocks.|เขาลงทุนในหุ้น
+mortgage|ˈmɔːɡɪdʒ|จำนอง|🏠|They mortgage the house.|พวกเขาจำนองบ้าน
+pledge|pledʒ|สัญญาว่าจะให้, จำนำ|🤞|He pledged a donation.|เขาสัญญาว่าจะบริจาค
+reimburse|ˌriːɪmˈbɜːs|จ่ายคืน, ชดใช้|💵|The firm reimbursed me.|บริษัทจ่ายเงินคืนให้ฉัน
+rebate|ˈriːbeɪt|คืนเงินส่วนลด (กริยา: /rɪˈbeɪt/)|🎁|They rebate five percent.|พวกเขาคืนเงินส่วนลดห้าเปอร์เซ็นต์
+earn|ɜːn|หาเงิน, ได้รับ (แต้ม/รายได้)|💼|You earn points.|คุณได้รับแต้ม
+lose|luːz|สูญเสีย, ทำหาย|😢|I lost my wallet.|ฉันทำกระเป๋าสตางค์หาย
+waste|weɪst|สิ้นเปลือง|🗑️|Do not waste money.|อย่าสิ้นเปลืองเงิน
+swap|swɒp|สลับ, แลกเปลี่ยน|🔄|Let us swap books.|มาแลกหนังสือกัน
+trade|treɪd|ค้าขาย, แลกเปลี่ยน|🏪|They trade old phones.|พวกเขารับแลกโทรศัพท์เก่า
+consume|kənˈsjuːm|บริโภค, ใช้ไป|🍽️|We consume less now.|ตอนนี้เราบริโภคน้อยลง`],
+["ต่อรองและส่วนลด","Bargaining & Discounts",`bargain|ˈbɑːɡɪn|ต่อรองราคา|🛍️|Tourists bargain at markets.|นักท่องเที่ยวต่อราคาที่ตลาด
+haggle|ˈhæɡəl|ต่อราคาตื๊อ, เกลี้ยกล่อม|😅|He haggled over the price.|เขาต่อราคาตื๊อ
+negotiate|nɪˈɡəʊʃieɪt|เจรจาต่อรอง|🤝|We negotiate a deal.|เราเจรจาต่อรองข้อตกลง
+offer|ˈɒfə|เสนอ|💬|I offer fifty dollars.|ฉันเสนอห้าสิบดอลลาร์
+propose|prəˈpəʊz|เสนอ|📨|I propose a lower price.|ฉันเสนอราคาที่ต่ำลง
+demand|dɪˈmɑːnd|เรียกร้อง|📢|They demand a refund.|พวกเขาเรียกร้องเงินคืน
+discount|ˈdɪskaʊnt|ลดราคา|🏷️|They discount old stock.|พวกเขาลดราคาสินค้าเก่า
+lower|ˈləʊə|ลดลง|⬇️|Lower the price a little.|ลดราคาลงนิดหน่อย
+reduce|rɪˈdjuːs|ลดราคา|📉|They reduced the price.|พวกเขาลดราคา
+slash|slæʃ|ลดราคาอย่างหนัก|🔪|They slashed prices by half.|พวกเขาลดราคาลงครึ่งหนึ่ง
+sweeten|ˈswiːtən|เพิ่มข้อเสนอให้น่าสนใจ|🍬|They sweetened the deal.|พวกเขาเพิ่มข้อเสนอให้น่าสนใจ`],
+["ขายและจัดหา","Selling & Supplying",`sell|sel|ขาย|🏪|They sell fresh fish.|พวกเขาขายปลาสด
+retail|ˈriːteɪl|ขายปลีก|🛒|Shops retail clothes.|ร้านค้าขายปลีกเสื้อผ้า
+market|ˈmɑːkɪt|ทำการตลาด|📣|We market the product.|เราทำการตลาดสินค้า
+promote|prəˈməʊt|โปรโมต, ส่งเสริมการขาย|🌟|They promote the sale.|พวกเขาโปรโมตงานลดราคา
+patronize|ˈpætrənaɪz|อุดหนุนร้าน (UK มักสะกด patronise)|🤗|We patronize local shops.|เราอุดหนุนร้านค้าในท้องถิ่น
+serve|sɜːv|ให้บริการ, เสิร์ฟ|🙋|Staff serve customers.|พนักงานให้บริการลูกค้า
+supply|səˈplaɪ|จัดหา, จัดส่งสินค้า|🚚|They supply fresh milk.|พวกเขาจัดส่งนมสด
+stock|stɒk|มีสินค้าไว้ขาย|📦|We stock many brands.|เรามีสินค้าหลายยี่ห้อ
+re-stock|ˌriːˈstɒk|เติมสินค้าใหม่|🔄|Re-stock the shelves.|เติมสินค้าบนชั้น
+show|ʃəʊ|แสดงสินค้า|🖼️|Show me that bag.|ให้ฉันดูกระเป๋าใบนั้น
+welcome|ˈwelkəm|ต้อนรับ|👋|We welcome new customers.|เราต้อนรับลูกค้าใหม่
+treat|triːt|เลี้ยง, ปฏิบัติต่อ|🎁|They treat us well.|พวกเขาปฏิบัติต่อเราดี
+gift|ɡɪft|มอบเป็นของขวัญ|🎀|They gift a free bag.|พวกเขามอบกระเป๋าฟรีเป็นของขวัญ
+monopolize|məˈnɒpəlaɪz|ผูกขาด|🏢|One firm monopolizes the market.|บริษัทหนึ่งผูกขาดตลาด
+outsource|ˈaʊtsɔːs|จ้างภายนอก|🌍|They outsource delivery.|พวกเขาจ้างภายนอกส่งของ`],
+["บรรจุ จัดส่ง และรับของ","Packing & Delivering",`pack|pæk|บรรจุ, จัดกระเป๋า|🎒|Pack the goods.|บรรจุสินค้า
+package|ˈpækɪdʒ|บรรจุหีบห่อ|📦|Package the gift.|ห่อของขวัญ
+wrap|ræp|ห่อ|🎁|Wrap it nicely.|ห่ออย่างสวยงาม
+unwrap|ʌnˈræp|แกะห่อ|🎀|Unwrap the present.|แกะห่อของขวัญ
+unpack|ʌnˈpæk|แกะของออก|🧳|Unpack the box.|แกะกล่องออก
+unload|ʌnˈləʊd|นำของลง|🚛|Unload the truck.|ขนของลงจากรถ
+seal|siːl|ผนึก|🔏|Seal the box.|ผนึกกล่อง
+stack|stæk|ซ้อนกัน, จัดเรียงเป็นกอง|📚|Stack the boxes.|ซ้อนกล่อง
+stamp|stæmp|ประทับตรา|🔖|Stamp the parcel.|ประทับตราพัสดุ
+store|stɔː|เก็บ|🏬|Store it in a cool place.|เก็บไว้ในที่เย็น
+tidy|ˈtaɪdi|จัดให้เป็นระเบียบ|🧹|Tidy the shelves.|จัดชั้นวางให้เป็นระเบียบ
+send|send|ส่ง|📬|Send it by post.|ส่งทางไปรษณีย์
+deliver|dɪˈlɪvə|ส่งมอบ, จัดส่ง|🚚|They deliver to your door.|พวกเขาส่งถึงหน้าประตู
+ship|ʃɪp|จัดส่งสินค้า|🚢|We ship worldwide.|เราจัดส่งทั่วโลก
+transport|trænˈspɔːt|ขนส่ง|🚛|They transport goods.|พวกเขาขนส่งสินค้า
+fulfill|fʊlˈfɪl|ดำเนินการตามคำสั่งซื้อ (UK: fulfil)|✅|We fulfill orders quickly.|เราดำเนินการตามคำสั่งซื้ออย่างรวดเร็ว`],
+["จ่ายเงินและช้อปปิ้งออนไลน์","Checkout & Digital Shopping",`queue|kjuː|ต่อคิว|🚏|We queue at the till.|เราต่อคิวที่แคชเชียร์
+wait|weɪt|รอ|⏳|Wait for your turn.|รอตามลำดับ
+stand|stænd|ยืน|🧍|Stand in line.|ยืนต่อแถว
+scan|skæn|สแกน|📷|Scan the barcode.|สแกนบาร์โค้ด
+swipe|swaɪp|รูดบัตร, ปัดหน้าจอ|💳|Swipe your card.|รูดบัตรของคุณ
+tap|tæp|แตะ (จ่ายเงินแบบแตะบัตร)|📲|Tap to pay.|แตะเพื่อจ่ายเงิน
+scroll|skrəʊl|เลื่อนหน้าจอ|📜|Scroll down for more.|เลื่อนลงเพื่อดูเพิ่ม
+zoom|zuːm|ซูม|🔎|Zoom in on the photo.|ซูมเข้าไปที่รูป
+turn|tɜːn|หมุน, เปิด/ปิด|🔄|Turn on notifications.|เปิดการแจ้งเตือน
+open|ˈəʊpən|เปิด|📂|Open the app.|เปิดแอป
+start|stɑːt|เริ่ม|▶️|Start shopping now.|เริ่มช็อปเลย
+stop|stɒp|หยุด|⏹️|Stop the payment.|หยุดการชำระเงิน
+download|ˌdaʊnˈləʊd|ดาวน์โหลด|⬇️|Download the app.|ดาวน์โหลดแอป
+upload|ʌpˈləʊd|อัปโหลด|⬆️|Upload your receipt.|อัปโหลดใบเสร็จของคุณ
+update|ʌpˈdeɪt|อัปเดต|🆕|Update your address.|อัปเดตที่อยู่ของคุณ
+upgrade|ʌpˈɡreɪd|อัปเกรด|🚀|Upgrade your plan.|อัปเกรดแพ็กเกจของคุณ
+submit|səbˈmɪt|ส่งข้อมูล, ยื่น|📤|Submit your order.|ส่งคำสั่งซื้อ
+subscribe|səbˈskraɪb|สมัครสมาชิก, ติดตาม|🔔|Subscribe for deals.|สมัครรับข้อเสนอพิเศษ
+register|ˈredʒɪstə|ลงทะเบียน|🪪|Register an account.|ลงทะเบียนบัญชี
+join|dʒɔɪn|เข้าร่วม, สมัครเป็นสมาชิก|🤝|Join the club.|สมัครเป็นสมาชิกสโมสร
+sign|saɪn|ลงนาม|🖊️|Sign here.|เซ็นตรงนี้
+verify|ˈverɪfaɪ|ตรวจสอบความถูกต้อง|✔️|Verify your email.|ตรวจสอบอีเมลของคุณ
+validate|ˈvælɪdeɪt|ยืนยันความถูกต้อง|✅|Validate the coupon.|ยืนยันความถูกต้องของคูปอง
+confirm|kənˈfɜːm|ยืนยัน|👍|Confirm your order.|ยืนยันคำสั่งซื้อของคุณ
+secure|sɪˈkjʊə|รักษาความปลอดภัย, ได้มา|🔒|Secure your account.|รักษาความปลอดภัยบัญชีของคุณ
+cancel|ˈkænsəl|ยกเลิก|❌|Cancel the order.|ยกเลิกคำสั่งซื้อ
+track|træk|ติดตามพัสดุ|📍|Track your parcel.|ติดตามพัสดุของคุณ
+zip|zɪp|รูดซิป, บีบอัดไฟล์|🗜️|Zip the bag shut.|รูดซิปกระเป๋าให้ปิด`],
+["บริการหลังการขายและความคิดเห็น","After-sales & Feedback",`return|rɪˈtɜːn|คืนสินค้า|↩️|I return the shirt.|ฉันคืนเสื้อ
+exchange|ɪksˈtʃeɪndʒ|เปลี่ยนสินค้า, แลกเปลี่ยน|🔄|Exchange it for a larger size.|เปลี่ยนเป็นไซซ์ที่ใหญ่กว่า
+refund|ˌriːˈfʌnd|คืนเงิน|💵|They refund your money.|พวกเขาคืนเงินให้คุณ
+complain|kəmˈpleɪn|ร้องเรียน, บ่น|😤|He complains about service.|เขาร้องเรียนเรื่องบริการ
+check|tʃek|ตรวจสอบ|☑️|Check the receipt.|ตรวจสอบใบเสร็จ
+guarantee|ˌɡærənˈtiː|รับประกัน|🛡️|We guarantee quality.|เรารับประกันคุณภาพ
+satisfy|ˈsætɪsfaɪ|ทำให้พอใจ|😊|We satisfy our customers.|เราทำให้ลูกค้าพอใจ
+recommend|ˌrekəˈmend|แนะนำ|👍|I recommend this shop.|ฉันแนะนำร้านนี้
+suggest|səˈdʒest|เสนอแนะ|💡|I suggest the blue one.|ฉันแนะนำอันสีฟ้า
+tell|tel|บอก|🗣️|Tell us what you think.|บอกเราว่าคุณคิดอย่างไร
+thank|θæŋk|ขอบคุณ|🙏|Thank the staff.|ขอบคุณพนักงาน
+trust|trʌst|ไว้ใจ|🤝|We trust this brand.|เราไว้ใจแบรนด์นี้`],
+["อื่นๆ","Others",`botch|bɒtʃ|ทำพลาด, ทำเละ|🤦|He botched the order.|เขาทำคำสั่งซื้อพลาด
+pillage|ˈpɪlɪdʒ|ปล้นสะดม|🏴‍☠️|Pirates pillaged the port.|โจรสลัดปล้นสะดมท่าเรือ
+scoop|skuːp|ตัก (scoop up = คว้าไว้)|🍨|She scooped up the bargains.|เธอคว้าของลดราคาไว้
+stretch|stretʃ|ยืด (stretch the budget = ยืดงบให้ใช้ได้นาน)|💰|Stretch your budget.|ยืดงบประมาณให้ใช้ได้นาน
+manage|ˈmænɪdʒ|จัดการ|💼|She manages the store.|เธอจัดการร้าน
+merge|mɜːdʒ|รวมกัน|🔀|Two shops merged.|สองร้านรวมกัน
+organize|ˈɔːɡənaɪz|จัดระเบียบ (UK: organise)|🗂️|Organize the stock.|จัดระเบียบสินค้า
+sanitise|ˈsænɪtaɪz|ฆ่าเชื้อ, ทำให้ถูกสุขลักษณะ|🧴|Sanitise the trolley.|ฆ่าเชื้อรถเข็น`],
+["คำนามในรายการเดิม","Non-verbs",`coupon|ˈkuːpɒn|คำนาม: คูปอง|🎟️|I have a coupon.|ฉันมีคูปอง
+receipt|rɪˈsiːt|คำนาม: ใบเสร็จ (กริยาคือ receive)|🧾|Keep the receipt.|เก็บใบเสร็จไว้`]
+];
+const C=["#ffd6e0","#d6ecff","#d9f5d9","#fff2c2","#e6d9ff","#ffe0cc","#c9f2ee","#f3d9f5"];
+const $=id=>document.getElementById(id);
+let cur=0,voice=null;
+function pick(){const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));
+ voice=v.find(x=>/google uk english male/i.test(x.name))||v.find(x=>/daniel|alex|david|guy|ryan|fred|mark|male|james|george/i.test(x.name))||v[0]||null}
+if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
+function say(t,e){if(e)e.stopPropagation();if(!('speechSynthesis' in window))return;speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice){u.voice=voice;u.lang=voice.lang}u.rate=.85;u.pitch=.8;speechSynthesis.speak(u)}
+function rows(i){return D[i][2].split("\n").map(l=>l.split("|"))}
+function render(){
+ const r=rows(cur);$("sub").textContent=D[cur][1]+" • "+r.length+" คำ";
+ $("tabs").innerHTML=D.map((d,i)=>`<button class="tab${i==cur?' on':''}" data-i="${i}">${i+1}. ${d[0]}</button>`).join("");
+ $("grid").innerHTML=r.map((x,i)=>{const c=C[(i+cur)%C.length];return `<div class="card" data-i="${i}"><div class="in">
+ <div class="face" style="background:${c}"><button class="spk" data-s="${i}" title="ฟังเสียง">🔊</button><div class="em">${x[3]}</div><div class="w">${x[0]}</div><div class="ph">/${x[1]}/</div></div>
+ <div class="face back" style="background:${c}"><div class="th">${x[2]}</div></div></div></div>`}).join("");
+ $("tb").innerHTML=r.map((x,i)=>`<tr><td>${i+1}</td><td class="w2">${x[0]}</td><td class="p">/${x[1]}/</td><td>${x[2]}</td><td>${x[4]}</td><td>${x[5]}</td><td><button data-t="${i}" title="ฟัง">🔊</button></td></tr>`).join("");
+}
+document.addEventListener("click",e=>{
+ const t=e.target.closest(".tab");if(t){cur=+t.dataset.i;render();return}
+ const s=e.target.closest("[data-s]");if(s){say(rows(cur)[s.dataset.s][0],e);return}
+ const b=e.target.closest("[data-t]");if(b){say(rows(cur)[b.dataset.t][4]);return}
+ const c=e.target.closest(".card");if(c){c.classList.toggle("f");if(!c.classList.contains("f"))say(rows(cur)[c.dataset.i][0])}
+});
+render();
+</script></body></html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Verb Vocabulary Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=ABeeZee&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf8ff;--tx:#2b2b36;--sf:#fff;--ln:#eadff3;--ac:#b9a3e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a24;--tx:#eee9f5;--sf:#2a2634;--ln:#403a4e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Thai",system-ui,sans-serif;padding:16px}
+h1{font-family:ABeeZee,sans-serif;text-align:center;margin:8px 0 14px;font-size:1.6rem}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;justify-content:safe center;flex-wrap:wrap}
+.tab{border:0;border-radius:999px;padding:9px 16px;font:600 .85rem "Noto Sans Thai",sans-serif;cursor:pointer;background:var(--sf);color:var(--tx);box-shadow:0 3px 10px rgba(120,90,160,.15);transition:.2s}
+.tab.on{background:var(--ac);color:#2b2b36;transform:translateY(-2px)}
+.sub{text-align:center;opacity:.7;font-size:.85rem;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;max-width:1100px;margin:0 auto}
+.card{height:190px;perspective:900px;cursor:pointer}
+.in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.card.f .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;box-shadow:0 8px 20px rgba(100,80,140,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center;color:#222}
+.back{transform:rotateY(180deg)}
+.em{font-size:3.2rem;line-height:1}
+.w{font-family:ABeeZee,sans-serif;font-size:1.45rem;color:#000;margin-top:6px}
+.ph{font-family:"Times New Roman",Times,serif;font-size:.95rem}
+.th{font-size:1.4rem;font-weight:600}
+.spk{position:absolute;top:8px;right:8px;border:0;background:rgba(255,255,255,.7);border-radius:50%;width:34px;height:34px;font-size:1rem;cursor:pointer}
+.wrap{max-width:1100px;margin:28px auto 0;overflow-x:auto;border-radius:18px;box-shadow:0 6px 18px rgba(100,80,140,.15);background:var(--sf)}
+table{border-collapse:collapse;width:100%;min-width:700px;font-size:.9rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--ln);vertical-align:top}
+th{background:var(--ac);color:#2b2b36;position:sticky;top:0}
+td.w2{font-family:ABeeZee,sans-serif;font-weight:700}
+td.p{font-family:"Times New Roman",serif}
+td button{border:0;background:none;cursor:pointer;font-size:1rem}
+</style></head><body>
+<h1>📚 Verb Vocabulary Collection</h1>
+<div class="tabs" id="tabs"></div>
+<div class="sub" id="sub"></div>
+<div class="grid" id="grid"></div>
+<div class="wrap"><table><thead><tr><th>#</th><th>Vocabulary</th><th>Phonetics</th><th>ความหมาย</th><th>Example sentence</th><th>แปลประโยค</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<script>
+const D=[
+["เรียนรู้และทำความเข้าใจ","Learning & Understanding",`absorb|əbˈzɔːb|ดูดซับ, ซึมซับความรู้|🧽|Kids absorb new words fast.|เด็กๆ ซึมซับคำใหม่ได้เร็ว
+comprehend|ˌkɒmprɪˈhend|เข้าใจอย่างถ่องแท้|🧠|I comprehend the lesson.|ฉันเข้าใจบทเรียนอย่างถ่องแท้
+learn|lɜːn|เรียนรู้|📖|I learn English daily.|ฉันเรียนภาษาอังกฤษทุกวัน
+unlearn|ʌnˈlɜːn|ลบความเคยชินเดิมที่เรียนมา|🔄|Unlearn bad habits.|เลิกนิสัยไม่ดีที่เคยเรียนมา
+understand|ˌʌndəˈstænd|เข้าใจ|💡|I understand the rule.|ฉันเข้าใจกฎ
+remember|rɪˈmembə|จำได้, ระลึกได้|🧠|I remember her name.|ฉันจำชื่อเธอได้
+recognize|ˈrekəɡnaɪz|จำได้, รู้จัก|🪪|I recognize that voice.|ฉันจำเสียงนั้นได้
+perceive|pəˈsiːv|รับรู้|👁️|We perceive colors.|เรารับรู้สีต่างๆ
+think|θɪŋk|คิด|🤔|Think before you speak.|คิดก่อนพูด
+ponder|ˈpɒndə|ครุ่นคิด|💭|He ponders the question.|เขาครุ่นคิดเรื่องคำถาม
+reflect|rɪˈflekt|ทบทวน, สะท้อนคิด|🪞|Reflect on your day.|ทบทวนวันของคุณ
+theorize|ˈθɪəraɪz|สร้างทฤษฎี|📐|Scientists theorize about it.|นักวิทยาศาสตร์สร้างทฤษฎีเรื่องนี้
+hypothesize|haɪˈpɒθəsaɪz|ตั้งสมมติฐาน|🔬|We hypothesize a cause.|เราตั้งสมมติฐานถึงสาเหตุ
+visualize|ˈvɪʒuəlaɪz|มองเห็นภาพในใจ|🌄|Visualize your goal.|นึกภาพเป้าหมายของคุณ
+imitate|ˈɪmɪteɪt|เลียนแบบ|🦜|Kids imitate adults.|เด็กๆ เลียนแบบผู้ใหญ่
+concentrate|ˈkɒnsəntreɪt|มีสมาธิ, จดจ่อ|🧘|Concentrate on the task.|มีสมาธิกับงาน
+focus|ˈfəʊkəs|โฟกัส|🎯|Focus on the lesson.|โฟกัสที่บทเรียน
+attend|əˈtend|เข้าร่วม, เข้าเรียน|🏫|I attend class daily.|ฉันเข้าเรียนทุกวัน
+participate|pɑːˈtɪsɪpeɪt|มีส่วนร่วม|🙋|Please participate in class.|กรุณามีส่วนร่วมในชั้นเรียน
+enroll|ɪnˈrəʊl|ลงทะเบียนเรียน|📝|She enrolled in a course.|เธอลงทะเบียนเรียนคอร์ส
+graduate|ˈɡrædʒueɪt|สำเร็จการศึกษา|🎓|He graduates in June.|เขาสำเร็จการศึกษาเดือนมิถุนายน
+specialize|ˈspeʃəlaɪz|เชี่ยวชาญเฉพาะด้าน|🔭|She specializes in law.|เธอเชี่ยวชาญด้านกฎหมาย
+strive|straɪv|พยายามอย่างหนัก|💪|Strive for excellence.|พยายามอย่างหนักเพื่อความเป็นเลิศ`],
+["ฝึกฝนและทบทวน","Practising & Reviewing",`memorize|ˈmeməraɪz|ท่องจำ|🧩|Memorize ten words.|ท่องจำสิบคำ
+cram|kræm|อ่านอัดก่อนสอบ|🌙|He crams before exams.|เขาอ่านอัดก่อนสอบ
+recite|rɪˈsaɪt|ท่อง, ท่องออกมา|📜|Recite the poem.|ท่องบทกวี
+rehearse|rɪˈhɜːs|ซ้อม|🎭|We rehearse the play.|เราซ้อมละคร
+practice|ˈpræktɪs|ฝึกฝน|🎹|Practice every day.|ฝึกฝนทุกวัน
+repeat|rɪˈpiːt|พูดซ้ำ, ทำซ้ำ|🔁|Please repeat that.|กรุณาพูดซ้ำ
+reiterate|riˈɪtəreɪt|ย้ำซ้ำ|📢|Let me reiterate.|ขอย้ำอีกครั้ง
+recap|ˈriːkæp|สรุปทบทวน|📋|Let us recap the lesson.|มาสรุปทบทวนบทเรียนกัน
+rephrase|riːˈfreɪz|เรียบเรียงถ้อยคำใหม่|✏️|Rephrase the question.|เรียบเรียงคำถามใหม่
+paraphrase|ˈpærəfreɪz|ถอดความด้วยคำของตัวเอง|📝|Paraphrase the text.|ถอดความข้อความนี้
+read|riːd|อ่าน|📚|I read every night.|ฉันอ่านหนังสือทุกคืน
+re-read|ˌriːˈriːd|อ่านซ้ำ|🔄|Re-read the chapter.|อ่านบทนี้ซ้ำ
+revise|rɪˈvaɪz|ทบทวนเนื้อหา|📖|Revise before the exam.|ทบทวนก่อนสอบ
+review|rɪˈvjuː|ทบทวน, ตรวจทาน|🔍|Review your notes.|ทบทวนโน้ตของคุณ
+reinforce|ˌriːɪnˈfɔːs|เสริมให้แน่นขึ้น|🧱|Practice reinforces learning.|การฝึกฝนเสริมการเรียนรู้
+sharpen|ˈʃɑːpən|ทำให้คมขึ้น, ฝึกให้เฉียบ|🔪|Sharpen your skills.|ฝึกทักษะให้เฉียบคม
+train|treɪn|ฝึก, ฝึกอบรม|🏋️|We train every week.|เราฝึกอบรมทุกสัปดาห์
+test|test|ทดสอบ|🧪|The teacher tests us.|ครูทดสอบเรา
+score|skɔː|ให้คะแนน, ทำคะแนน|💯|He scored high marks.|เขาทำคะแนนสูง`],
+["วิเคราะห์และค้นคว้า","Analysing & Researching",`analyze|ˈænəlaɪz|วิเคราะห์|🔬|We analyze the data.|เราวิเคราะห์ข้อมูล
+calculate|ˈkælkjʊleɪt|คำนวณ|🧮|Calculate the total.|คำนวณยอดรวม
+compute|kəmˈpjuːt|คำนวณ, ประมวลผล|💻|Computers compute fast.|คอมพิวเตอร์ประมวลผลเร็ว
+deduce|dɪˈdjuːs|อนุมาน|🕵️|He deduced the answer.|เขาอนุมานคำตอบได้
+define|dɪˈfaɪn|นิยาม|📘|Define the word.|นิยามคำนี้
+differentiate|ˌdɪfəˈrenʃieɪt|แยกความแตกต่าง|↔️|Differentiate fact from opinion.|แยกข้อเท็จจริงจากความเห็น
+evaluate|ɪˈvæljueɪt|ประเมินค่า|⭐|Evaluate the results.|ประเมินผลลัพธ์
+examine|ɪɡˈzæmɪn|ตรวจสอบ, พิจารณาละเอียด|🔍|Examine the sample.|ตรวจสอบตัวอย่าง
+inspect|ɪnˈspekt|ตรวจตรา|🧐|Inspect the tools.|ตรวจตราเครื่องมือ
+interpret|ɪnˈtɜːprɪt|ตีความ|💭|Interpret the poem.|ตีความบทกวี
+investigate|ɪnˈvestɪɡeɪt|สืบสวน, ศึกษาลึก|🕵️|We investigate the cause.|เราศึกษาสาเหตุอย่างลึก
+inquire|ɪnˈkwaɪə|สอบถาม|🙋|Inquire at the office.|สอบถามที่สำนักงาน
+explore|ɪkˈsplɔː|สำรวจ|🧭|Explore the topic.|สำรวจหัวข้อนี้
+experiment|ɪkˈsperɪment|ทดลอง|🧪|Students experiment daily.|นักเรียนทดลองทุกวัน
+observe|əbˈzɜːv|สังเกต|🔭|Observe the stars.|สังเกตดวงดาว
+question|ˈkwestʃən|ตั้งคำถาม|❓|Never stop questioning.|อย่าหยุดตั้งคำถาม
+research|rɪˈsɜːtʃ|วิจัย, ค้นคว้า|📊|She researches climate.|เธอวิจัยเรื่องภูมิอากาศ
+scan|skæn|สแกน, กวาดตามอง|👀|Scan the page quickly.|กวาดตาดูหน้านี้เร็วๆ
+scrutinize|ˈskruːtɪnaɪz|พิจารณาอย่างถี่ถ้วน|🧾|Scrutinize the contract.|พิจารณาสัญญาอย่างถี่ถ้วน
+search|sɜːtʃ|ค้นหา|🔦|Search for the file.|ค้นหาไฟล์
+skim|skɪm|อ่านผ่านๆ|📄|Skim the article.|อ่านบทความผ่านๆ
+solve|sɒlv|แก้ปัญหา|🧩|Solve the puzzle.|แก้ปริศนา
+sort|sɔːt|คัดแยก|🗂️|Sort the cards.|คัดแยกการ์ด
+study|ˈstʌdi|ศึกษา|📚|She studies biology.|เธอศึกษาชีววิทยา
+tabulate|ˈtæbjʊleɪt|จัดเป็นตาราง|📋|Tabulate the results.|จัดผลลัพธ์เป็นตาราง
+prove|pruːv|พิสูจน์|✔️|Prove your answer.|พิสูจน์คำตอบของคุณ
+formulate|ˈfɔːmjʊleɪt|กำหนดสูตร, วางหลักการ|🧬|Formulate a question.|ตั้งคำถามให้ชัดเจน
+synthesize|ˈsɪnθəsaɪz|สังเคราะห์|⚗️|Synthesize the findings.|สังเคราะห์ผลการค้นพบ
+summarize|ˈsʌməraɪz|สรุปย่อ|📄|Summarize the story.|สรุปย่อเรื่องราว
+certify|ˈsɜːtɪfaɪ|รับรอง, ออกใบรับรอง|📜|They certify the course.|พวกเขารับรองหลักสูตร
+validate|ˈvælɪdeɪt|ยืนยันความถูกต้อง|✅|Validate the data.|ยืนยันความถูกต้องของข้อมูล
+verify|ˈverɪfaɪ|ตรวจสอบความถูกต้อง|✔️|Verify your answer.|ตรวจสอบคำตอบของคุณ`],
+["อธิบายและนำเสนอ","Explaining & Presenting",`explain|ɪkˈspleɪn|อธิบาย|👩‍🏫|Explain it simply.|อธิบายให้ง่ายๆ
+demonstrate|ˈdemənstreɪt|สาธิต|🧑‍🔬|She demonstrates the method.|เธอสาธิตวิธีการ
+illustrate|ˈɪləstreɪt|อธิบายด้วยตัวอย่าง|🖼️|Illustrate with an example.|อธิบายด้วยตัวอย่าง
+illuminate|ɪˈluːmɪneɪt|ทำให้กระจ่าง, ส่องสว่าง|💡|The lamp illuminates the room.|โคมไฟส่องสว่างทั้งห้อง
+highlight|ˈhaɪlaɪt|เน้น, ไฮไลต์|🖍️|Highlight key words.|ไฮไลต์คำสำคัญ
+outline|ˈaʊtlaɪn|ร่างโครงเรื่อง|🗒️|Outline your essay.|ร่างโครงเรียงความ
+underline|ˌʌndəˈlaɪn|ขีดเส้นใต้, เน้นย้ำ|➖|Underline the title.|ขีดเส้นใต้ชื่อเรื่อง
+underscore|ˌʌndəˈskɔː|ขีดเส้นใต้, เน้นย้ำ|❗|The report underscores the risk.|รายงานเน้นย้ำความเสี่ยง
+present|prɪˈzent|นำเสนอ|📊|She presents the plan.|เธอนำเสนอแผน
+propose|prəˈpəʊz|เสนอ|📨|I propose a new idea.|ฉันเสนอไอเดียใหม่
+cite|saɪt|อ้างอิง|🔗|Cite your sources.|อ้างอิงแหล่งที่มา
+quote|kwəʊt|อ้างคำพูด|❝|He quoted the teacher.|เขาอ้างคำพูดของครู
+critique|krɪˈtiːk|วิจารณ์|📝|Critique the article.|วิจารณ์บทความ
+debate|dɪˈbeɪt|ถกเถียง|🎙️|They debate the topic.|พวกเขาถกเถียงหัวข้อนี้
+discuss|dɪˈskʌs|อภิปราย|🗣️|We discuss the plan.|เราอภิปรายเรื่องแผน
+collaborate|kəˈlæbəreɪt|ร่วมมือกัน|🤝|Teams collaborate daily.|ทีมร่วมมือกันทุกวัน
+share|ʃeə|แบ่งปัน|🍰|Share your ideas.|แบ่งปันความคิดของคุณ
+speak|spiːk|พูด|🎤|I speak English.|ฉันพูดภาษาอังกฤษ
+talk|tɔːk|พูดคุย|💬|We talk every day.|เราคุยกันทุกวัน
+tell|tel|บอก, เล่า|📖|Tell me a story.|เล่านิทานให้ฉันฟัง
+spell|spel|สะกดคำ|🔤|Spell your name.|สะกดชื่อของคุณ
+respond|rɪˈspɒnd|ตอบสนอง|↩️|Respond to the email.|ตอบกลับอีเมล
+riddle|ˈrɪdəl|ถามปริศนา, ทำให้เป็นรูพรุน|🧩|He riddled us with questions.|เขาถามปริศนาเราไม่หยุด
+verbalize|ˈvɜːbəlaɪz|พูดออกมาเป็นคำ|🗨️|Verbalize your feelings.|พูดความรู้สึกออกมาเป็นคำ
+vocalize|ˈvəʊkəlaɪz|เปล่งเสียง|🎶|Birds vocalize at dawn.|นกส่งเสียงร้องตอนรุ่งสาง`],
+["สอนและบันทึก","Teaching & Recording",`educate|ˈedʒʊkeɪt|ให้การศึกษา|🏫|Schools educate children.|โรงเรียนให้การศึกษาเด็กๆ
+teach|tiːtʃ|สอน|👩‍🏫|She teaches math.|เธอสอนคณิตศาสตร์
+instruct|ɪnˈstrʌkt|สั่งสอน, ให้คำสั่ง|📋|He instructs the class.|เขาสั่งสอนชั้นเรียน
+tutor|ˈtjuːtə|สอนพิเศษ|🧑‍🏫|She tutors teenagers.|เธอสอนพิเศษวัยรุ่น
+lecture|ˈlektʃə|บรรยาย|🎓|He lectures on history.|เขาบรรยายเรื่องประวัติศาสตร์
+school|skuːl|ฝึกสอน, อบรม|🏫|They schooled him in art.|พวกเขาฝึกสอนเขาเรื่องศิลปะ
+motivate|ˈməʊtɪveɪt|กระตุ้นแรงจูงใจ|🔥|Praise motivates students.|คำชมกระตุ้นนักเรียน
+inspire|ɪnˈspaɪə|สร้างแรงบันดาลใจ|🌠|Teachers inspire us.|ครูสร้างแรงบันดาลใจให้เรา
+stimulate|ˈstɪmjʊleɪt|กระตุ้น|⚡|Games stimulate the brain.|เกมกระตุ้นสมอง
+note|nəʊt|จดบันทึก, สังเกต|📒|Note the main points.|จดประเด็นหลัก
+record|rɪˈkɔːd|บันทึก|🎙️|Record the lecture.|บันทึกการบรรยาย
+scribble|ˈskrɪbəl|เขียนยุกยิก|✍️|He scribbled a note.|เขาเขียนโน้ตยุกยิก
+transcribe|trænˈskraɪb|ถอดความ, คัดลอก|⌨️|Transcribe the interview.|ถอดความการสัมภาษณ์
+title|ˈtaɪtəl|ตั้งชื่อเรื่อง|🏷️|Title your essay.|ตั้งชื่อเรียงความของคุณ
+term|tɜːm|เรียกว่า, ขนานนาม|📛|They term it a miracle.|พวกเขาเรียกมันว่าปาฏิหาริย์
+mute|mjuːt|ปิดเสียง|🔇|Mute your microphone.|ปิดเสียงไมโครโฟน`],
+["เคลื่อนไหวและเดินทาง","Movement & Travel",`walk|wɔːk|เดิน|🚶|We walk to school.|เราเดินไปโรงเรียน
+wander|ˈwɒndə|เดินเตร็ดเตร่|🧭|He wanders in the park.|เขาเดินเตร็ดเตร่ในสวน
+wend|wend|เดินทางไป (wend one's way)|🛤️|We wend our way home.|เราเดินทางกลับบ้านช้าๆ
+wade|weɪd|ลุยน้ำ|🥾|We wade across the stream.|เราลุยน้ำข้ามลำธาร
+waft|wɒft|ลอยมาตามลม|🥐|Bread smell wafts in.|กลิ่นขนมปังลอยมาตามลม
+wallow|ˈwɒləʊ|นอนกลิ้ง, จมอยู่ (ในโคลน/อารมณ์)|🐷|Pigs wallow in mud.|หมูนอนกลิ้งในโคลน
+waltz|wɔːls|เต้นวอลทซ์|💃|They waltz slowly.|พวกเขาเต้นวอลทซ์ช้าๆ
+tread|tred|เหยียบ, ย่ำ|👣|Tread carefully.|ย่างเท้าอย่างระวัง
+trample|ˈtræmpəl|เหยียบย่ำ|🐘|Do not trample the grass.|อย่าเหยียบย่ำหญ้า
+trot|trɒt|วิ่งเหยาะๆ|🐴|The horse trots.|ม้าวิ่งเหยาะๆ
+trudge|trʌdʒ|เดินลากเท้าอย่างเหนื่อย|🥵|We trudged uphill.|เราเดินลากเท้าขึ้นเนิน
+totter|ˈtɒtə|เดินเซ|🧓|The old man totters.|ชายชราเดินเซ
+tumble|ˈtʌmbəl|ล้มกลิ้ง|🤸|She tumbled down.|เธอล้มกลิ้งลงมา
+traverse|trəˈvɜːs|เดินทางข้าม|🌉|They traverse the valley.|พวกเขาเดินทางข้ามหุบเขา
+travel|ˈtrævəl|เดินทาง|✈️|I love to travel.|ฉันชอบเดินทาง
+tour|tʊə|ทัวร์, เที่ยวชม|🚌|We tour the city.|เราเที่ยวชมเมือง
+trail|treɪl|ตามรอย, ลากตาม|🐕|The dog trails the scent.|สุนัขตามรอยกลิ่น
+track|træk|ติดตาม|📍|Track your parcel.|ติดตามพัสดุของคุณ
+trace|treɪs|สืบย้อนรอย|🔎|Trace the call.|สืบย้อนรอยสายโทรศัพท์
+transit|ˈtrænzɪt|เดินทางผ่าน|🛫|We transit through Dubai.|เราเดินทางผ่านดูไบ
+troop|truːp|เดินเป็นขบวน|🪖|Students troop into class.|นักเรียนเดินเป็นขบวนเข้าห้อง
+trespass|ˈtrespəs|บุกรุก|🚫|Do not trespass here.|ห้ามบุกรุกที่นี่
+twirl|twɜːl|หมุนตัว|🌀|She twirls in her dress.|เธอหมุนตัวในชุดเดรส
+twist|twɪst|บิด|🔩|Twist the cap off.|บิดฝาออก
+twitch|twɪtʃ|กระตุก|👁️|My eye twitches.|ตาของฉันกระตุก
+tilt|tɪlt|เอียง|📐|Tilt your head.|เอียงศีรษะ
+tuck|tʌk|ซุก, พับเก็บ|🛏️|Tuck in the sheet.|พับผ้าปูที่นอนเก็บ
+tug|tʌɡ|ดึงกระชาก|🪢|Tug the rope.|ดึงเชือกกระชาก
+tow|təʊ|ลาก (รถ/เรือ)|🚛|Tow the car.|ลากรถ
+toss|tɒs|โยน|🥏|Toss me the ball.|โยนลูกบอลให้ฉัน
+thrust|θrʌst|ผลักอย่างแรง, แทง|💥|He thrust the door open.|เขาผลักประตูเปิดอย่างแรง
+vault|vɔːlt|กระโดดข้าม|🤸‍♂️|He vaulted the fence.|เขากระโดดข้ามรั้ว
+veer|vɪə|เบนทิศ|↪️|The car veered left.|รถเบนไปทางซ้าย
+venture|ˈventʃə|ผจญภัย|⛰️|They venture into the forest.|พวกเขาผจญภัยเข้าไปในป่า
+vanish|ˈvænɪʃ|หายไป|🫥|The magician vanished.|นักมายากลหายไป
+vacate|vəˈkeɪt|ย้ายออก|🚪|Vacate the room.|ย้ายออกจากห้อง
+verge|vɜːdʒ|ใกล้จะ, อยู่ที่ขอบ|🌅|He is on the verge of tears.|เขาใกล้จะร้องไห้
+voyage|ˈvɔɪɪdʒ|เดินทางทางทะเล|🚢|They voyage across the sea.|พวกเขาเดินทางข้ามทะเล
+vibrate|vaɪˈbreɪt|สั่นสะเทือน|📳|My phone vibrates.|โทรศัพท์ของฉันสั่น
+undulate|ˈʌndjʊleɪt|เป็นลอนคลื่น|🌊|The hills undulate.|เนินเขาเป็นลอนคลื่น
+wag|wæɡ|กระดิก, ส่ายหาง|🐕|The dog wags its tail.|สุนัขกระดิกหาง
+wheel|wiːl|เข็น, หมุนตัว|🛒|She wheels the cart.|เธอเข็นรถเข็น
+waylay|ˈweɪleɪ|ดักซุ่ม, ดักรอ|🥷|Thieves waylaid him.|โจรดักซุ่มเขา
+usher|ˈʌʃə|นำทาง, พาเข้า|🎫|He ushered us in.|เขานำเราเข้าไปข้างใน
+uproot|ʌpˈruːt|ถอนราก, ย้ายถิ่น|🌳|They uprooted the tree.|พวกเขาถอนรากต้นไม้
+upend|ʌpˈend|พลิกคว่ำ|🙃|He upended the box.|เขาพลิกกล่องคว่ำ
+truant|ˈtruːənt|โดดเรียน (play truant)|🎒|He played truant today.|เขาโดดเรียนวันนี้`],
+["ผูก ปลด และคลาย","Fastening & Undoing",`tighten|ˈtaɪtən|ขันให้แน่น|🔧|Tighten the screw.|ขันสกรูให้แน่น
+tangle|ˈtæŋɡəl|พันกัน|🧶|The wires tangle.|สายไฟพันกัน
+truss|trʌs|มัดแน่น|🪢|Truss the chicken.|มัดไก่ให้แน่น
+twine|twaɪn|ควั่น, พันเกลียว|🧵|Twine the threads.|ควั่นเส้นด้าย
+twiddle|ˈtwɪdəl|บิดเล่น, หมุนเล่น|🌀|He twiddles his thumbs.|เขาหมุนนิ้วโป้งเล่น
+tweeze|twiːz|ใช้แหนบคีบ|🪒|Tweeze the splinter out.|ใช้แหนบคีบเสี้ยนออก
+wedge|wedʒ|ใช้ลิ่มอัด, ยัด|🪵|Wedge the door open.|ใช้ลิ่มยันประตูให้เปิด
+weld|weld|เชื่อมโลหะ|🔥|He welds the pipes.|เขาเชื่อมท่อ
+weave|wiːv|ทอ, สาน|🧺|They weave baskets.|พวกเขาสานตะกร้า
+unweave|ʌnˈwiːv|แกะลายทอ|🧶|Unweave the cloth.|แกะลายทอผ้าออก
+tile|taɪl|ปูกระเบื้อง|🧱|Tile the floor.|ปูกระเบื้องพื้น
+trench|trentʃ|ขุดร่อง|⛏️|They trench the field.|พวกเขาขุดร่องในทุ่ง
+unbend|ʌnˈbend|ทำให้ตรง, คลายงอ|📏|Unbend your knees.|ยืดเข่าให้ตรง
+unbind|ʌnˈbaɪnd|แก้มัด|🪢|Unbind the books.|แก้มัดหนังสือ
+unbolt|ʌnˈbəʊlt|ถอดสลัก|🔩|Unbolt the gate.|ถอดสลักประตูรั้ว
+unchain|ʌnˈtʃeɪn|ปลดโซ่|⛓️|Unchain the dog.|ปลดโซ่สุนัข
+unclasp|ʌnˈklɑːsp|ปลดตะขอ|📿|Unclasp the necklace.|ปลดตะขอสร้อยคอ
+unclip|ʌnˈklɪp|ปลดที่หนีบ|🖇️|Unclip the badge.|ปลดที่หนีบป้ายชื่อ
+uncloak|ʌnˈkləʊk|เปิดเผย, ถอดเสื้อคลุม|🧥|He uncloaked the truth.|เขาเปิดเผยความจริง
+uncork|ʌnˈkɔːk|เปิดจุก|🍾|Uncork the wine.|เปิดจุกไวน์
+uncouple|ʌnˈkʌpəl|แยกออกจากกัน|🚃|Uncouple the carriages.|แยกตู้รถไฟออกจากกัน
+undo|ʌnˈduː|แก้ออก, ย้อนกลับ|↩️|Undo the knot.|แก้ปม
+undress|ʌnˈdres|ถอดเสื้อผ้า|👕|The baby undresses for a bath.|เด็กน้อยถอดเสื้อผ้าเพื่ออาบน้ำ
+unearth|ʌnˈɜːθ|ขุดพบ, ค้นพบ|🏺|They unearthed old coins.|พวกเขาขุดพบเหรียญเก่า
+unfetter|ʌnˈfetə|ปลดโซ่ตรวน, ปลดปล่อย|⛓️|They unfettered the prisoner.|พวกเขาปลดโซ่ตรวนนักโทษ
+unfold|ʌnˈfəʊld|คลี่ออก|🗺️|Unfold the map.|คลี่แผนที่ออก
+unfreeze|ʌnˈfriːz|ละลาย, ปลดอายัด|🧊|Unfreeze the account.|ปลดอายัดบัญชี
+unknot|ʌnˈnɒt|แก้ปม|🪢|Unknot the rope.|แก้ปมเชือก
+unlatch|ʌnˈlætʃ|ปลดสลัก|🚪|Unlatch the gate.|ปลดสลักประตู
+unload|ʌnˈləʊd|นำของลง|📤|Unload the truck.|ขนของลงจากรถ
+unlock|ʌnˈlɒk|ปลดล็อก|🔑|Unlock the door.|ปลดล็อกประตู
+unmask|ʌnˈmɑːsk|เปิดโปง, ถอดหน้ากาก|🎭|They unmasked the thief.|พวกเขาเปิดโปงโจร
+unpack|ʌnˈpæk|แกะของออก|🧳|Unpack your bag.|แกะของในกระเป๋าออก
+unplug|ʌnˈplʌɡ|ถอดปลั๊ก|🔌|Unplug the iron.|ถอดปลั๊กเตารีด
+unravel|ʌnˈrævəl|คลายปม, ไขปม|🧶|Unravel the mystery.|ไขปริศนา
+unriddle|ʌnˈrɪdəl|ไขปริศนา|🧩|He unriddled the puzzle.|เขาไขปริศนาได้
+unscramble|ʌnˈskræmbəl|เรียงตัวอักษรหรือรหัสให้ถูก|🔤|Unscramble the letters.|เรียงตัวอักษรให้ถูก
+unscrew|ʌnˈskruː|คลายสกรู|🪛|Unscrew the cap.|คลายฝาออก
+unseal|ʌnˈsiːl|แกะผนึก|📦|Unseal the package.|แกะผนึกพัสดุ
+unshackle|ʌnˈʃækəl|ปลดโซ่ตรวน|⛓️|Unshackle the prisoner.|ปลดโซ่ตรวนนักโทษ
+unstack|ʌnˈstæk|แยกกองที่ซ้อนกัน|📚|Unstack the chairs.|แยกเก้าอี้ที่ซ้อนกัน
+unstitch|ʌnˈstɪtʃ|ตัดด้ายออก|🪡|Unstitch the seam.|ตัดด้ายตะเข็บออก
+unstring|ʌnˈstrɪŋ|ปลดสาย, ถอดเชือก|🎸|Unstring the guitar.|ถอดสายกีตาร์
+untangle|ʌnˈtæŋɡəl|แก้ที่พันกัน|🧵|Untangle the cables.|แก้สายที่พันกัน
+unthaw|ʌnˈθɔː|ละลายน้ำแข็ง|🧊|Unthaw the meat.|ละลายเนื้อแช่แข็ง
+untie|ʌnˈtaɪ|แก้เชือก|🪢|Untie your shoes.|แก้เชือกรองเท้า
+unveil|ʌnˈveɪl|เปิดตัว, เปิดผ้าคลุม|🎉|They unveil a new car.|พวกเขาเปิดตัวรถรุ่นใหม่
+unwind|ʌnˈwaɪnd|คลายออก, ผ่อนคลาย|🛋️|I unwind after work.|ฉันผ่อนคลายหลังเลิกงาน
+unwrap|ʌnˈræp|แกะห่อ|🎁|Unwrap the gift.|แกะห่อของขวัญ
+unyoke|ʌnˈjəʊk|ปลดแอก|🐂|Unyoke the oxen.|ปลดแอกวัว`],
+["เปลี่ยนแปลงและแปลง","Changing & Transforming",`transform|trænsˈfɔːm|เปลี่ยนรูป|🦋|A caterpillar transforms.|หนอนผีเสื้อเปลี่ยนรูป
+transfigure|trænsˈfɪɡə|เปลี่ยนโฉมอย่างน่าอัศจรรย์|✨|Joy transfigured her face.|ความสุขเปลี่ยนโฉมใบหน้าเธอ
+transfer|trænsˈfɜː|ย้าย, โอน|📲|Transfer the money.|โอนเงิน
+transpose|trænˈspəʊz|สลับตำแหน่ง, ย้ายคีย์เพลง|🎼|Transpose the song.|ย้ายคีย์เพลง
+translate|trænzˈleɪt|แปล|🌐|Translate it into Thai.|แปลเป็นภาษาไทย
+transmit|trænzˈmɪt|ส่งสัญญาณ, ถ่ายทอด|📡|Towers transmit signals.|เสาส่งสัญญาณ
+transport|trænˈspɔːt|ขนส่ง|🚚|Trucks transport goods.|รถบรรทุกขนส่งสินค้า
+transcend|trænˈsend|เหนือกว่า, ก้าวข้าม|🕊️|Love transcends borders.|ความรักก้าวข้ามพรมแดน
+transgress|trænzˈɡres|ละเมิด|🚫|Do not transgress the rules.|อย่าละเมิดกฎ
+transpire|trænˈspaɪə|ปรากฏ, เกิดขึ้น|📰|It transpired that he lied.|ปรากฏว่าเขาโกหก
+tune|tjuːn|จูน, ปรับเสียง|🎸|Tune the guitar.|จูนกีตาร์
+tweak|twiːk|ปรับเล็กน้อย|🎛️|Tweak the settings.|ปรับการตั้งค่าเล็กน้อย
+update|ʌpˈdeɪt|อัปเดต|🆕|Update the app.|อัปเดตแอป
+upgrade|ʌpˈɡreɪd|อัปเกรด|⬆️|Upgrade your plan.|อัปเกรดแพ็กเกจของคุณ
+uplift|ʌpˈlɪft|ยกระดับ|🌟|Music uplifts the mood.|ดนตรียกระดับอารมณ์
+unify|ˈjuːnɪfaɪ|รวมเป็นหนึ่ง|🤝|Unify the team.|รวมทีมเป็นหนึ่งเดียว
+unite|juːˈnaɪt|รวมกัน|🫂|We unite for a cause.|เรารวมกันเพื่อจุดมุ่งหมาย
+tranquilize|ˈtræŋkwɪlaɪz|ทำให้สงบ|😌|Vets tranquilize the bear.|สัตวแพทย์ทำให้หมีสงบ
+urbanize|ˈɜːbənaɪz|ทำให้เป็นเมือง|🏙️|They urbanize the area.|พวกเขาพัฒนาพื้นที่ให้เป็นเมือง
+vaporize|ˈveɪpəraɪz|ทำให้กลายเป็นไอ|♨️|Heat vaporizes water.|ความร้อนทำให้น้ำกลายเป็นไอ
+vulgarize|ˈvʌlɡəraɪz|ทำให้หยาบคาย, ทำให้แพร่หลายแบบง่ายๆ|📰|Media vulgarize science.|สื่อทำให้วิทยาศาสตร์แพร่หลายแบบง่ายๆ
+valorize|ˈvæləraɪz|เพิ่มมูลค่า|💎|They valorize local crafts.|พวกเขาเพิ่มมูลค่างานฝีมือท้องถิ่น
+versify|ˈvɜːsɪfaɪ|แต่งเป็นกลอน|📜|He versified the story.|เขาแต่งเรื่องเป็นกลอน
+typify|ˈtɪpɪfaɪ|เป็นตัวอย่างทั่วไปของ|🏷️|This typifies the style.|นี่เป็นตัวอย่างทั่วไปของสไตล์นั้น
+tyrannize|ˈtɪrənaɪz|ปกครองแบบกดขี่|👑|The king tyrannized them.|กษัตริย์ปกครองพวกเขาอย่างกดขี่
+varnish|ˈvɑːnɪʃ|เคลือบน้ำมันชักเงา|🪵|Varnish the table.|เคลือบน้ำมันชักเงาโต๊ะ
+wax|wæks|ขัดแว็กซ์, เพิ่มขึ้น|🌕|Dad waxes the car.|พ่อขัดรถด้วยแว็กซ์
+warp|wɔːp|บิดเบี้ยว|🪵|Heat warps the wood.|ความร้อนทำให้ไม้บิดเบี้ยว
+weaken|ˈwiːkən|ทำให้อ่อนแอ|📉|Illness weakens the body.|ความเจ็บป่วยทำให้ร่างกายอ่อนแอ
+weather|ˈweðə|ผ่านพ้น, ผุกร่อนตามอากาศ|⛈️|They weathered the storm.|พวกเขาผ่านพ้นพายุมาได้
+wet|wet|ทำให้เปียก|💦|Wet the cloth.|ทำให้ผ้าเปียก
+wane|weɪn|ลดลง, เสื่อมถอย|🌘|The moon wanes.|ดวงจันทร์ข้างแรม`],
+["พูดและเสียง","Speech & Sound",`utter|ˈʌtə|เปล่งเสียง, เอ่ย|🗣️|He did not utter a word.|เขาไม่เอ่ยสักคำ
+vouch|vaʊtʃ|รับรอง, ยืนยัน|🤞|I vouch for him.|ฉันรับรองเขา
+vow|vaʊ|สาบาน|🙏|She vowed to return.|เธอสาบานว่าจะกลับมา
+wail|weɪl|ร้องคร่ำครวญ|😭|The baby wails.|ทารกร้องไห้โฮ
+weep|wiːp|ร้องไห้|😢|She wept with joy.|เธอร้องไห้ด้วยความดีใจ
+wheeze|wiːz|หายใจเสียงหวีด|😮‍💨|He wheezes at night.|เขาหายใจเสียงหวีดตอนกลางคืน
+tweet|twiːt|ทวีต, ร้องจิ๊บๆ|🐦|Birds tweet at dawn.|นกร้องจิ๊บๆ ตอนรุ่งสาง
+twitter|ˈtwɪtə|ร้องจิ๊บๆ, ทวีต|🐤|Sparrows twitter in trees.|นกกระจอกร้องจิ๊บๆ บนต้นไม้
+twang|twæŋ|ดีดสายเสียงดังก้อง|🎸|The string twangs.|สายกีตาร์ดังก้อง
+tinkle|ˈtɪŋkəl|ส่งเสียงกรุ๋งกริ๋ง|🔔|The bell tinkles.|กระดิ่งส่งเสียงกรุ๋งกริ๋ง
+trill|trɪl|ร้องรัวเสียง|🎶|The bird trills.|นกร้องรัวเสียง
+thrum|θrʌm|ดีดเบาๆ, ส่งเสียงหึ่งๆ|🎸|The engine thrums.|เครื่องยนต์ส่งเสียงหึ่งๆ
+toll|təʊl|ตีระฆัง|🔔|The bell tolls.|ระฆังดังกังวาน
+tone|təʊn|ปรับโทน|🎨|Tone down the color.|ปรับโทนสีให้อ่อนลง
+troll|trəʊl|ปั่นหัวคนในอินเทอร์เน็ต, ร้องเพลงเสียงสบายๆ|🧌|He trolls people online.|เขาปั่นหัวคนในอินเทอร์เน็ต
+tingle|ˈtɪŋɡəl|รู้สึกซ่าๆ, ส่งเสียงกังวาน|⚡|My foot tingles.|เท้าของฉันรู้สึกซ่าๆ
+whack|wæk|ตีดังโผะ|🏏|He whacked the ball.|เขาตีลูกบอลดังโผะ`],
+["อารมณ์ ท่าที และการตัดสิน","Attitude & Judgement",`tease|tiːz|แหย่, แกล้ง|😜|Do not tease the cat.|อย่าแกล้งแมว
+threaten|ˈθretən|ขู่|⚠️|He threatened to quit.|เขาขู่ว่าจะลาออก
+torment|tɔːˈment|ทรมาน|😖|Pain tormented him.|ความเจ็บปวดทรมานเขา
+trick|trɪk|หลอก, เล่นกล|🎩|He tricked me.|เขาหลอกฉัน
+trifle|ˈtraɪfəl|ทำเล่นๆ, ไม่เอาจริง|🙃|Do not trifle with me.|อย่าทำเล่นๆ กับฉัน
+tolerate|ˈtɒləreɪt|ทนได้, ยอมรับได้|😐|I cannot tolerate noise.|ฉันทนเสียงดังไม่ได้
+trust|trʌst|ไว้ใจ|🤝|I trust my friend.|ฉันไว้ใจเพื่อน
+treat|triːt|ปฏิบัติต่อ, เลี้ยง|🎁|Treat others kindly.|ปฏิบัติต่อผู้อื่นอย่างเมตตา
+vex|veks|ทำให้รำคาญ|😤|His rudeness vexes me.|ความหยาบคายของเขาทำให้ฉันรำคาญ
+vilify|ˈvɪlɪfaɪ|ใส่ร้ายป้ายสี|📰|The press vilified him.|สื่อใส่ร้ายป้ายสีเขา
+vindicate|ˈvɪndɪkeɪt|พิสูจน์ว่าบริสุทธิ์|⚖️|The test vindicated her.|ผลตรวจพิสูจน์ว่าเธอบริสุทธิ์
+violate|ˈvaɪəleɪt|ละเมิด|🚫|Do not violate the law.|อย่าละเมิดกฎหมาย
+venerate|ˈvenəreɪt|เคารพบูชา|🙏|They venerate their elders.|พวกเขาเคารพบูชาผู้อาวุโส
+vaunt|vɔːnt|โอ้อวด|🦚|He vaunts his wealth.|เขาโอ้อวดความร่ำรวย
+vacillate|ˈvæsɪleɪt|ลังเล, โอนเอน|⚖️|She vacillates between choices.|เธอลังเลระหว่างทางเลือก
+waver|ˈweɪvə|ลังเล, แกว่งไปมา|🤷|He wavered over the plan.|เขาลังเลเรื่องแผน
+wheedle|ˈwiːdəl|พูดหว่านล้อม|🥺|She wheedled him into it.|เธอพูดหว่านล้อมให้เขาทำ
+waive|weɪv|สละสิทธิ์|✍️|He waived the fee.|เขาสละสิทธิ์ค่าธรรมเนียม
+warn|wɔːn|เตือน|🚨|I warn you, it is hot.|ฉันเตือนแล้วนะ มันร้อน
+warrant|ˈwɒrənt|สมควรได้รับ, รับรอง|📜|The case warrants attention.|คดีนี้สมควรได้รับความสนใจ
+ward|wɔːd|ป้องกัน (ward off)|🛡️|Garlic wards off evil.|กระเทียมป้องกันสิ่งชั่วร้าย
+want|wɒnt|ต้องการ|🙏|I want some water.|ฉันต้องการน้ำ
+welcome|ˈwelkəm|ต้อนรับ|👋|We welcome guests.|เราต้อนรับแขก
+underestimate|ˌʌndərˈestɪmeɪt|ประเมินต่ำเกินไป|📉|Do not underestimate him.|อย่าประเมินเขาต่ำเกินไป
+undervalue|ˌʌndəˈvæljuː|ให้คุณค่าต่ำกว่าที่ควร|💎|Do not undervalue your work.|อย่าให้คุณค่างานของคุณต่ำเกินไป
+underachieve|ˌʌndərəˈtʃiːv|ทำได้ต่ำกว่าศักยภาพ|📉|He underachieves at school.|เขาทำได้ต่ำกว่าศักยภาพที่โรงเรียน
+undermine|ˌʌndəˈmaɪn|บั่นทอน|⛏️|Stress undermines health.|ความเครียดบั่นทอนสุขภาพ
+undergird|ˌʌndəˈɡɜːd|ค้ำจุนจากข้างล่าง|🏗️|Faith undergirds her hope.|ศรัทธาค้ำจุนความหวังของเธอ
+underpin|ˌʌndəˈpɪn|ค้ำจุน, เป็นรากฐาน|🧱|Facts underpin the theory.|ข้อเท็จจริงเป็นรากฐานของทฤษฎี
+uphold|ʌpˈhəʊld|ยึดถือ, สนับสนุน|⚖️|Judges uphold the law.|ผู้พิพากษายึดถือกฎหมาย
+unsettle|ʌnˈsetəl|ทำให้กระสับกระส่าย|😣|The news unsettled him.|ข่าวนั้นทำให้เขากระสับกระส่าย
+upset|ʌpˈset|ทำให้เสียใจ, ทำให้ล้ม|😢|The story upset her.|เรื่องนั้นทำให้เธอเสียใจ
+urge|ɜːdʒ|เร่งเร้า, กระตุ้น|📣|I urge you to rest.|ฉันขอเร่งให้คุณพักผ่อน
+usurp|juːˈzɜːp|แย่งชิง (อำนาจ)|👑|He usurped the throne.|เขาแย่งชิงบัลลังก์
+vitiate|ˈvɪʃieɪt|ทำให้เสื่อมเสีย|🧪|Lies vitiate the contract.|คำโกหกทำให้สัญญาเสื่อมเสีย
+triumph|ˈtraɪʌmf|ชนะ, ได้รับชัยชนะ|🏆|Good will triumph.|ความดีจะได้รับชัยชนะ
+vanquish|ˈvæŋkwɪʃ|ปราบ, พิชิต|⚔️|They vanquished the enemy.|พวกเขาปราบศัตรู
+thrive|θraɪv|เจริญเติบโตดี|🌻|Plants thrive in sunlight.|พืชเติบโตดีในแสงแดด
+vie|vaɪ|แข่งขัน|🏅|They vie for the prize.|พวกเขาแข่งกันชิงรางวัล`],
+["งาน การค้า และกิจกรรมอื่นๆ","Work, Trade & Activities",`trade|treɪd|ค้าขาย, แลกเปลี่ยน|🏪|They trade old books.|พวกเขาแลกหนังสือเก่า
+traffic|ˈtræfɪk|ค้า (ของผิดกฎหมาย), มีการจราจร|🚦|Gangs traffic drugs.|แก๊งค้ายาเสพติด
+transact|trænˈzækt|ทำธุรกรรม|💳|We transact online.|เราทำธุรกรรมออนไลน์
+undertake|ˌʌndəˈteɪk|ดำเนินการ, รับหน้าที่|📋|She undertook the task.|เธอรับหน้าที่นั้น
+underwrite|ˌʌndəˈraɪt|รับประกัน, สนับสนุนทางการเงิน|🏦|Banks underwrite loans.|ธนาคารรับประกันสินเชื่อ
+vend|vend|ขาย (ตู้ขายของ)|🥤|Machines vend drinks.|ตู้ขายเครื่องดื่ม
+vote|vəʊt|ลงคะแนน|🗳️|We vote on Sunday.|เราลงคะแนนวันอาทิตย์
+volunteer|ˌvɒlənˈtɪə|อาสา|🙋|She volunteers weekly.|เธออาสาทุกสัปดาห์
+wed|wed|แต่งงาน|💒|They wed in June.|พวกเขาแต่งงานเดือนมิถุนายน
+war|wɔː|ทำสงคราม|⚔️|The nations war for years.|ประเทศเหล่านั้นทำสงครามกันหลายปี
+wage|weɪdʒ|ดำเนิน (สงคราม/การรณรงค์)|📢|They wage a campaign.|พวกเขาดำเนินการรณรงค์
+tally|ˈtæli|นับคะแนน, ตรงกัน|🧮|Tally the votes.|นับคะแนนเสียง
+total|ˈtəʊtəl|รวมยอด|➕|Total the bill.|รวมยอดบิล
+toil|tɔɪl|ทำงานหนัก|⚒️|Farmers toil all day.|เกษตรกรทำงานหนักทั้งวัน
+trouble|ˈtrʌbəl|รบกวน, ทำให้กังวล|😟|Sorry to trouble you.|ขอโทษที่รบกวนนะ
+troubleshoot|ˈtrʌbəlʃuːt|หาสาเหตุและแก้ปัญหา|🛠️|Troubleshoot the network.|หาสาเหตุของปัญหาเครือข่าย
+trigger|ˈtrɪɡə|กระตุ้นให้เกิด|🎯|Dust triggers allergies.|ฝุ่นกระตุ้นอาการแพ้
+trap|træp|ดักจับ|🪤|Traps catch mice.|กับดักจับหนู
+tick|tɪk|ติ๊กถูก|☑️|Tick the correct box.|ติ๊กช่องที่ถูก
+tip|tɪp|ให้ทิป, เอียงเท|💵|We tip the waiter.|เราให้ทิปพนักงานเสิร์ฟ
+type|taɪp|พิมพ์|⌨️|Type your name.|พิมพ์ชื่อของคุณ
+time|taɪm|จับเวลา, กำหนดเวลา|⏱️|Time the race.|จับเวลาการแข่งขัน
+umpire|ˈʌmpaɪə|ตัดสินกีฬา|🧑‍⚖️|He umpires tennis matches.|เขาตัดสินการแข่งเทนนิส
+volley|ˈvɒli|ตีโต้ลูก (กีฬา)|🎾|They volley across the net.|พวกเขาตีโต้ลูกข้ามเน็ต
+tower|ˈtaʊə|สูงตระหง่าน|🗼|The tree towers over us.|ต้นไม้สูงตระหง่านเหนือเรา
+toy|tɔɪ|เล่นๆ, ลองคิด (toy with)|🧸|He toys with the idea.|เขาลองคิดเล่นๆ กับไอเดียนั้น`],
+["ดูแล ใช้งาน และอื่นๆ","Care, Use & Others",`take|teɪk|เอา, รับ|🤲|Take one pill daily.|กินยาหนึ่งเม็ดทุกวัน
+target|ˈtɑːɡɪt|เล็ง, มุ่งเป้า|🎯|Target the center.|เล็งไปที่ตรงกลาง
+tend|tend|ดูแล, มีแนวโน้ม|🌱|She tends the garden.|เธอดูแลสวน
+thresh|θreʃ|นวดข้าว|🌾|Farmers thresh wheat.|เกษตรกรนวดข้าวสาลี
+tire|ˈtaɪə|เหนื่อย, ทำให้เหนื่อย|😩|Long walks tire me.|การเดินไกลทำให้ฉันเหนื่อย
+top|tɒp|ปิดด้านบน, เหนือกว่า|🔝|Top the cake with cream.|ตกแต่งหน้าเค้กด้วยครีม
+touch|tʌtʃ|สัมผัส|👆|Do not touch it.|อย่าแตะมัน
+tub|tʌb|อาบน้ำ (ในอ่าง), ใส่ในถัง|🛁|She tubs the baby.|เธออาบน้ำให้ทารกในอ่าง
+turf|tɜːf|ปูหญ้า, ไล่ออก (turf out)|🌿|They turf the lawn.|พวกเขาปูหญ้าสนาม
+turn|tɜːn|หมุน, หัน|🔄|Turn the knob.|หมุนลูกบิด
+use|juːz|ใช้|🛠️|Use the right tool.|ใช้เครื่องมือที่ถูกต้อง
+utilize|ˈjuːtɪlaɪz|ใช้ประโยชน์|♻️|Utilize the space well.|ใช้พื้นที่ให้เป็นประโยชน์
+ulcerate|ˈʌlsəreɪt|เป็นแผลเปื่อย|🔴|The skin ulcerated.|ผิวหนังเป็นแผลเปื่อย
+value|ˈvæljuː|ให้คุณค่า|💎|I value your help.|ฉันให้คุณค่ากับความช่วยเหลือของคุณ
+vacuum|ˈvækjuːm|ดูดฝุ่น|🌀|Vacuum the carpet.|ดูดฝุ่นพรม
+vaccinate|ˈvæksɪneɪt|ฉีดวัคซีน|💉|We vaccinate kids.|เราฉีดวัคซีนให้เด็กๆ
+ventilate|ˈventɪleɪt|ระบายอากาศ|🪟|Ventilate the room.|ระบายอากาศในห้อง
+vegetate|ˈvedʒɪteɪt|ใช้ชีวิตเฉื่อยชา|🛋️|He vegetates on weekends.|เขาใช้ชีวิตเฉื่อยชาวันหยุด
+vamp|væmp|เล่นด้นสด, ยั่วยวน|🎹|The band vamps on stage.|วงดนตรีเล่นด้นสดบนเวที
+vest|vest|มอบ (สิทธิ/อำนาจ)|⚖️|Power is vested in the board.|อำนาจถูกมอบให้คณะกรรมการ
+view|vjuː|ชม, มอง|🏞️|View the lake from here.|ชมทะเลสาบจากตรงนี้
+visit|ˈvɪzɪt|เยี่ยม|🏥|I visit my aunt.|ฉันไปเยี่ยมป้า
+void|vɔɪd|ทำให้เป็นโมฆะ|📄|They voided the contract.|พวกเขาทำให้สัญญาเป็นโมฆะ
+wait|weɪt|รอ|⏳|Wait for me.|รอฉันด้วย
+wake|weɪk|ตื่น, ปลุก|⏰|Wake up at six.|ตื่นนอนหกโมง
+wall|wɔːl|สร้างกำแพง|🧱|They wall the garden.|พวกเขาสร้างกำแพงรอบสวน
+warm|wɔːm|อุ่น|🔥|Warm the milk.|อุ่นนม
+wash|wɒʃ|ล้าง|🧼|Wash your hands.|ล้างมือ
+waste|weɪst|สิ้นเปลือง|🗑️|Do not waste water.|อย่าสิ้นเปลืองน้ำ
+watch|wɒtʃ|ดู|📺|Watch the movie.|ดูหนัง
+water|ˈwɔːtə|รดน้ำ|🪴|Water the plants.|รดน้ำต้นไม้
+wear|weə|สวมใส่|👗|She wears a red dress.|เธอสวมชุดสีแดง
+web|web|สร้างใยเหมือนใยแมงมุม|🕸️|Spiders web the corner.|แมงมุมชักใยที่มุมห้อง
+weigh|weɪ|ชั่งน้ำหนัก|⚖️|Weigh the apples.|ชั่งแอปเปิล
+weight|weɪt|ถ่วงน้ำหนัก|🏋️|Weight the net down.|ถ่วงน้ำหนักตาข่ายให้จม
+well|wel|พุ่งขึ้น (เช่น น้ำตาคลอ)|💧|Tears welled in her eyes.|น้ำตาคลอเบ้าเธอ
+welt|welt|ทำให้เป็นรอยแผลเป็นนูน|🩹|The whip welted his skin.|แส้ทำให้ผิวเขาเป็นรอยนูน
+whale|weɪl|ล่าวาฬ, ตีอย่างแรง|🐋|They whaled the drum.|พวกเขาตีกลองอย่างแรง
+whelm|welm|ท่วมท้น|🌊|Waves whelmed the boat.|คลื่นท่วมเรือ
+whelp|welp|ออกลูก (สุนัข)|🐶|The dog whelped five pups.|สุนัขออกลูกห้าตัว
+whet|wet|ลับให้คม, กระตุ้นความอยาก|🔪|The smell whets my appetite.|กลิ่นนั้นกระตุ้นความอยากอาหารของฉัน
+tongue|tʌŋ|ใช้ลิ้น (ส่วนใหญ่เป็นคำนาม)|👅|He tongued the flute notes.|เขาใช้ลิ้นเป่าโน้ตฟลูต
+tool|tuːl|ตกแต่งด้วยเครื่องมือ (ส่วนใหญ่เป็นคำนาม)|🛠️|They tool the leather.|พวกเขาแกะลายหนังด้วยเครื่องมือ
+tup|tʌp|ผสมพันธุ์ (แกะตัวผู้) พบน้อย|🐑|The ram tups the ewes.|แกะตัวผู้ผสมพันธุ์กับแกะตัวเมีย`]
+];
+const C=["#ffd6e0","#d6ecff","#d9f5d9","#fff2c2","#e6d9ff","#ffe0cc","#c9f2ee","#f3d9f5"];
+const $=id=>document.getElementById(id);
+let cur=0,voice=null;
+function pick(){const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));
+ voice=v.find(x=>/google uk english male/i.test(x.name))||v.find(x=>/daniel|alex|david|guy|ryan|fred|mark|male|james|george/i.test(x.name))||v[0]||null}
+if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
+function say(t,e){if(e)e.stopPropagation();if(!('speechSynthesis' in window))return;speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice){u.voice=voice;u.lang=voice.lang}u.rate=.85;u.pitch=.8;speechSynthesis.speak(u)}
+function rows(i){return D[i][2].split("\n").map(l=>l.split("|"))}
+function render(){
+ const r=rows(cur);$("sub").textContent=D[cur][1]+" • "+r.length+" คำ";
+ $("tabs").innerHTML=D.map((d,i)=>`<button class="tab${i==cur?' on':''}" data-i="${i}">${i+1}. ${d[0]}</button>`).join("");
+ $("grid").innerHTML=r.map((x,i)=>{const c=C[(i+cur)%C.length];return `<div class="card" data-i="${i}"><div class="in">
+ <div class="face" style="background:${c}"><button class="spk" data-s="${i}" title="ฟังเสียง">🔊</button><div class="em">${x[3]}</div><div class="w">${x[0]}</div><div class="ph">/${x[1]}/</div></div>
+ <div class="face back" style="background:${c}"><div class="th">${x[2]}</div></div></div></div>`}).join("");
+ $("tb").innerHTML=r.map((x,i)=>`<tr><td>${i+1}</td><td class="w2">${x[0]}</td><td class="p">/${x[1]}/</td><td>${x[2]}</td><td>${x[4]}</td><td>${x[5]}</td><td><button data-t="${i}" title="ฟัง">🔊</button></td></tr>`).join("");
+}
+document.addEventListener("click",e=>{
+ const t=e.target.closest(".tab");if(t){cur=+t.dataset.i;render();return}
+ const s=e.target.closest("[data-s]");if(s){say(rows(cur)[s.dataset.s][0],e);return}
+ const b=e.target.closest("[data-t]");if(b){say(rows(cur)[b.dataset.t][4]);return}
+ const c=e.target.closest(".card");if(c){c.classList.toggle("f");if(!c.classList.contains("f"))say(rows(cur)[c.dataset.i][0])}
+});
+render();
+</script></body></html>
