@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Movement &amp; Physical Activity</title>
+<link href="https://fonts.googleapis.com/css2?family=ABeeZee&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf8ff;--tx:#2b2b36;--sf:#fff;--ln:#eadff3;--ac:#b9a3e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a24;--tx:#eee9f5;--sf:#2a2634;--ln:#403a4e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Thai",system-ui,sans-serif;padding:16px}
+h1{font-family:ABeeZee,sans-serif;text-align:center;margin:8px 0 14px;font-size:1.6rem}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;justify-content:safe center;flex-wrap:wrap}
+.tab{border:0;border-radius:999px;padding:9px 16px;font:600 .85rem "Noto Sans Thai",sans-serif;cursor:pointer;background:var(--sf);color:var(--tx);box-shadow:0 3px 10px rgba(120,90,160,.15);transition:.2s}
+.tab.on{background:var(--ac);color:#2b2b36;transform:translateY(-2px)}
+.sub{text-align:center;opacity:.7;font-size:.85rem;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;max-width:1100px;margin:0 auto}
+.card{height:190px;perspective:900px;cursor:pointer}
+.in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.card.f .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;box-shadow:0 8px 20px rgba(100,80,140,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center;color:#222}
+.back{transform:rotateY(180deg)}
+.em{font-size:3.2rem;line-height:1}
+.w{font-family:ABeeZee,sans-serif;font-size:1.45rem;color:#000;margin-top:6px}
+.ph{font-family:"Times New Roman",Times,serif;font-size:.95rem}
+.th{font-size:1.4rem;font-weight:600}
+.spk{position:absolute;top:8px;right:8px;border:0;background:rgba(255,255,255,.7);border-radius:50%;width:34px;height:34px;font-size:1rem;cursor:pointer}
+.wrap{max-width:1100px;margin:28px auto 0;overflow-x:auto;border-radius:18px;box-shadow:0 6px 18px rgba(100,80,140,.15);background:var(--sf)}
+table{border-collapse:collapse;width:100%;min-width:700px;font-size:.9rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--ln);vertical-align:top}
+th{background:var(--ac);color:#2b2b36;position:sticky;top:0}
+td.w2{font-family:ABeeZee,sans-serif;font-weight:700}
+td.p{font-family:"Times New Roman",serif}
+td button{border:0;background:none;cursor:pointer;font-size:1rem}
+</style></head><body>
+<h1>🤸 Movement &amp; Physical Activity</h1>
+<div class="tabs" id="tabs"></div>
+<div class="sub" id="sub"></div>
+<div class="grid" id="grid"></div>
+<div class="wrap"><table><thead><tr><th>#</th><th>Vocabulary</th><th>Phonetics</th><th>ความหมาย</th><th>Example sentence</th><th>แปลประโยค</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<script>
+const D=[
+["เดิน วิ่ง และการเคลื่อนที่","Locomotion",`walk|wɔːk|เดิน|🚶|We walk to school.|เราเดินไปโรงเรียน
+stroll|strəʊl|เดินเล่น, เดินชิลล์|🌳|They stroll along the beach.|พวกเขาเดินเล่นริมชายหาด
+wander|ˈwɒndə|เดินเตร็ดเตร่, เดินไปเรื่อย|🧭|He wanders around town.|เขาเดินเตร็ดเตร่รอบเมือง
+hike|haɪk|เดินป่า, เดินเขา|🥾|We hike every weekend.|เราเดินป่าทุกสุดสัปดาห์
+march|mɑːtʃ|เดินสวนสนาม, เดินขบวน|🪖|Soldiers march together.|ทหารเดินสวนสนามพร้อมกัน
+jog|dʒɒɡ|วิ่งเหยาะๆ|🏃‍♀️|She jogs in the park.|เธอวิ่งเหยาะๆ ในสวน
+run|rʌn|วิ่ง|🏃|I run every morning.|ฉันวิ่งทุกเช้า
+sprint|sprɪnt|วิ่งเร็ว, วิ่งสปรินต์|⚡|He sprinted to the bus.|เขาวิ่งเร็วไปขึ้นรถบัส
+race|reɪs|แข่งความเร็ว|🏁|They race each other.|พวกเขาแข่งความเร็วกัน
+rush|rʌʃ|รีบเร่ง, พุ่งไป|💨|Do not rush me.|อย่ามารีบเร่งฉัน
+hurry|ˈhʌri|รีบ|⏱️|Hurry up, we are late.|รีบหน่อย เราสายแล้ว
+hop|hɒp|กระโดดขาเดียว, กระโดดเด้งๆ|🐇|Rabbits hop fast.|กระต่ายกระโดดเร็ว
+skip|skɪp|กระโดดเหยาะๆ, ข้าม|🎀|Kids skip to school.|เด็กๆ กระโดดเหยาะๆ ไปโรงเรียน
+jump|dʒʌmp|กระโดด|🦘|Jump over the puddle.|กระโดดข้ามแอ่งน้ำ
+leap|liːp|กระโจน, ก้าวกระโดด|🐸|The frog leaps.|กบกระโจน
+crawl|krɔːl|คลาน|👶|Babies crawl first.|ทารกคลานก่อน
+follow|ˈfɒləʊ|ตาม|👣|Follow me.|ตามฉันมา
+lead|liːd|นำ, นำทาง|🚩|She leads the group.|เธอนำกลุ่ม`],
+["ทิศทางและการเข้าออก","Direction & Position Change",`approach|əˈprəʊtʃ|เข้าใกล้|🚶‍♂️|Approach the door slowly.|เดินเข้าใกล้ประตูช้าๆ
+enter|ˈentə|เข้า|🚪|Please enter quietly.|กรุณาเข้าไปอย่างเงียบๆ
+exit|ˈeɡzɪt|ออก|🚶‍♀️|Exit through the back door.|ออกทางประตูหลัง
+cross|krɒs|ข้าม|🛣️|Cross the road carefully.|ข้ามถนนอย่างระวัง
+climb|klaɪm|ปีน, ไต่ขึ้น|🧗|We climb the mountain.|เราปีนภูเขา
+descend|dɪˈsend|ลงมา, ไต่ลง|⬇️|They descend the stairs.|พวกเขาเดินลงบันได
+step|step|ก้าว|👣|Step forward.|ก้าวไปข้างหน้า
+step up|step ʌp|ก้าวขึ้น|⬆️|Step up onto the stage.|ก้าวขึ้นไปบนเวที
+step down|step daʊn|ก้าวลง|🔽|Step down from the stool.|ก้าวลงจากเก้าอี้สตูล
+move|muːv|เคลื่อนที่, ขยับ|↔️|Move your chair.|ขยับเก้าอี้ของคุณ
+turn|tɜːn|หัน, เลี้ยว|↪️|Turn left here.|เลี้ยวซ้ายตรงนี้
+rotate|rəʊˈteɪt|หมุน|🔄|The earth rotates.|โลกหมุนรอบตัวเอง`],
+["กีฬาทางน้ำ ยานพาหนะ และการลื่นไถล","Water Sports, Riding & Gliding",`swim|swɪm|ว่ายน้ำ|🏊|We swim in the sea.|เราว่ายน้ำในทะเล
+dive|daɪv|ดำน้ำ, กระโดดน้ำ|🤿|He dives from the rock.|เขากระโดดน้ำจากโขดหิน
+float|fləʊt|ลอย|🛟|Leaves float on water.|ใบไม้ลอยบนน้ำ
+paddle|ˈpædəl|พาย (เรือเล็ก/แคนู)|🛶|We paddle across the lake.|เราพายข้ามทะเลสาบ
+row|rəʊ|พายเรือ (ใช้ไม้พาย)|🚣|They row to the island.|พวกเขาพายเรือไปเกาะ
+cycle|ˈsaɪkəl|ปั่นจักรยาน|🚴|I cycle to work.|ฉันปั่นจักรยานไปทำงาน
+ride|raɪd|ขี่|🐴|She rides a horse.|เธอขี่ม้า
+skate|skeɪt|เล่นสเก็ต|⛸️|Kids skate on the ice.|เด็กๆ เล่นสเก็ตบนน้ำแข็ง
+ski|skiː|เล่นสกี|⛷️|We ski in winter.|เราเล่นสกีหน้าหนาว
+slide|slaɪd|ไถล, เลื่อน|🛝|Kids slide down.|เด็กๆ ไถลลงมา`],
+["ท่าทางและการเคลื่อนไหวร่างกาย","Posture & Body Movement",`sit|sɪt|นั่ง|🪑|Sit down, please.|เชิญนั่งลง
+stand|stænd|ยืน|🧍|Stand in line.|ยืนต่อแถว
+lie down|laɪ daʊn|นอนลง|🛌|Lie down and rest.|นอนลงและพักผ่อน
+kneel|niːl|คุกเข่า|🧎|Kneel on the mat.|คุกเข่าบนเสื่อ
+squat|skwɒt|นั่งยองๆ, สควอท|🦵|Do ten squats.|ทำสควอทสิบครั้ง
+bend|bend|งอ, ก้ม|🙇|Bend your knees.|งอเข่า
+bend down|bend daʊn|ก้มตัวลง|⬇️|Bend down to tie your shoes.|ก้มตัวลงผูกเชือกรองเท้า
+straighten|ˈstreɪtən|ทำให้ตรง, ยืดให้ตรง|📏|Straighten your back.|ยืดหลังให้ตรง
+stretch|stretʃ|ยืดเหยียด|🤸‍♀️|Stretch your arms.|ยืดแขน
+twist|twɪst|บิด|🌀|Twist your waist.|บิดเอว
+swing|swɪŋ|แกว่ง, ห้อย|🎠|Swing your arms.|แกว่งแขน
+balance|ˈbæləns|ทรงตัว, สมดุล|⚖️|Balance on one leg.|ทรงตัวด้วยขาข้างเดียว`],
+["การหายใจ","Breathing",`breathe|briːð|หายใจ|🌬️|Breathe slowly.|หายใจช้าๆ
+inhale|ɪnˈheɪl|หายใจเข้า|😮‍💨|Inhale deeply.|หายใจเข้าลึกๆ
+exhale|eksˈheɪl|หายใจออก|💨|Exhale slowly.|หายใจออกช้าๆ`],
+["จับ ยก ดึง ผลัก สิ่งของ","Handling Objects",`carry|ˈkæri|ถือ, แบก|🧳|I carry the bag.|ฉันถือกระเป๋า
+pick up|pɪk ʌp|หยิบขึ้น, ยกขึ้น|🤲|Pick up the pen.|หยิบปากกาขึ้นมา
+lift|lɪft|ยก|🏋️|Lift the box.|ยกกล่อง
+lower|ˈləʊə|ลดลง, วางลง|⬇️|Lower the box slowly.|วางกล่องลงช้าๆ
+grab|ɡræb|คว้า, ฉวย|🫳|Grab the rope!|คว้าเชือกไว้
+catch|kætʃ|จับ, รับ (ลูกบอล)|🧤|Catch the ball.|รับลูกบอล
+throw|θrəʊ|โยน, ขว้าง|🥏|Throw the ball.|โยนลูกบอล
+pass|pɑːs|ส่ง, ผ่าน|🏈|Pass me the ball.|ส่งลูกบอลให้ฉัน
+drop|drɒp|ทำตก, ปล่อยลง|💧|Do not drop the glass.|อย่าทำแก้วตก
+release|rɪˈliːs|ปล่อย, ปลดปล่อย|🕊️|Release the rope.|ปล่อยเชือก
+reach|riːtʃ|เอื้อมถึง|🙆|Reach for the shelf.|เอื้อมไปที่ชั้นวาง
+pull|pʊl|ดึง|🪢|Pull the rope.|ดึงเชือก
+push|pʊʃ|ผลัก, ดัน|🚪|Push the door.|ผลักประตู
+drag|dræɡ|ลาก|🧳|Drag the box here.|ลากกล่องมาตรงนี้
+press|pres|กด|🔘|Press the button.|กดปุ่ม
+roll|rəʊl|กลิ้ง, ม้วน|🎳|Roll the ball.|กลิ้งลูกบอล
+shake|ʃeɪk|เขย่า, สั่น|🥤|Shake the bottle.|เขย่าขวด
+touch|tʌtʃ|สัมผัส, แตะ|👆|Do not touch it.|อย่าแตะมัน`],
+["กีฬาและการแข่งขัน","Sports & Competition",`compete|kəmˈpiːt|แข่งขัน|🏅|They compete in a race.|พวกเขาแข่งขันวิ่ง
+kick|kɪk|เตะ|⚽|Kick the ball.|เตะลูกบอล
+hit|hɪt|ตี, ตีโดน|🏏|He hit the ball far.|เขาตีลูกบอลไปไกล
+punch|pʌntʃ|ต่อย|🥊|Boxers punch hard.|นักมวยต่อยแรง
+shoot|ʃuːt|ยิง, ยิงประตู|🥅|He shoots and scores.|เขายิงประตูได้
+dribble|ˈdrɪbəl|เลี้ยงบอล|🏀|She dribbles past him.|เธอเลี้ยงบอลผ่านเขาไป
+bounce|baʊns|เด้ง, ตีให้กระดอน|⚽|The ball bounces high.|ลูกบอลเด้งสูง
+serve|sɜːv|เสิร์ฟ (เทนนิส/วอลเลย์บอล)|🎾|She serves first.|เธอเสิร์ฟก่อน
+block|blɒk|ขวาง, บล็อก|🖐️|He blocked the shot.|เขาบล็อกลูกยิง
+tackle|ˈtækəl|แย่งบอล, เข้าสกัด|🏉|He tackled the player.|เขาเข้าสกัดผู้เล่น
+dodge|dɒdʒ|หลบ, เลี่ยง|💨|She dodged the ball.|เธอหลบลูกบอล
+avoid|əˈvɔɪd|หลีกเลี่ยง|🚧|Avoid the puddle.|เลี่ยงแอ่งน้ำ`],
+["ฝึกซ้อมและออกกำลังกาย","Training & Fitness",`exercise|ˈeksəsaɪz|ออกกำลังกาย|🏋️|Exercise every day.|ออกกำลังกายทุกวัน
+train|treɪn|ฝึก, ฝึกซ้อม|💪|We train every week.|เราฝึกซ้อมทุกสัปดาห์
+practise|ˈpræktɪs|ฝึกฝน, ซ้อม|🎯|Practise your serve.|ซ้อมการเสิร์ฟของคุณ
+strengthen|ˈstreŋθən|ทำให้แข็งแรง|🦾|Squats strengthen your legs.|การสควอททำให้ขาแข็งแรง`],
+["การแสดงออกด้วยท่าทาง","Gestures & Expression",`nod|nɒd|พยักหน้า|🙆‍♂️|He nodded yes.|เขาพยักหน้าตกลง
+wave|weɪv|โบกมือ, โบก|👋|She waves goodbye.|เธอโบกมือลา
+clap|klæp|ปรบมือ|👏|Everyone claps loudly.|ทุกคนปรบมือเสียงดัง
+dance|dɑːns|เต้นรำ|💃|They dance together.|พวกเขาเต้นรำด้วยกัน`]
+];
+const C=["#ffd6e0","#d6ecff","#d9f5d9","#fff2c2","#e6d9ff","#ffe0cc","#c9f2ee","#f3d9f5"];
+const $=id=>document.getElementById(id);
+let cur=0,voice=null;
+function pick(){const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));
+ voice=v.find(x=>/google uk english male/i.test(x.name))||v.find(x=>/daniel|alex|david|guy|ryan|fred|mark|male|james|george/i.test(x.name))||v[0]||null}
+if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
+function say(t,e){if(e)e.stopPropagation();if(!('speechSynthesis' in window))return;speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice){u.voice=voice;u.lang=voice.lang}u.rate=.85;u.pitch=.8;speechSynthesis.speak(u)}
+function rows(i){return D[i][2].split("\n").map(l=>l.split("|"))}
+function render(){
+ const r=rows(cur);$("sub").textContent=D[cur][1]+" • "+r.length+" คำ";
+ $("tabs").innerHTML=D.map((d,i)=>`<button class="tab${i==cur?' on':''}" data-i="${i}">${i+1}. ${d[0]}</button>`).join("");
+ $("grid").innerHTML=r.map((x,i)=>{const c=C[(i+cur)%C.length];return `<div class="card" data-i="${i}"><div class="in">
+ <div class="face" style="background:${c}"><button class="spk" data-s="${i}" title="ฟังเสียง">🔊</button><div class="em">${x[3]}</div><div class="w">${x[0]}</div><div class="ph">/${x[1]}/</div></div>
+ <div class="face back" style="background:${c}"><div class="th">${x[2]}</div></div></div></div>`}).join("");
+ $("tb").innerHTML=r.map((x,i)=>`<tr><td>${i+1}</td><td class="w2">${x[0]}</td><td class="p">/${x[1]}/</td><td>${x[2]}</td><td>${x[4]}</td><td>${x[5]}</td><td><button data-t="${i}" title="ฟัง">🔊</button></td></tr>`).join("");
+}
+document.addEventListener("click",e=>{
+ const t=e.target.closest(".tab");if(t){cur=+t.dataset.i;render();return}
+ const s=e.target.closest("[data-s]");if(s){say(rows(cur)[s.dataset.s][0],e);return}
+ const b=e.target.closest("[data-t]");if(b){say(rows(cur)[b.dataset.t][4]);return}
+ const c=e.target.closest(".card");if(c){c.classList.toggle("f");if(!c.classList.contains("f"))say(rows(cur)[c.dataset.i][0])}
+});
+render();
+</script></body></html>

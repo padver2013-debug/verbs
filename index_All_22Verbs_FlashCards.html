@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Verbs Flash Cards | หน้าหลัก</title>
+<link href="https://fonts.googleapis.com/css2?family=ABeeZee&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf8ff;--tx:#2b2b36;--sf:#fff;--ac:#b9a3e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a24;--tx:#eee9f5;--sf:#2a2634}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Thai",system-ui,sans-serif;padding:20px}
+h1{font-family:ABeeZee,sans-serif;text-align:center;margin:10px 0 4px;font-size:1.8rem}
+.sub{text-align:center;opacity:.7;margin-bottom:16px;font-size:.9rem}
+.bar{max-width:520px;margin:0 auto 20px}
+.bar input{width:100%;border:0;border-radius:999px;padding:12px 18px;font:inherit;background:var(--sf);color:var(--tx);box-shadow:0 3px 10px rgba(120,90,160,.18)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;max-width:1150px;margin:0 auto}
+a.card,div.card{display:flex;flex-direction:column;gap:4px;border-radius:26px;padding:18px;text-decoration:none;color:#222;box-shadow:0 8px 20px rgba(100,80,140,.22);transition:.2s;min-height:170px}
+a.card:hover{transform:translateY(-4px)}
+.card.off{opacity:.5;box-shadow:none;border:2px dashed rgba(0,0,0,.25);background:transparent!important;color:var(--tx)}
+.n{font-size:.8rem;opacity:.65;font-weight:600}
+.em{font-size:2.4rem;line-height:1.1}
+.en{font-family:ABeeZee,sans-serif;font-size:1.05rem;color:#000}
+.off .en{color:var(--tx)}
+.th{font-size:.9rem;font-weight:600}
+.meta{margin-top:auto;font-size:.8rem;opacity:.75}
+</style></head><body>
+<h1>📚 Verbs Flash Cards</h1>
+<div class="sub">22 ชุด • 2782 คำ • คลิกเพื่อเปิดชุดคำศัพท์ (วางไฟล์ทั้งหมดไว้ในโฟลเดอร์เดียวกัน)</div>
+<div class="bar"><input id="q" placeholder="ค้นหาชื่อชุด เช่น cooking, ทำอาหาร"></div>
+<div class="grid" id="g"></div>
+<script>
+const S=[{"n": 1, "f": "vocab-everyday-flipcards.html", "e": "☀️", "en": "Everyday Actions", "th": "การกระทำทั่วไป กิจวัตรประจำวันและงานบ้าน", "tabs": 6, "words": 91}, {"n": 2, "f": "vocab-chores-routines-flipcards.html", "e": "🏡", "en": "Chores & Daily Routines", "th": "งานบ้านและกิจวัตรประจำวัน", "tabs": 9, "words": 81}, {"n": 3, "f": "vocab-thinking-comm-flipcards.html", "e": "💭", "en": "Thinking & Communication", "th": "การคิดและการสื่อสาร", "tabs": 4, "words": 97}, {"n": 4, "f": "vocab-movement-flipcards.html", "e": "🤸", "en": "Movement & Physical Activity", "th": "การเคลื่อนไหว", "tabs": 9, "words": 93}, {"n": 5, "f": "vocab-creative-flipcards.html", "e": "🎨", "en": "Creative & Artistic Actions", "th": "การทำงานสร้างสรรค์", "tabs": 8, "words": 92}, {"n": 6, "f": "vocab-flipcards.html", "e": "💞", "en": "Emotional & Social Actions", "th": "การแสดงอารมณ์และสังคม", "tabs": 8, "words": 98}, {"n": 7, "f": "vocab-problem-solving-flipcards.html", "e": "🧠", "en": "Problem-Solving & Decision-Making", "th": "การแก้ปัญหาและการตัดสินใจ", "tabs": 10, "words": 100}, {"n": 8, "f": "vocab-conversation-flipcards.html", "e": "💬", "en": "Interaction / Conversation Actions", "th": "การสื่อสารและปฏิสัมพันธ์", "tabs": 10, "words": 99}, {"n": 9, "f": "vocab-work-flipcards.html", "e": "💼", "en": "Work & Task Actions", "th": "การทำงานและหน้าที่", "tabs": 8, "words": 100}, {"n": 10, "f": "vocab-learning-flipcards.html", "e": "🎓", "en": "Learning & Study Actions", "th": "การเรียนรู้และการศึกษา", "tabs": 12, "words": 99}, {"n": 11, "f": "vocab-body-flipcards.html", "e": "🏃", "en": "Body Actions", "th": "การใช้ร่างกาย", "tabs": 11, "words": 149}, {"n": 12, "f": "vocab-sensory-flipcards.html", "e": "👁️", "en": "Sensory Actions", "th": "การรับรู้ด้วยประสาทสัมผัส", "tabs": 11, "words": 92}, {"n": 13, "f": "vocab-tech-flipcards.html", "e": "💻", "en": "Technology & Digital Actions", "th": "การใช้เทคโนโลยี", "tabs": 8, "words": 100}, {"n": 14, "f": "vocab-leisure-flipcards.html", "e": "🎡", "en": "Fun & Leisure Activities", "th": "กิจกรรมยามว่าง", "tabs": 8, "words": 108}, {"n": 15, "f": "vocab-outdoor-flipcards.html", "e": "🏕️", "en": "Outdoor Activities", "th": "กิจกรรมนอกบ้าน", "tabs": 9, "words": 100}, {"n": 16, "f": "vocab-chores-flipcards.html", "e": "🧹", "en": "Household Chores", "th": "งานบ้าน", "tabs": 7, "words": 89}, {"n": 17, "f": "vocab-fixing-flipcards.html", "e": "🔧", "en": "Fixing & Handling Things", "th": "การซ่อมแซมและดูแลสิ่งของ", "tabs": 10, "words": 200}, {"n": 18, "f": "vocab-media-flipcards.html", "e": "📡", "en": "Communication & Media", "th": "การสื่อสาร", "tabs": 9, "words": 99}, {"n": 19, "f": "vocab-cooking-flipcards.html", "e": "🍳", "en": "Cooking & Kitchen Actions", "th": "การทำอาหาร", "tabs": 8, "words": 100}, {"n": 20, "f": "vocab-shopping-flipcards.html", "e": "🛒", "en": "Shopping Actions", "th": "การซื้อของ", "tabs": 12, "words": 200}, {"n": 21, "f": "vocab-medical-flipcards.html", "e": "🩺", "en": "Health & Medical Actions", "th": "การแพทย์และสุขภาพ", "tabs": 10, "words": 225}, {"n": 22, "f": "vocab-verb-collection-flipcards.html", "e": "📚", "en": "Verb Vocabulary Collection", "th": "รวมคำกริยาจากไฟล์ที่แนบ", "tabs": 12, "words": 370}];
+const C=["#ffd6e0","#d6ecff","#d9f5d9","#fff2c2","#e6d9ff","#ffe0cc","#c9f2ee","#f3d9f5"];
+function draw(){
+ const q=document.getElementById("q").value.trim().toLowerCase();
+ document.getElementById("g").innerHTML=S.filter(s=>!q||(s.en+" "+s.th).toLowerCase().includes(q)).map(s=>{
+  const c=C[(s.n-1)%C.length];
+  const meta=s.f?`${s.tabs} แท็บ • ${s.words} คำ`:"รอเพิ่มไฟล์";
+  const inner=`<div class="n">ชุดที่ ${s.n}</div><div class="em">${s.e}</div><div class="en">${s.en}</div><div class="th">${s.th}</div><div class="meta">${meta}</div>`;
+  return s.f?`<a class="card" style="background:${c}" href="${s.f}">${inner}</a>`:`<div class="card off">${inner}</div>`}).join("");
+}
+document.getElementById("q").addEventListener("input",draw);draw();
+</script></body></html>
