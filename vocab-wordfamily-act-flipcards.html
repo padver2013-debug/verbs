@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Word Family: ACT</title>
+<link href="https://fonts.googleapis.com/css2?family=ABeeZee&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf8ff;--tx:#2b2b36;--sf:#fff;--ln:#eadff3;--ac:#b9a3e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a24;--tx:#eee9f5;--sf:#2a2634;--ln:#403a4e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Thai",system-ui,sans-serif;padding:16px}
+h1{font-family:ABeeZee,sans-serif;text-align:center;margin:8px 0 14px;font-size:1.6rem}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;justify-content:safe center;flex-wrap:wrap}
+.tab{border:0;border-radius:999px;padding:9px 16px;font:600 .85rem "Noto Sans Thai",sans-serif;cursor:pointer;background:var(--sf);color:var(--tx);box-shadow:0 3px 10px rgba(120,90,160,.15);transition:.2s}
+.tab.on{background:var(--ac);color:#2b2b36;transform:translateY(-2px)}
+.sub{text-align:center;opacity:.7;font-size:.85rem;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;max-width:1100px;margin:0 auto}
+.card{height:190px;perspective:900px;cursor:pointer}
+.in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.card.f .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;box-shadow:0 8px 20px rgba(100,80,140,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center;color:#222}
+.back{transform:rotateY(180deg)}
+.em{font-size:3.2rem;line-height:1}
+.w{font-family:ABeeZee,sans-serif;font-size:1.45rem;color:#000;margin-top:6px}
+.ph{font-family:"Times New Roman",Times,serif;font-size:.95rem}
+.th{font-size:1.4rem;font-weight:600}
+.spk{position:absolute;top:8px;right:8px;border:0;background:rgba(255,255,255,.7);border-radius:50%;width:34px;height:34px;font-size:1rem;cursor:pointer}
+.wrap{max-width:1100px;margin:28px auto 0;overflow-x:auto;border-radius:18px;box-shadow:0 6px 18px rgba(100,80,140,.15);background:var(--sf)}
+table{border-collapse:collapse;width:100%;min-width:700px;font-size:.9rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--ln);vertical-align:top}
+th{background:var(--ac);color:#2b2b36;position:sticky;top:0}
+td.w2{font-family:ABeeZee,sans-serif;font-weight:700}
+td.p{font-family:"Times New Roman",serif}
+td button{border:0;background:none;cursor:pointer;font-size:1rem}
+</style></head><body>
+<h1>🧬 Word Family: ACT</h1>
+<div class="tabs" id="tabs"></div>
+<div class="sub" id="sub"></div>
+<div class="grid" id="grid"></div>
+<div class="wrap"><table><thead><tr><th>#</th><th>Vocabulary</th><th>Phonetics</th><th>ความหมาย</th><th>Example sentence</th><th>แปลประโยค</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<script>
+const D=[
+["กริยา","Verbs",`act|ækt|กระทำ, แสดง|🎬|He acts in a movie.|เขาแสดงในภาพยนตร์
+react|riˈækt|ตอบสนอง, ปฏิกิริยา|😲|How did she react?|เธอตอบสนองอย่างไร
+interact|ˌɪntərˈækt|โต้ตอบ, มีปฏิสัมพันธ์|👥|Kids interact with each other.|เด็กๆ มีปฏิสัมพันธ์กัน
+counteract|ˌkaʊntərˈækt|ต้านฤทธิ์, ตอบโต้ให้เป็นกลาง|🛡️|This drug counteracts the poison.|ยานี้ต้านฤทธิ์พิษ
+transact|trænˈzækt|ทำธุรกรรม|💳|We transact online.|เราทำธุรกรรมออนไลน์
+enact|ɪˈnækt|ตรา (กฎหมาย), แสดงเป็นบท|📜|Parliament enacted a new law.|รัฐสภาตรากฎหมายฉบับใหม่
+reenact|ˌriːɪˈnækt|แสดงเหตุการณ์ซ้ำ, จำลองเหตุการณ์|🎭|They reenact the battle.|พวกเขาแสดงจำลองการรบ
+activate|ˈæktɪveɪt|เปิดใช้งาน, กระตุ้นให้ทำงาน|🟢|Activate your account.|เปิดใช้งานบัญชีของคุณ
+reactivate|riˈæktɪveɪt|เปิดใช้งานอีกครั้ง|🔄|Reactivate your card.|เปิดใช้งานบัตรของคุณอีกครั้ง
+actuate|ˈæktʃueɪt|ขับเคลื่อน, ทำให้เครื่องทำงาน|⚙️|The button actuates the valve.|ปุ่มนี้ขับเคลื่อนวาล์ว
+actualize|ˈæktʃuəlaɪz|ทำให้เป็นจริง, บรรลุผล|🌟|Actualize your dreams.|ทำความฝันของคุณให้เป็นจริง`],
+["คำนามที่เป็นการกระทำหรือเหตุการณ์","Nouns: Actions & Events",`act|ækt|การกระทำ, องก์ (ละคร), พระราชบัญญัติ|📜|It was an act of kindness.|นั่นเป็นการกระทำที่แสดงความเมตตา
+action|ˈækʃən|การกระทำ, การปฏิบัติ|🎯|Take action now.|ลงมือทำเดี๋ยวนี้
+actions|ˈækʃənz|การกระทำหลายอย่าง (พหูพจน์)|🧾|Actions speak louder than words.|การกระทำดังกว่าคำพูด
+reaction|riˈækʃən|ปฏิกิริยา, การตอบสนอง|⚗️|Her reaction was calm.|ปฏิกิริยาของเธอสงบนิ่ง
+inaction|ɪnˈækʃən|การไม่ลงมือทำ|⏸️|Inaction can be costly.|การไม่ลงมือทำอาจมีราคาแพง
+interaction|ˌɪntərˈækʃən|ปฏิสัมพันธ์|🤝|Human interaction matters.|ปฏิสัมพันธ์ระหว่างมนุษย์เป็นสิ่งสำคัญ
+counteraction|ˌkaʊntərˈækʃən|การต้านฤทธิ์, การตอบโต้|🛡️|The counteraction was quick.|การตอบโต้เกิดขึ้นอย่างรวดเร็ว
+transaction|trænˈzækʃən|ธุรกรรม|🧾|The transaction is complete.|ธุรกรรมเสร็จสมบูรณ์
+enactment|ɪˈnæktmənt|การตรากฎหมาย, การแสดงบท|⚖️|The enactment took a year.|การตรากฎหมายใช้เวลาหนึ่งปี
+activation|ˌæktɪˈveɪʃən|การเปิดใช้งาน|🔛|Card activation is free.|การเปิดใช้งานบัตรฟรี
+reactivation|riˌæktɪˈveɪʃən|การเปิดใช้งานอีกครั้ง|🔁|Reactivation takes one day.|การเปิดใช้งานอีกครั้งใช้เวลาหนึ่งวัน
+actuation|ˌæktʃuˈeɪʃən|การขับเคลื่อน, การสั่งให้ทำงาน|⚙️|The actuation is automatic.|การขับเคลื่อนเป็นแบบอัตโนมัติ
+actualization|ˌæktʃuəlaɪˈzeɪʃən|การทำให้เป็นจริง|🌠|Self-actualization is a goal.|การทำให้ศักยภาพของตนเป็นจริงเป็นเป้าหมาย`],
+["คำนามที่เป็นกิจกรรมและสภาวะ","Nouns: Activities & States",`activity|ækˈtɪvəti|กิจกรรม, ความเคลื่อนไหว|🎨|Art is my favorite activity.|ศิลปะเป็นกิจกรรมที่ฉันชอบที่สุด
+activities|ækˈtɪvətiz|กิจกรรมหลายอย่าง (พหูพจน์)|🏕️|We enjoy outdoor activities.|เราชอบกิจกรรมกลางแจ้ง
+inactivity|ˌɪnækˈtɪvəti|ความเฉื่อยชา, การไม่เคลื่อนไหว|🛋️|Inactivity harms health.|ความเฉื่อยชาเป็นอันตรายต่อสุขภาพ
+interactivity|ˌɪntərækˈtɪvəti|ความสามารถในการโต้ตอบ|🖱️|The site offers interactivity.|เว็บไซต์นี้มีความสามารถในการโต้ตอบ
+actuality|ˌæktʃuˈæləti|ความเป็นจริง, สภาพที่เป็นจริง|🌍|In actuality, he was wrong.|ตามความเป็นจริงแล้ว เขาเข้าใจผิด
+activism|ˈæktɪvɪzəm|การเคลื่อนไหวทางสังคมหรือการเมือง|✊|Youth activism is growing.|การเคลื่อนไหวของเยาวชนกำลังเพิ่มขึ้น`],
+["คำนามที่เป็นบุคคลหรือสิ่งของ","Nouns: People & Things",`actor|ˈæktə|นักแสดง (ชาย/ทั่วไป), ผู้กระทำ|🎭|He is a famous actor.|เขาเป็นนักแสดงชื่อดัง
+actress|ˈæktrəs|นักแสดงหญิง (ปัจจุบันนิยมใช้ actor กับทุกเพศ)|🌟|She is a talented actress.|เธอเป็นนักแสดงหญิงที่มีพรสวรรค์
+activist|ˈæktɪvɪst|นักเคลื่อนไหว|📢|The activist gave a speech.|นักเคลื่อนไหวกล่าวสุนทรพจน์
+actionist|ˈækʃənɪst|ผู้นิยมการลงมือทำ (พบน้อยมาก)|🏃|He is an actionist, not a talker.|เขาเป็นคนนิยมลงมือทำ ไม่ใช่นักพูด
+enactor|ɪˈnæktə|ผู้ตรา/ผู้แสดง (พบน้อย)|📜|The enactor of the law spoke.|ผู้ตรากฎหมายกล่าว
+activator|ˈæktɪveɪtə|ตัวกระตุ้น, ตัวเปิดใช้งาน|🔑|This enzyme is an activator.|เอนไซม์นี้เป็นตัวกระตุ้น
+actuator|ˈæktʃueɪtə|ตัวขับเคลื่อน (อุปกรณ์เครื่องกล)|⚙️|The actuator moves the arm.|ตัวขับเคลื่อนทำให้แขนกลเคลื่อนที่`],
+["คุณศัพท์","Adjectives",`active|ˈæktɪv|กระตือรือร้น, ใช้งานอยู่|🏃|She is very active.|เธอกระตือรือร้นมาก
+inactive|ɪnˈæktɪv|ไม่ทำงาน, เฉื่อยชา|😴|The account is inactive.|บัญชีนี้ไม่ได้ใช้งาน
+reactive|riˈæktɪv|ว่องไวต่อปฏิกิริยา, ตอบสนองต่อสิ่งเร้า|⚗️|Sodium is highly reactive.|โซเดียมว่องไวต่อปฏิกิริยามาก
+overactive|ˌəʊvərˈæktɪv|ทำงานมากเกินไป|⚡|He has an overactive imagination.|เขามีจินตนาการที่ทำงานมากเกินไป
+hyperactive|ˌhaɪpərˈæktɪv|ซนมาก, ทำงานเกินปกติ|🌪️|The puppy is hyperactive.|ลูกสุนัขซนมาก
+actual|ˈæktʃuəl|จริง, ตามความเป็นจริง|✅|What is the actual cost?|ราคาจริงเท่าไร
+actionable|ˈækʃənəbəl|นำไปปฏิบัติได้, ฟ้องร้องได้|📋|We need actionable advice.|เราต้องการคำแนะนำที่นำไปปฏิบัติได้
+interactive|ˌɪntərˈæktɪv|โต้ตอบได้|🖥️|It is an interactive map.|นี่เป็นแผนที่แบบโต้ตอบได้
+counteractive|ˌkaʊntərˈæktɪv|ที่ต้านฤทธิ์, ที่ตอบโต้|🛡️|It has a counteractive effect.|มันมีผลต้านฤทธิ์
+transactional|trænˈzækʃənəl|เกี่ยวกับธุรกรรม, แลกเปลี่ยนผลประโยชน์|🔄|It is a transactional relationship.|เป็นความสัมพันธ์แบบแลกเปลี่ยนผลประโยชน์
+enactive|ɪˈnæktɪv|ที่เรียนรู้ผ่านการลงมือทำ (ศัพท์จิตวิทยา)|🧠|Enactive learning uses action.|การเรียนรู้แบบ enactive ใช้การลงมือทำ
+activistic|ˌæktɪˈvɪstɪk|แบบนักเคลื่อนไหว (พบน้อยมาก)|✊|The tone was activistic.|น้ำเสียงเป็นแบบนักเคลื่อนไหว
+activity-based|ækˈtɪvəti beɪst|ที่ใช้กิจกรรมเป็นฐาน|🧩|It is an activity-based class.|นี่เป็นชั้นเรียนที่ใช้กิจกรรมเป็นฐาน
+acting|ˈæktɪŋ|รักษาการ (เช่น acting manager), ที่แสดง|🎬|He is the acting manager.|เขาเป็นผู้จัดการรักษาการ`],
+["คำวิเศษณ์","Adverbs",`actively|ˈæktɪvli|อย่างกระตือรือร้น|🙋|She actively joins class.|เธอเข้าร่วมชั้นเรียนอย่างกระตือรือร้น
+actually|ˈæktʃuəli|ที่จริงแล้ว, จริงๆ|😮|It actually works.|มันใช้ได้จริงๆ
+interactively|ˌɪntərˈæktɪvli|อย่างโต้ตอบกัน|💬|We learn interactively.|เราเรียนรู้แบบโต้ตอบกัน
+transactionally|trænˈzækʃənəli|ในเชิงธุรกรรม|🔁|They deal transactionally.|พวกเขาติดต่อกันในเชิงธุรกรรม
+actionably|ˈækʃənəbli|ในลักษณะที่ฟ้องร้องหรือนำไปปฏิบัติได้ (พบน้อยมาก)|📋|The data is actionably clear.|ข้อมูลชัดเจนจนนำไปปฏิบัติได้`]
+];
+const C=["#ffd6e0","#d6ecff","#d9f5d9","#fff2c2","#e6d9ff","#ffe0cc","#c9f2ee","#f3d9f5"];
+const $=id=>document.getElementById(id);
+let cur=0,voice=null;
+function pick(){const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));
+ voice=v.find(x=>/google uk english male/i.test(x.name))||v.find(x=>/daniel|alex|david|guy|ryan|fred|mark|male|james|george/i.test(x.name))||v[0]||null}
+if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
+function say(t,e){if(e)e.stopPropagation();if(!('speechSynthesis' in window))return;speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice){u.voice=voice;u.lang=voice.lang}u.rate=.85;u.pitch=.8;speechSynthesis.speak(u)}
+function rows(i){return D[i][2].split("\n").map(l=>l.split("|"))}
+function render(){
+ const r=rows(cur);$("sub").textContent=D[cur][1]+" • "+r.length+" คำ";
+ $("tabs").innerHTML=D.map((d,i)=>`<button class="tab${i==cur?' on':''}" data-i="${i}">${i+1}. ${d[0]}</button>`).join("");
+ $("grid").innerHTML=r.map((x,i)=>{const c=C[(i+cur)%C.length];return `<div class="card" data-i="${i}"><div class="in">
+ <div class="face" style="background:${c}"><button class="spk" data-s="${i}" title="ฟังเสียง">🔊</button><div class="em">${x[3]}</div><div class="w">${x[0]}</div><div class="ph">/${x[1]}/</div></div>
+ <div class="face back" style="background:${c}"><div class="th">${x[2]}</div></div></div></div>`}).join("");
+ $("tb").innerHTML=r.map((x,i)=>`<tr><td>${i+1}</td><td class="w2">${x[0]}</td><td class="p">/${x[1]}/</td><td>${x[2]}</td><td>${x[4]}</td><td>${x[5]}</td><td><button data-t="${i}" title="ฟัง">🔊</button></td></tr>`).join("");
+}
+document.addEventListener("click",e=>{
+ const t=e.target.closest(".tab");if(t){cur=+t.dataset.i;render();return}
+ const s=e.target.closest("[data-s]");if(s){say(rows(cur)[s.dataset.s][0],e);return}
+ const b=e.target.closest("[data-t]");if(b){say(rows(cur)[b.dataset.t][4]);return}
+ const c=e.target.closest(".card");if(c){c.classList.toggle("f");if(!c.classList.contains("f"))say(rows(cur)[c.dataset.i][0])}
+});
+render();
+</script></body></html>

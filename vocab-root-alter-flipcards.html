@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Root Origin: Latin ALTER</title>
+<link href="https://fonts.googleapis.com/css2?family=ABeeZee&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf8ff;--tx:#2b2b36;--sf:#fff;--ln:#eadff3;--ac:#b9a3e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a24;--tx:#eee9f5;--sf:#2a2634;--ln:#403a4e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Thai",system-ui,sans-serif;padding:16px}
+h1{font-family:ABeeZee,sans-serif;text-align:center;margin:8px 0 14px;font-size:1.6rem}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;justify-content:safe center;flex-wrap:wrap}
+.tab{border:0;border-radius:999px;padding:9px 16px;font:600 .85rem "Noto Sans Thai",sans-serif;cursor:pointer;background:var(--sf);color:var(--tx);box-shadow:0 3px 10px rgba(120,90,160,.15);transition:.2s}
+.tab.on{background:var(--ac);color:#2b2b36;transform:translateY(-2px)}
+.sub{text-align:center;opacity:.7;font-size:.85rem;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;max-width:1100px;margin:0 auto}
+.card{height:190px;perspective:900px;cursor:pointer}
+.in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.card.f .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;box-shadow:0 8px 20px rgba(100,80,140,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center;color:#222}
+.back{transform:rotateY(180deg)}
+.em{font-size:3.2rem;line-height:1}
+.w{font-family:ABeeZee,sans-serif;font-size:1.45rem;color:#000;margin-top:6px}
+.ph{font-family:"Times New Roman",Times,serif;font-size:.95rem}
+.th{font-size:1.4rem;font-weight:600}
+.spk{position:absolute;top:8px;right:8px;border:0;background:rgba(255,255,255,.7);border-radius:50%;width:34px;height:34px;font-size:1rem;cursor:pointer}
+.wrap{max-width:1100px;margin:28px auto 0;overflow-x:auto;border-radius:18px;box-shadow:0 6px 18px rgba(100,80,140,.15);background:var(--sf)}
+table{border-collapse:collapse;width:100%;min-width:700px;font-size:.9rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--ln);vertical-align:top}
+th{background:var(--ac);color:#2b2b36;position:sticky;top:0}
+td.w2{font-family:ABeeZee,sans-serif;font-weight:700}
+td.p{font-family:"Times New Roman",serif}
+td button{border:0;background:none;cursor:pointer;font-size:1rem}
+</style></head><body>
+<h1>🔀 Root Origin: Latin ALTER</h1>
+<div class="tabs" id="tabs"></div>
+<div class="sub" id="sub"></div>
+<div class="grid" id="grid"></div>
+<div class="wrap"><table><thead><tr><th>#</th><th>Vocabulary</th><th>Phonetics</th><th>ความหมาย</th><th>Example sentence</th><th>แปลประโยค</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<script>
+const D=[
+["เปลี่ยนแปลง","Alter = to change",`alter|ˈɔːltə|[V] เปลี่ยนแปลง, ปรับเปลี่ยน|✂️|I will alter my plan.|ฉันจะเปลี่ยนแผนของฉัน
+alteration|ˌɔːltəˈreɪʃən|[N] การเปลี่ยนแปลง, การแก้ไข|🧵|The alteration took an hour.|การแก้ไขใช้เวลาหนึ่งชั่วโมง
+alterations|ˌɔːltəˈreɪʃənz|[N Pl] การเปลี่ยนแปลงหลายอย่าง, การแก้ไขเสื้อผ้า|👗|The shop offers alterations.|ร้านนี้รับแก้ไขเสื้อผ้า
+altered|ˈɔːltəd|[Adj/V2] ที่ถูกเปลี่ยนแปลงแล้ว|🔄|The altered plan worked.|แผนที่ถูกปรับเปลี่ยนแล้วใช้ได้ผล
+altering|ˈɔːltərɪŋ|[Ving] กำลังเปลี่ยนแปลง|⏳|She is altering the dress.|เธอกำลังแก้ไขชุดเดรส
+alterer|ˈɔːltərə|[N] ผู้เปลี่ยนแปลงหรือแก้ไข|🧑‍🏭|The alterer fixed the hem.|ผู้แก้ไขเสื้อผ้าแก้ชายเสื้อ
+alterant|ˈɔːltərənt|[N] สิ่งที่ทำให้เกิดการเปลี่ยนแปลง|⚗️|The drug is an alterant.|ยานี้เป็นตัวทำให้เกิดการเปลี่ยนแปลง
+alterationist|ˌɔːltəˈreɪʃənɪst|[N] ผู้ที่ทำการเปลี่ยนแปลง (พบน้อยมาก)|🧑‍🔧|He is an alterationist.|เขาเป็นผู้ทำการเปลี่ยนแปลง
+alterative|ˈɔːltərətɪv|[Adj] ซึ่งทำให้เกิดการเปลี่ยนแปลง|🌿|It has an alterative effect.|มันมีผลทำให้เกิดการเปลี่ยนแปลง
+alteratively|ˈɔːltərətɪvli|[Adv] ในลักษณะที่ทำให้เปลี่ยนแปลง (พบน้อยมาก)|🌀|It works alteratively.|มันทำงานในลักษณะที่ทำให้เปลี่ยนแปลง
+alterability|ˌɔːltərəˈbɪləti|[N] ความสามารถในการเปลี่ยนแปลง|🔧|The alterability of the plan helps.|ความสามารถในการปรับแผนช่วยได้
+alterable|ˈɔːltərəbəl|[Adj] ที่เปลี่ยนแปลงได้|📝|The schedule is alterable.|ตารางเวลานี้เปลี่ยนแปลงได้
+alterably|ˈɔːltərəbli|[Adv] ในลักษณะที่เปลี่ยนแปลงได้|🔄|The rule applies alterably.|กฎนี้ใช้ในลักษณะที่เปลี่ยนแปลงได้`],
+["สลับกันและทางเลือก","Alternate = to switch / the other choice",`alternate|ˈɔːltəneɪt|[V] สลับกัน, ผลัดกัน|🔀|They alternate every hour.|พวกเขาผลัดกันทุกชั่วโมง
+alternate|ɔːlˈtɜːnət|[Adj] สลับกัน, เว้นช่วง|📅|We meet on alternate days.|เราพบกันวันเว้นวัน
+alternately|ɔːlˈtɜːnətli|[Adv] สลับกัน|↔️|She laughed and cried alternately.|เธอหัวเราะและร้องไห้สลับกัน
+alternating|ˈɔːltəneɪtɪŋ|[Adj] ที่สลับกัน|🌗|The lights are alternating.|ไฟสลับกันติดดับ
+alternation|ˌɔːltəˈneɪʃən|[N] การสลับเปลี่ยน|🔁|The alternation of day and night.|การสลับกันของกลางวันและกลางคืน
+alternator|ˈɔːltəneɪtə|[N] เครื่องกำเนิดไฟฟ้ากระแสสลับ|⚡|The car alternator failed.|เครื่องกำเนิดไฟฟ้าของรถเสีย
+alternative|ɔːlˈtɜːnətɪv|[N/Adj] ทางเลือกอื่น, ที่เป็นทางเลือก|🛤️|We need an alternative.|เราต้องการทางเลือกอื่น
+alternatives|ɔːlˈtɜːnətɪvz|[N Pl] ทางเลือกอื่นๆ|🧭|There are many alternatives.|มีทางเลือกอื่นๆ มากมาย
+alternatively|ɔːlˈtɜːnətɪvli|[Adv] อีกทางหนึ่ง, หรืออีกทางเลือกหนึ่ง|🔀|Alternatively, we could walk.|หรือเราจะเดินก็ได้
+alternativeness|ɔːlˈtɜːnətɪvnəs|[N] ลักษณะของการเป็นทางเลือกอื่น|🌱|Its alternativeness attracts people.|ความเป็นทางเลือกอื่นของมันดึงดูดผู้คน
+alternativism|ɔːlˈtɜːnətɪvɪzəm|[N] แนวคิดที่เน้นทางเลือกอื่น|💭|He believes in alternativism.|เขาเชื่อในแนวคิดทางเลือกอื่น
+alternativist|ɔːlˈtɜːnətɪvɪst|[N] ผู้สนับสนุนแนวคิดทางเลือกอื่น|🙋|She is an alternativist.|เธอเป็นผู้สนับสนุนแนวคิดทางเลือกอื่น
+alternacy|ɔːlˈtɜːnəsi|[N] ภาวะหรือรูปแบบการสลับกัน (พบน้อยมาก)|🌀|The alternacy of seasons.|ภาวะการสลับกันของฤดูกาล
+alternance|ɔːlˈtɜːnəns|[N] การสลับรูปหรือลักษณะ (ศัพท์ภาษาศาสตร์)|🔤|Vowel alternance is common.|การสลับรูปของสระพบได้บ่อย
+alternant|ɔːlˈtɜːnənt|[N] รูปแปรหรือสิ่งที่สลับกัน (ศัพท์เฉพาะ)|📚|Each form is an alternant.|แต่ละรูปเป็นรูปแปรอย่างหนึ่ง
+non-alternating|ˌnɒn ˈɔːltəneɪtɪŋ|[Adj] ที่ไม่สลับกัน|⏹️|It is a non-alternating pattern.|นี่เป็นรูปแบบที่ไม่สลับกัน`],
+["ตัวตนอีกด้านและความเป็นอื่น","The Other",`alter ego|ˌɔːltər ˈiːɡəʊ|[N] ตัวตนอีกด้านหนึ่ง|🎭|Batman is his alter ego.|แบทแมนเป็นตัวตนอีกด้านของเขา
+alterity|ɔːlˈterɪti|[N] ความเป็นอื่น, ความแตกต่างจากผู้อื่น|🪞|The book explores alterity.|หนังสือเล่มนี้สำรวจเรื่องความเป็นอื่น`],
+["โต้เถียง","Altercate = to argue",`altercate|ˈɔːltəkeɪt|[V] โต้เถียง, ทะเลาะวิวาท|🗯️|They altercate over money.|พวกเขาทะเลาะกันเรื่องเงิน
+altercation|ˌɔːltəˈkeɪʃən|[N] การโต้เถียงอย่างรุนแรง|😠|They had a loud altercation.|พวกเขามีปากเสียงกันเสียงดัง`],
+["เปลี่ยนไม่ได้","Negative Forms",`inalterable|ɪnˈɔːltərəbəl|[Adj] ที่เปลี่ยนแปลงไม่ได้|🔒|The fact is inalterable.|ข้อเท็จจริงนี้เปลี่ยนแปลงไม่ได้
+inalterability|ɪnˌɔːltərəˈbɪləti|[N] ความไม่สามารถเปลี่ยนแปลงได้|🧱|The inalterability of the law.|ความเปลี่ยนแปลงไม่ได้ของกฎหมาย
+unalterable|ʌnˈɔːltərəbəl|[Adj] ที่เปลี่ยนแปลงไม่ได้|⛓️|The decision is unalterable.|การตัดสินใจนี้เปลี่ยนแปลงไม่ได้
+unalterability|ʌnˌɔːltərəˈbɪləti|[N] สภาพที่เปลี่ยนแปลงไม่ได้|🗿|He accepted its unalterability.|เขายอมรับว่ามันเปลี่ยนแปลงไม่ได้
+unalterably|ʌnˈɔːltərəbli|[Adv] อย่างเปลี่ยนแปลงไม่ได้|📌|He is unalterably opposed.|เขาคัดค้านอย่างเปลี่ยนแปลงไม่ได้`],
+["ผู้อยู่ในลำดับรอง","Subaltern = sub + alter",`subaltern|ˈsʌbəltən|[N/Adj] ผู้มีสถานะรอง, ร้อยตรี/ร้อยโท (ทหารอังกฤษ)|🎖️|The subaltern saluted.|ร้อยโททำความเคารพ
+subalternate|ˌsʌbɔːlˈtɜːnət|[Adj] อยู่ในลำดับรอง|⬇️|It is a subalternate role.|นี่เป็นบทบาทในลำดับรอง
+subalternation|ˌsʌbˌɔːltəˈneɪʃən|[N] ความสัมพันธ์ในลำดับรอง (ตรรกศาสตร์)|📐|Logic studies subalternation.|ตรรกศาสตร์ศึกษาความสัมพันธ์ในลำดับรอง`]
+];
+const C=["#ffd6e0","#d6ecff","#d9f5d9","#fff2c2","#e6d9ff","#ffe0cc","#c9f2ee","#f3d9f5"];
+const $=id=>document.getElementById(id);
+let cur=0,voice=null;
+function pick(){const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));
+ voice=v.find(x=>/google uk english male/i.test(x.name))||v.find(x=>/daniel|alex|david|guy|ryan|fred|mark|male|james|george/i.test(x.name))||v[0]||null}
+if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick}
+function say(t,e){if(e)e.stopPropagation();if(!('speechSynthesis' in window))return;speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice){u.voice=voice;u.lang=voice.lang}u.rate=.85;u.pitch=.8;speechSynthesis.speak(u)}
+function rows(i){return D[i][2].split("\n").map(l=>l.split("|"))}
+function render(){
+ const r=rows(cur);$("sub").textContent=D[cur][1]+" • "+r.length+" คำ";
+ $("tabs").innerHTML=D.map((d,i)=>`<button class="tab${i==cur?' on':''}" data-i="${i}">${i+1}. ${d[0]}</button>`).join("");
+ $("grid").innerHTML=r.map((x,i)=>{const c=C[(i+cur)%C.length];return `<div class="card" data-i="${i}"><div class="in">
+ <div class="face" style="background:${c}"><button class="spk" data-s="${i}" title="ฟังเสียง">🔊</button><div class="em">${x[3]}</div><div class="w">${x[0]}</div><div class="ph">/${x[1]}/</div></div>
+ <div class="face back" style="background:${c}"><div class="th">${x[2]}</div></div></div></div>`}).join("");
+ $("tb").innerHTML=r.map((x,i)=>`<tr><td>${i+1}</td><td class="w2">${x[0]}</td><td class="p">/${x[1]}/</td><td>${x[2]}</td><td>${x[4]}</td><td>${x[5]}</td><td><button data-t="${i}" title="ฟัง">🔊</button></td></tr>`).join("");
+}
+document.addEventListener("click",e=>{
+ const t=e.target.closest(".tab");if(t){cur=+t.dataset.i;render();return}
+ const s=e.target.closest("[data-s]");if(s){say(rows(cur)[s.dataset.s][0],e);return}
+ const b=e.target.closest("[data-t]");if(b){say(rows(cur)[b.dataset.t][4]);return}
+ const c=e.target.closest(".card");if(c){c.classList.toggle("f");if(!c.classList.contains("f"))say(rows(cur)[c.dataset.i][0])}
+});
+render();
+</script></body></html>
