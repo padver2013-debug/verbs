@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thinking & Communication Verbs</title>
+<meta name="claude:search" content="หน้าเรียนกริยาภาษาอังกฤษ 4 หมวด (Thinking & Communication) คลิกหมวดหลัก แล้วเลือกกลุ่มย่อย จะเห็นการ์ดคำศัพท์พร้อมคำแปลไทยและปุ่มฟังเสียงอ่าน คล้ายแฟลชการ์ดหรือเมนูหลายชั้น">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff7e6;--card:#fff;--ink:#1d2320;--mut:#5d6762;--line:#d9ded9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1626;--card:#262033;--ink:#eef2ee;--mut:#9aa59f;--line:#343b37}}
+:root[data-theme="dark"]{--bg:#1a1626;--card:#262033;--ink:#eef2ee;--mut:#9aa59f;--line:#343b37}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:radial-gradient(circle at 10% 0,#ffe3c2 0,transparent 40%),radial-gradient(circle at 95% 10%,#e4d4ff 0,transparent 38%),var(--bg);color:var(--ink);font:16px/1.5 Sarabun,system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.5rem;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 18px;font-size:.95rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.l1{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+.b1{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 22%,var(--card)),var(--card));border:2.5px solid var(--c);border-radius:16px;padding:12px 14px;text-align:left;transition:transform .15s}.b1:hover{transform:translateY(-2px)}.b1 .ic{font-size:2.4rem;display:block;line-height:1.2}
+.b1 b{display:block;font-size:1.05rem}.b1 span{color:var(--mut);font-size:.85rem}
+.b1[aria-pressed=true]{background:var(--c);color:#fff}
+.b1[aria-pressed=true] span{color:#fff;opacity:.9}
+.b2{background:color-mix(in srgb,var(--c) 14%,var(--card));border:2px solid var(--c);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:.95rem;font-weight:600}.b2 .ic{font-size:1.4rem;margin-right:6px;vertical-align:-2px}
+.b2[aria-pressed=true]{background:var(--c);color:#fff}
+.lab{font-size:.85rem;color:var(--mut);margin:0 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.w{background:color-mix(in srgb,var(--c) 10%,var(--card));border:1.5px solid var(--c);border-top:5px solid var(--c);border-radius:10px;padding:12px;min-height:92px;display:flex;flex-direction:column;justify-content:space-between;text-align:left}
+.w .en{font-size:1.2rem;font-weight:700}
+.w .th{font-size:1.1rem;color:var(--c);font-weight:600}
+.w .hint{color:var(--mut);font-size:.8rem}
+.w .sp{align-self:flex-end;background:none;border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:.85rem}
+.crumb{display:flex;align-items:center;gap:14px;background:var(--c);color:#fff;border-radius:16px;padding:12px 18px;font-weight:700;font-size:1.05rem;margin:14px 0 12px}.crumb .big{font-size:3rem;line-height:1}.crumb small{display:block;font-weight:400;opacity:.9;font-size:.85rem}
+button:focus-visible{outline:3px solid var(--c,#2b6cb0);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>Thinking &amp; Communication</h1>
+<p class="sub">เลือกหมวดหลัก แล้วเลือกกลุ่มย่อย แตะการ์ดเพื่อดูคำแปล และกด 🔊 เพื่อฟังเสียงอ่าน</p>
+<div class="l1" id="l1"></div>
+<div id="l2box" hidden><p class="lab">ขั้นที่ 2 · เลือกกลุ่มย่อย</p><div class="row" id="l2"></div></div>
+<div id="l3box" hidden><div class="crumb" id="crumb"></div><div class="grid" id="l3"></div></div>
+</main>
+<script>
+var D=[
+{n:"Cognitive / Mental Verbs",t:"การคิดและความรู้",c:"#f26a00",i:"🧠",g:[
+["คิด · รู้ · เข้าใจ","think คิด,consider พิจารณา,realise ตระหนัก,notice สังเกตเห็น,know รู้,understand เข้าใจ,recognise จำได้","💡"],
+["เรียนรู้ · จำ · ลืม","learn เรียนรู้,memorise ท่องจำ,remember จำ,recall นึกออก,forget ลืม","📚"],
+["เชื่อ · เดา · ประมาณ","believe เชื่อ,imagine จินตนาการ,guess เดา,doubt สงสัย(ไม่แน่ใจ),wonder สงสัย(อยากรู้),predict ทำนาย,suppose สมมติ,assume สันนิษฐาน,estimate ประมาณ","🔮"],
+["หวัง · ต้องการ · ชอบ","hope หวัง,expect คาดหวัง,want ต้องการ,need จำเป็นต้อง,prefer ชอบมากกว่า,like ชอบ","🌟"]]},
+{n:"Analytical Verbs",t:"วิเคราะห์และการแก้ปัญหา",c:"#7c3aed",i:"🔬",g:[
+["วิเคราะห์ · ประเมิน · ตัดสิน","analyse วิเคราะห์,calculate คำนวณ,evaluate ประเมิน,compare เปรียบเทียบ,judge ตัดสิน","📊"],
+["ค้นพบ · ระบุ · แก้ปัญหา","discover ค้นพบ,identify ระบุ,solve แก้ปัญหา","🔍"],
+["สังเกต · จดจ่อ · ทบทวน","observe สังเกต,focus จดจ่อ,concentrate มีสมาธิ,reflect ทบทวน","👀"],
+["อนุมาน · ตีความ · ชี้แจง","infer อนุมาน,question ตั้งคำถาม,define กำหนดความหมาย,clarify ชี้แจง,interpret ตีความ,express แสดงออก","🧩"]]},
+{n:"Communication Verbs",t:"การสื่อสาร",c:"#00a884",i:"💬",g:[
+["พูด · บอก · อธิบาย","say พูด,speak พูด,talk พูดคุย,tell บอก,mention กล่าวถึง,mean หมายความว่า,explain อธิบาย,describe บรรยาย","🗣️"],
+["โต้เถียง · เห็นด้วย","argue โต้เถียง,discuss อภิปราย,debate โต้วาที,agree เห็นด้วย,disagree ไม่เห็นด้วย","🆚"],
+["ถาม · ตอบ","ask ถาม,answer ตอบ,reply ตอบกลับ,respond ตอบสนอง","❓"],
+["ติดต่อ · ฟัง · อ่าน · เขียน","communicate สื่อสาร,contact ติดต่อ,call โทร,text ส่งข้อความ,listen ฟัง,hear ได้ยิน,read อ่าน,write เขียน","📞"],
+["แบ่งปัน · รายงาน","share แบ่งปัน,inform แจ้ง,announce ประกาศ,report รายงาน","📢"],
+["ชักจูง · แนะนำ · เตือน","persuade ชักจูง,convince โน้มน้าว,suggest เสนอแนะ,recommend แนะนำ,advise ให้คำปรึกษา,warn เตือน,remind เตือนความจำ","🤝"]]},
+{n:"Social / Speech Act Verbs",t:"ปฏิสัมพันธ์ทางสังคม",c:"#e11d74",i:"🎉",g:[
+["เชิญ · เสนอ · สัญญา","invite เชิญ,offer เสนอ,promise สัญญา","💌"],
+["วางแผน · ตัดสินใจ · เลือก","plan วางแผน,decide ตัดสินใจ,choose เลือก","🗓️"],
+["ยอมรับ · ปฏิเสธ","accept ยอมรับ,admit ยอมรับ(สารภาพ),deny ปฏิเสธ(ไม่ยอมรับ),refuse ปฏิเสธ(ไม่ยอมทำ)","✅"],
+["ทักทาย · ขอโทษ · ขอบคุณ","greet ทักทาย,introduce แนะนำตัว,apologise ขอโทษ,thank ขอบคุณ","👋"],
+["ออกเสียง · แปล","pronounce ออกเสียง,translate แปล","🔤"]]}
+];
+var a=-1,b=-1,$=function(i){return document.getElementById(i)};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function speak(w){try{var u=new SpeechSynthesisUtterance(w);u.lang="en-US";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function r1(){var h=$("l1");h.textContent="";D.forEach(function(d,i){
+var k=el("button","b1");k.style.setProperty("--c",d.c);k.setAttribute("aria-pressed",i==a);
+k.appendChild(el("span","ic",d.i));k.appendChild(el("b",0,(i+1)+". "+d.t));k.appendChild(el("span",0,d.n+" · "+d.g.length+" กลุ่มย่อย"));
+k.onclick=function(){a=i;b=-1;r1();r2();r3()};h.appendChild(k)})}
+function r2(){var box=$("l2box"),h=$("l2");h.textContent="";if(a<0){box.hidden=true;return}
+box.hidden=false;box.style.setProperty("--c",D[a].c);
+D[a].g.forEach(function(g,j){var k=el("button","b2");k.appendChild(el("span","ic",g[2]));k.appendChild(document.createTextNode((a+1)+"."+(j+1)+" "+g[0]));
+k.setAttribute("aria-pressed",j==b);k.onclick=function(){b=j;r2();r3();$("l3box").scrollIntoView({behavior:"smooth",block:"nearest"})};h.appendChild(k)})}
+function r3(){var box=$("l3box"),h=$("l3");h.textContent="";if(b<0){box.hidden=true;return}
+box.hidden=false;box.style.setProperty("--c",D[a].c);
+var cr=$("crumb");cr.textContent="";cr.appendChild(el("span","big",D[a].g[b][2]));var cd=el("div");cd.appendChild(el("small",0,D[a].i+" "+D[a].t));cd.appendChild(document.createTextNode((a+1)+"."+(b+1)+" "+D[a].g[b][0]));cr.appendChild(cd);
+D[a].g[b][1].split(",").forEach(function(s,i){var p=s.split(" "),en=p[0],th=p[1];
+var c=el("div","w");c.tabIndex=0;c.setAttribute("role","button");
+var t=el("div","en",(i+1)+". "+en),m=el("div","hint","แตะเพื่อดูคำแปล"),sp=el("button","sp","🔊");
+sp.setAttribute("aria-label","ฟังเสียง "+en);
+sp.onclick=function(e){e.stopPropagation();speak(en)};
+var on=false;function f(){on=!on;m.textContent=on?th:"แตะเพื่อดูคำแปล";m.className=on?"th":"hint"}
+c.onclick=f;c.onkeydown=function(e){if(e.key=="Enter"||e.key==" "){e.preventDefault();f()}};
+c.appendChild(t);c.appendChild(m);c.appendChild(sp);h.appendChild(c)})}
+r1();
+</script>
+</body>
+</html>
