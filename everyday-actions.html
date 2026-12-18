@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Everyday Actions</title>
+<meta name="claude:search" content="หน้าเรียนกริยาภาษาอังกฤษในชีวิตประจำวัน 6 หมวด คลิกหมวดหลัก เลือกกลุ่มย่อย แล้วดูแฟลชการ์ดพร้อมอีโมจิ คำอ่าน IPA คำแปลไทย ปุ่มฟังเสียง ปุ่มติ๊กจำได้แล้ว และโหมดสุ่มทดสอบตัวเอง">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff7e6;--card:#fff;--ink:#1d2320;--mut:#5d6762;--line:#d9ded9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1626;--card:#262033;--ink:#eef2ee;--mut:#9aa59f;--line:#343b37}}
+:root[data-theme="dark"]{--bg:#1a1626;--card:#262033;--ink:#eef2ee;--mut:#9aa59f;--line:#343b37}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:radial-gradient(circle at 10% 0,#ffe3c2 0,transparent 40%),radial-gradient(circle at 95% 10%,#e4d4ff 0,transparent 38%),var(--bg);color:var(--ink);font:16px/1.5 Sarabun,system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.5rem;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 18px;font-size:.95rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.l1{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+.b1{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 22%,var(--card)),var(--card));border:2.5px solid var(--c);border-radius:16px;padding:12px 14px;text-align:left;transition:transform .15s}.b1:hover{transform:translateY(-2px)}.b1 .ic{font-size:2.4rem;display:block;line-height:1.2}
+.b1 b{display:block;font-size:1.05rem}.b1 span{color:var(--mut);font-size:.85rem}
+.b1[aria-pressed=true]{background:var(--c);color:#fff}
+.b1[aria-pressed=true] span{color:#fff;opacity:.9}
+.b2{background:color-mix(in srgb,var(--c) 14%,var(--card));border:2px solid var(--c);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:.95rem;font-weight:600}.b2 .ic{font-size:1.4rem;margin-right:6px;vertical-align:-2px}
+.b2[aria-pressed=true]{background:var(--c);color:#fff}
+.lab{font-size:.85rem;color:var(--mut);margin:0 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.tl{background:var(--card);border:2px solid var(--c);border-radius:999px;padding:6px 14px;font-size:.9rem;font-weight:600}.pr{margin-left:auto;background:rgba(255,255,255,.25);border-radius:999px;padding:3px 12px;font-size:.85rem;white-space:nowrap}.em{font-size:2.4rem;line-height:1.1}.ipa{color:var(--mut);font-size:.85rem;margin-bottom:4px}.bar{display:flex;justify-content:space-between;margin-top:6px}.w.ok{background:color-mix(in srgb,#22c55e 22%,var(--card));border-color:#22c55e}
+.w{gap:2px;background:color-mix(in srgb,var(--c) 10%,var(--card));border:1.5px solid var(--c);border-top:5px solid var(--c);border-radius:10px;padding:12px;min-height:92px;display:flex;flex-direction:column;justify-content:space-between;text-align:left}
+.w .en{font-size:1.2rem;font-weight:700}
+.w .th{font-size:1.1rem;color:var(--c);font-weight:600}
+.w .hint{color:var(--mut);font-size:.8rem}
+.w .sp{align-self:flex-end;background:none;border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:.85rem}
+.crumb{display:flex;align-items:center;gap:14px;background:var(--c);color:#fff;border-radius:16px;padding:12px 18px;font-weight:700;font-size:1.05rem;margin:14px 0 12px}.crumb .big{font-size:3rem;line-height:1}.crumb small{display:block;font-weight:400;opacity:.9;font-size:.85rem}
+button:focus-visible{outline:3px solid var(--c,#2b6cb0);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>Everyday Actions · การกระทำทั่วไป</h1>
+<p class="sub">เลือกหมวด → เลือกกลุ่มย่อย → แตะการ์ดดูคำแปล · 🔊 ฟังเสียง · ☐ ติ๊กเมื่อจำได้แล้ว</p>
+<div class="l1" id="l1"></div>
+<div id="l2box" hidden><p class="lab">ขั้นที่ 2 · เลือกกลุ่มย่อย</p><div class="row" id="l2"></div></div>
+<div id="l3box" hidden><div class="crumb" id="crumb"></div><div class="row" id="tools"></div><div class="grid" id="l3"></div></div>
+</main>
+<script>
+var D=[
+{n:"Daily Routine & Personal Care",t:"กิจวัตรประจำวันและการดูแลตัวเอง",c:"#f26a00",i:"🌅",g:[
+["ตื่นนอนและพักผ่อน","wake up|/weɪk ʌp/|ตื่นนอน|⏰;get up|/ɡet ʌp/|ลุกจากที่นอน|🛏️;sleep|/sliːp/|นอนหลับ|😴;rest|/rest/|พักผ่อน|🛋️;relax|/rɪˈlæks/|ผ่อนคลาย|🧘","🌙"],
+["แต่งตัวและทำความสะอาดร่างกาย","dress|/dres/|แต่งตัว|👗;wear|/weə/|สวมใส่|👕;brush|/brʌʃ/|แปรง (ฟัน/ผม)|🪥;comb|/kəʊm/|หวี (ผม)|💇;shave|/ʃeɪv/|โกน (หนวด/ขน)|🪒;shower|/ˈʃaʊə/|อาบน้ำ (ฝักบัว)|🚿;wash|/wɒʃ/|ล้าง, ซัก|🧼","🚿"],
+["กินและดื่ม","eat|/iːt/|กิน|🍽️;drink|/drɪŋk/|ดื่ม|🥤","🍽️"],
+["ออกกำลังกาย","exercise|/ˈeksəsaɪz/|ออกกำลังกาย|🏋️;run|/rʌn/|วิ่ง|🏃;walk|/wɔːk/|เดิน|🚶","🏃"]]},
+{n:"Household Chores",t:"งานบ้านและการดูแลสิ่งของ",c:"#e11d74",i:"🏠",g:[
+["ทำความสะอาด","clean|/kliːn/|ทำความสะอาด|🧽;sweep|/swiːp/|กวาด|🧹;mop|/mɒp/|ถูพื้น|🪣;vacuum|/ˈvækjuːm/|ดูดฝุ่น|🌀;dust|/dʌst/|ปัดฝุ่น|🪶;tidy|/ˈtaɪdi/|จัดให้เป็นระเบียบ|📦;empty|/ˈempti/|เทออก, ทำให้ว่าง|🗑️","🧹"],
+["ซักรีดและจัดเก็บผ้า","iron|/ˈaɪən/|รีดผ้า|👔;fold|/fəʊld/|พับ|🧺;hang|/hæŋ/|แขวน, ตาก|🪝;dry|/draɪ/|ทำให้แห้ง, ตากแห้ง|☀️;pack|/pæk/|บรรจุ, จัดกระเป๋า|🧳","👕"],
+["ทำอาหารและเตรียมของ","cook|/kʊk/|ทำอาหาร|🍳;prepare|/prɪˈpeə/|เตรียม|🔪;feed|/fiːd/|ให้อาหาร|🍼;water|/ˈwɔːtə/|รดน้ำ|🪴","🍳"],
+["จัดการและซ่อมแซม","repair|/rɪˈpeə/|ซ่อมแซม|🔧;recycle|/ˌriːˈsaɪkəl/|รีไซเคิล|♻️;organise|/ˈɔːɡənaɪz/|จัดระเบียบ, จัดการ|🗂️;check|/tʃek/|ตรวจสอบ|🔎;change|/tʃeɪndʒ/|เปลี่ยน|🔄","🔧"]]},
+{n:"Movement & Handling Objects",t:"การเคลื่อนไหวและการเคลื่อนย้ายสิ่งของ",c:"#0284c7",i:"📦",g:[
+["ยก ถือ ส่งต่อ","bring|/brɪŋ/|นำมา|🛍️;carry|/ˈkæri/|ถือ, แบก|🎒;take|/teɪk/|เอาไป, หยิบ|🤲;give|/ɡɪv/|ให้|🎁;hold|/həʊld/|จับ, ถือไว้|✊;throw|/θrəʊ/|โยน, ขว้าง|🥎;get|/ɡet/|ได้รับ, ไปเอา|📥;keep|/kiːp/|เก็บไว้, รักษา|🗃️;put|/pʊt/|วาง, ใส่|📍","🎒"],
+["เคลื่อนที่และเดินทาง","leave|/liːv/|ออกไป, จากไป|🚪;move|/muːv/|เคลื่อนที่, ย้าย|🚚;go|/ɡəʊ/|ไป|➡️;come|/kʌm/|มา|⬅️;return|/rɪˈtɜːn/|กลับ, คืน|↩️;drive|/draɪv/|ขับ (รถ)|🚗;ride|/raɪd/|ขี่ (จักรยาน/ม้า)|🚲;visit|/ˈvɪzɪt/|เยี่ยม, ไปเยือน|🏡","🚗"],
+["ท่าทางร่างกาย","sit|/sɪt/|นั่ง|🪑;stand|/stænd/|ยืน|🧍;lie|/laɪ/|นอนลง (อีกความหมายคือ โกหก)|🛌","🪑"],
+["เปิด ปิด ล็อก","open|/ˈəʊpən/|เปิด|📂;close|/kləʊz/|ปิด|🚪;lock|/lɒk/|ล็อก, ใส่กุญแจ|🔐;unlock|/ʌnˈlɒk/|ปลดล็อก|🔓;turn on|/tɜːn ɒn/|เปิด (เครื่องใช้ไฟฟ้า)|💡;turn off|/tɜːn ɒf/|ปิด (เครื่องใช้ไฟฟ้า)|🔌","🔐"],
+["สัมผัส","touch|/tʌtʃ/|สัมผัส, แตะ|👆","👆"]]},
+{n:"Shopping & Transactions",t:"การซื้อ การจ่าย และการจัดหา",c:"#16a34a",i:"🛒",g:[
+["ซื้อ จ่าย จัดหา","shop|/ʃɒp/|ซื้อของ, ช็อปปิ้ง|🛍️;find|/faɪnd/|พบ, หา|🔎;order|/ˈɔːdə/|สั่ง (อาหาร/สินค้า)|📝;buy|/baɪ/|ซื้อ|🛒;pay|/peɪ/|จ่ายเงิน|💳;use|/juːz/|ใช้|🛠️;lose|/luːz/|ทำหาย, แพ้|😢","🛒"]]},
+{n:"Study, Work & Communication",t:"การเรียน การทำงาน และการสื่อสาร",c:"#7c3aed",i:"💼",g:[
+["เรียนและทำงาน","study|/ˈstʌdi/|เรียน, ศึกษา|📖;learn|/lɜːn/|เรียนรู้|🎓;work|/wɜːk/|ทำงาน|💼;make|/meɪk/|ทำ, สร้าง|🔨","📖"],
+["สื่อสารและรับสาร","call|/kɔːl/|โทรหา, เรียก|📞;talk|/tɔːk/|พูดคุย|💬;listen|/ˈlɪsən/|ฟัง|🎧;read|/riːd/|อ่าน (อดีต: /red/)|📚;write|/raɪt/|เขียน|✍️;watch|/wɒtʃ/|ดู (ดูทีวี/เฝ้าดู)|📺","💬"],
+["พบปะและช่วยเหลือ","meet|/miːt/|พบ, เจอ|🤝;help|/help/|ช่วยเหลือ|🙋;wait|/weɪt/|รอ|⏳;play|/pleɪ/|เล่น|🎮","🤝"]]},
+{n:"Mental Verbs",t:"ความคิดและการตัดสินใจ",c:"#0d9488",i:"🤔",g:[
+["คิดและตัดสินใจ","decide|/dɪˈsaɪd/|ตัดสินใจ|✅;choose|/tʃuːz/|เลือก|👉;plan|/plæn/|วางแผน|🗓️;remember|/rɪˈmembə/|จำได้, จดจำ|🧠;forget|/fəˈɡet/|ลืม|🤷","🤔"]]}
+];
+var L={},all=false,sh=false;
+var a=-1,b=-1,$=function(i){return document.getElementById(i)};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function speak(w){try{var u=new SpeechSynthesisUtterance(w);u.lang="en-US";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function r1(){var h=$("l1");h.textContent="";D.forEach(function(d,i){
+var k=el("button","b1");k.style.setProperty("--c",d.c);k.setAttribute("aria-pressed",i==a);
+k.appendChild(el("span","ic",d.i));k.appendChild(el("b",0,(i+1)+". "+d.t));k.appendChild(el("span",0,d.n+" · "+d.g.length+" กลุ่ม"));
+k.onclick=function(){a=i;b=-1;r1();r2();r3()};h.appendChild(k)})}
+function r2(){var box=$("l2box"),h=$("l2");h.textContent="";if(a<0){box.hidden=true;return}
+box.hidden=false;box.style.setProperty("--c",D[a].c);
+D[a].g.forEach(function(g,j){var k=el("button","b2");k.appendChild(el("span","ic",g[2]));k.appendChild(document.createTextNode((a+1)+"."+(j+1)+" "+g[0]));
+k.setAttribute("aria-pressed",j==b);k.onclick=function(){b=j;r2();r3();$("l3box").scrollIntoView({behavior:"smooth",block:"nearest"})};h.appendChild(k)})}
+function r3(){var box=$("l3box"),h=$("l3");h.textContent="";if(b<0){box.hidden=true;return}
+box.hidden=false;box.style.setProperty("--c",D[a].c);
+var g=D[a].g[b],ws=g[1].split(";"),done=0;
+if(sh){for(var q=ws.length-1;q>0;q--){var z=Math.floor(Math.random()*(q+1)),t=ws[q];ws[q]=ws[z];ws[z]=t}}
+var cr=$("crumb");cr.textContent="";cr.appendChild(el("span","big",g[2]));var cd=el("div");cd.appendChild(el("small",0,D[a].i+" "+D[a].t));cd.appendChild(document.createTextNode((a+1)+"."+(b+1)+" "+g[0]));cr.appendChild(cd);
+var pr=el("span","pr");cr.appendChild(pr);
+function up(){var n=0;ws.forEach(function(w){if(L[a+"."+w.split("|")[0]])n++});pr.textContent="จำได้แล้ว "+n+"/"+ws.length}
+var tb=$("tools");tb.textContent="";
+var t1=el("button","tl",all?"🙈 ซ่อนคำแปลทั้งหมด":"👁️ แสดงคำแปลทั้งหมด");t1.onclick=function(){all=!all;r3()};
+var t2=el("button","tl",sh?"🔢 เรียงตามหนังสือ":"🔀 สุ่มลำดับ (ทดสอบตัวเอง)");t2.onclick=function(){sh=!sh;r3()};
+tb.appendChild(t1);tb.appendChild(t2);
+ws.forEach(function(s){var p=s.split("|"),en=p[0],th=p[2],key=a+"."+en;
+var c=el("div","w");c.tabIndex=0;c.setAttribute("role","button");
+var on=all;c.classList.toggle("ok",!!L[key]);
+c.appendChild(el("div","em",p[3]));c.appendChild(el("div","en",en));c.appendChild(el("div","ipa",p[1]));
+var m=el("div","hint");function f(){m.textContent=on?th:"แตะเพื่อดูคำแปล";m.className=on?"th":"hint"}f();
+var bar=el("div","bar"),ck=el("button","sp",L[key]?"✅":"☐"),sp=el("button","sp","🔊");
+sp.setAttribute("aria-label","ฟังเสียง "+en);ck.setAttribute("aria-label","จำได้แล้ว "+en);
+sp.onclick=function(e){e.stopPropagation();speak(en)};
+ck.onclick=function(e){e.stopPropagation();L[key]=!L[key];ck.textContent=L[key]?"✅":"☐";c.classList.toggle("ok",!!L[key]);up()};
+c.onclick=function(){on=!on;f()};c.onkeydown=function(e){if(e.key=="Enter"||e.key==" "){e.preventDefault();c.onclick()}};
+bar.appendChild(ck);bar.appendChild(sp);c.appendChild(m);c.appendChild(bar);h.appendChild(c)});up()}
+r1();
+</script>
+</body>
+</html>
